@@ -1,18 +1,25 @@
 #lang racket/base
-;; One web page that holds everything it needs: the pictures at each level, to zoom and drag; the kinds of link, to switch
-;; off and on; and what a thing is, with its links and the way to its home, when it is clicked. No other file, no network.
-(require json racket/contract/base racket/runtime-path racket/file racket/string xml "../model/web.rkt")
+;; One web page that holds everything it needs: a picture of each level, to zoom and drag; how it is laid out, how its
+;; arrows run and when its links speak, to choose; the kinds of link, to switch off and on; and what a thing is, with its
+;; links and the way to its home, when it is clicked. No other file, no network. Every place in it is worked out before:
+;; its script only moves parts to them.
+(require json racket/contract/base racket/runtime-path racket/file racket/list racket/string xml
+         "../model/web.rkt" "../layout/choices.rkt")
 (provide (contract-out
-          [struct level ([id string?] [title string?] [picture string?] [tall (or/c string? #f)])]
-          [interactive-page (-> string? web? (listof level?) string?)]))
+          [struct level ([id string?] [title string?] [group string?] [note string?] [labelled? boolean?]
+                         [web web?] [picture string?] [views (non-empty-listof hash?)])]
+          [interactive-page (-> string? (non-empty-listof level?) string?)]))
 
-;; picture: an SVG whose parts carry data-thing, data-kind, data-from and data-to.
-;; tall: the same for a window higher than wide, when there is one.
-(struct level (id title picture tall))
+;; group: the heading it stands under among the levels. note: what is said above its picture, or nothing.
+;; labelled?: whether its links speak before anything is chosen. web: what a click on its picture tells of.
+;; picture: an SVG whose parts carry data-thing, data-cluster, data-name and data-link. views: for each pair of layout and
+;; arrows that may be shown, where those parts stand.
+(struct level (id title group note labelled? web picture views))
 (define-runtime-path script-file "interactive.js")
 (define-runtime-path style-file "interactive.css")
 
-(define (interactive-page title w levels)
+(define (interactive-page title levels)
+  (define webs (remove-duplicates (map level-web levels)))
   (string-append
    "<!DOCTYPE html>\n"
    (xexpr->string
@@ -25,36 +32,60 @@
            (body ()
                  (header ()
                          (h1 () ,title)
-                         (label ((for "level")) "Show ")
-                         (select ((id "level")) ,@(map (lambda (l) `(option ((value ,(level-id l))) ,(level-title l))) levels))
-                         (span ((id "kinds")))
+                         (div ((id "choices"))
+                              ,(choosing "level" "Show" (level-options levels))
+                              ,(choosing "layout" "Layout" (layout-options))
+                              ,(choosing "router" "Arrows" (map (lambda (r) (option (choice-id r) (choice-title r) (choice-means r))) routers))
+                              ,(choosing "labels" "Labels" (list (option "always" "always" "Every link says what it means.")
+                                                                 (option "pointed" "of what you point at" "A link speaks when its thing is pointed at."))))
+                         (div ((id "kinds")))
                          (button ((id "whole")) "Fit")
-                         (span ((class "hint")) "Drag, zoom, or click a thing."))
+                         (span ((class "hint")) "Drag, zoom, or click a thing. A greyed choice would mislead here, or has nothing to show."))
+                 (p ((id "note")))
                  (main ()
                        (div ((id "stage"))
                             ,@(map level-shown levels))
                        (aside ((id "about") (hidden "hidden"))))
-                 (script ((id "web") (type "application/json")) ,(raw (web->json w)))
+                 (script ((id "data") (type "application/json")) ,(raw (data->json levels webs)))
                  (script () ,(raw (file->string script-file))))))))
+
+(define (option value text means) `(option ((value ,value) (title ,means)) ,text))
+(define (choosing id says options) `(label () ,says " " (select ((id ,id)) ,@options)))
+
+(define (level-options levels)
+  (define (one l) `(option ((value ,(level-id l))) ,(level-title l)))
+  (for/list ([same (in-list (group-by level-group levels))])
+    `(optgroup ((label ,(level-group (first same)))) ,@(map one same))))
+
+;; Two layouts of one title are one choice: the reader's window decides between them.
+(define (layout-options)
+  (for/list ([l (in-list (remove-duplicates layouts #:key choice-title))])
+    (option (choice-title l) (choice-title l) (choice-means l))))
 
 ;; Text that is markup or code already, to be written as it is.
 (define (raw text) (cdata #f #f text))
 
 ;; No "<" stands in the data, so that nothing in it can begin or end a script or a comment.
-(define (web->json w)
+(define (data->json levels webs)
+  (define title-of (for/hash ([l (in-list layouts)]) (values (choice-id l) (choice-title l))))
   (define text
     (jsexpr->string
-     (hasheq 'kinds (for/list ([k (in-list (web-kinds w))]) (hasheq 'id (kind-id k) 'says (kind-says k) 'means (kind-means k)))
-             'things (for/list ([t (in-list (web-things w))])
-                       (hasheq 'id (thing-id t) 'name (thing-name t) 'line (thing-line t) 'sort (thing-sort t) 'note (thing-note t) 'home (or (thing-home t) (json-null)) 'site (thing-site t)))
-             'relations (for/list ([r (in-list (web-relations w))])
-                          (hasheq 'from (relation-from r) 'to (relation-to r) 'kinds (map tie-kind (relation-ties r))))
-             'clusters (for/list ([c (in-list (web-clusters w))])
-                         (hasheq 'id (cluster-id c) 'title (cluster-title c) 'line (cluster-line c) 'members (cluster-members c))))))
+     (hasheq 'webs (map web->jsexpr webs)
+             'levels (for/list ([l (in-list levels)])
+                       (hasheq 'id (level-id l) 'web (index-of webs (level-web l)) 'note (level-note l) 'labelled (level-labelled? l)
+                               'views (for/list ([v (in-list (level-views l))])
+                                        (hash-update v 'layout (lambda (id) (hash-ref title-of id)))))))))
   (string-replace text "<" "\\u003c"))
 
+(define (web->jsexpr w)
+  (hasheq 'kinds (for/list ([k (in-list (web-kinds w))]) (hasheq 'id (kind-id k) 'says (kind-says k) 'means (kind-means k)))
+          'things (for/list ([t (in-list (web-things w))])
+                    (hasheq 'id (thing-id t) 'name (thing-name t) 'line (thing-line t) 'sort (thing-sort t) 'note (thing-note t)
+                            'home (or (thing-home t) (json-null)) 'site (thing-site t)))
+          'relations (for/list ([r (in-list (web-relations w))])
+                       (hasheq 'from (relation-from r) 'to (relation-to r) 'kinds (map tie-kind (relation-ties r))))
+          'clusters (for/list ([c (in-list (web-clusters w))])
+                      (hasheq 'id (cluster-id c) 'title (cluster-title c) 'line (cluster-line c) 'members (cluster-members c)))))
+
 (define (level-shown l)
-  (define (picture class svg) `(div ((class ,class)) ,(raw svg)))
-  `(div ((class ,(if (level-tall l) "level both" "level")) (id ,(string-append "level-" (level-id l))))
-        ,(picture "wide" (level-picture l))
-        ,@(if (level-tall l) (list (picture "tall" (level-tall l))) '())))
+  `(div ((class "level") (id ,(string-append "level-" (level-id l)))) ,(raw (level-picture l))))

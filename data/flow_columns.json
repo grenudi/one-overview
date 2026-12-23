@@ -1,0 +1,7 @@
+{"nature":"actor","seq":1,"title":"Someone who acts"}
+{"nature":"intent","seq":2,"title":"A wish"}
+{"nature":"thing-that-runs","seq":3,"title":"Runs"}
+{"nature":"thing-at-rest","seq":4,"title":"At rest"}
+{"nature":"place","seq":5,"title":"A place"}
+{"nature":"thing-that-arrives","seq":6,"title":"Arrives"}
+{"nature":"evidence","seq":7,"title":"Observed"}

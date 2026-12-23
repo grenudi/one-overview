@@ -3,19 +3,13 @@
 ;; other, all things push each other away, the members of a cluster gather, and a thing is pushed out of every cluster it
 ;; does not lie in. It starts from fixed places and uses no chance, so the same web always gives the same picture; of a few
 ;; such starts the one that comes out best is kept.
-(require racket/contract/base racket/flonum racket/list racket/math "../model/web.rkt" "geometry.rkt")
-(provide (contract-out
-          [struct placed ([web web?] [boxes (hash/c string? box-at?)])]
-          [cluster-room exact-positive-integer?]
-          [cluster-outline (-> placed? cluster? (listof point?))]
-          [intruders (-> placed? (listof (cons/c string? string?)))]
-          [lay-out (->* (web? (-> thing? (cons/c positive/c positive/c))) (#:shape positive/c #:apart positive/c) placed?)]))
+(require racket/contract/base racket/flonum racket/list racket/math
+         "../model/web.rkt" "geometry.rkt" "placed.rkt" "curved.rkt" "path.rkt")
+(provide (contract-out [sprung (-> positive/c positive/c (-> web? size-of/c placed?))]))
 
 (define positive/c (and/c real? positive?))
-(struct placed (web boxes) #:transparent)
 
-;; The room a cluster keeps around its things, and a thing keeps to another.
-(define cluster-room 22)
+;; The room a thing keeps to another.
 (define gap 16.0)
 (define outside (+ cluster-room 10))
 (define starts 4)
@@ -23,23 +17,18 @@
 (define settling 160)
 (define parting 60)
 
-;; The hull of a cluster's boxes: what is drawn lies cluster-room further out.
-(define (cluster-outline p c)
-  (hull (append-map (lambda (id) (corners (hash-ref (placed-boxes p) id))) (cluster-members c))))
+;; shape: how much wider than high the whole should be. apart: how far related things begin from each other. The things
+;; stand as close as they can, and then wider, until none stands in a circle not its own and no curved link misleads.
+(define wider (list 1 1.3 1.6 1.9 2.4))
+(define ((sprung shape apart) w size-of)
+  (define (untruths p) (+ (* 1000 (length (intruders p))) (length (misleading p (curved p)))))
+  (let try ([left wider] [best #f] [least +inf.0])
+    (define p (lay-out w size-of shape (* (car left) apart)))
+    (define count (untruths p))
+    (define-values (better better-count) (if (< count least) (values p count) (values best least)))
+    (if (or (eqv? better-count 0) (null? (cdr left))) better (try (cdr left) better better-count))))
 
-;; Every thing any part of whose box stands in a cluster it does not lie in, with that cluster: a picture that says something
-;; untrue.
-(define (intruders p)
-  (for*/list ([c (in-list (web-clusters (placed-web p)))]
-              [outline (in-value (cluster-outline p c))]
-              [(id b) (in-hash (placed-boxes p))]
-              #:unless (member id (cluster-members c))
-              #:when (ormap (lambda (dot) (< (how-far-out outline dot) cluster-room)) (dots-around b)))
-    (cons id (cluster-id c))))
-
-;; size-of: a thing's width and height. shape: how much wider than high the whole should be. apart: how far related things
-;; keep from each other, more where every link is to say something.
-(define (lay-out w size-of #:shape [shape 1.4] #:apart [apart 95])
+(define (lay-out w size-of shape apart)
   (define tries (for/list ([start (in-range (if (null? (web-clusters w)) 1 starts))]) (one-try w size-of shape apart start)))
   (argmin (lambda (p) (+ (* 100000 (length (intruders p))) (total-link-length p))) tries))
 
@@ -79,7 +68,8 @@
     (when (and (> step (quotient steps 4)) (or (> step steps) (even? step))) (keep-out! f groups))
     (when (> step steps) (part! f)))
   (placed w (for/hash ([t (in-list things)] [size (in-list sizes)] [i (in-naturals)])
-              (values (thing-id t) (box-at (point (exact-round (flvector-ref xs i)) (exact-round (flvector-ref ys i))) (car size) (cdr size))))))
+              (values (thing-id t) (box-at (point (exact-round (flvector-ref xs i)) (exact-round (flvector-ref ys i))) (car size) (cdr size))))
+          (web-clusters w)))
 
 ;; Each related pair once, pulled less the more relations its busier end has: a library everybody uses must not draw
 ;; everybody to itself.

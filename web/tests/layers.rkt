@@ -5,7 +5,7 @@
 (define-runtime-path here "..")
 
 (define may-use
-  (hash "model" '()
+  (hash "model" '("model")
         "sources" '("model")
         "views" '("model")
         "layout" '("model" "layout")

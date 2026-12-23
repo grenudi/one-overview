@@ -1,0 +1,2 @@
+{"id":"release","seq":1,"title":"A package's release","line":"How an Arch package of ours reaches a user.","read_from":"the conveyor's arch-release.yml and arch-repository.yml and arch-repository's repos.yml, 2026-12-23"}
+{"id":"phone-run","seq":2,"title":"A phone's run","line":"How the Pixel 2's lab found that its modem stays up: run 42.","read_from":"google-walleye-lab, research modem-run-42-stays-up, 2026-12-23"}
