@@ -1,0 +1,18 @@
+# Once a day: does the overview miss anything? Red when a public repository of ours is on no page, a home is gone, or a home
+# says something else than it did. It is apart from the checks of a change, so that somebody else's new repository never
+# holds a landing here. What to do then: AGENTS.md, "When the daily check is red".
+name: missed
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  missed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make missed
+        env:
+          GH_TOKEN: ${{ github.token }}

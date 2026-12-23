@@ -1,0 +1,18 @@
+[package]
+name = "overview"
+version = "0.1.0"
+edition = "2024"
+description = "Reads each thing's line and relations from its home on GitHub, and says what the overview misses"
+license = "0BSD"
+repository = "https://github.com/grenudi/one-overview"
+publish = false
+
+[dependencies]
+anyhow = "1"
+argenv = "0.6"
+argenv-resolve = "0.6"
+jiff = { version = "0.2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_norway = "0.9.42"
+toml = "1.2.3"

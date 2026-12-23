@@ -1,0 +1,9 @@
+{"id":"phones","seq":1,"title":"Linux on phones","line":"Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it."}
+{"id":"desk","seq":2,"title":"Linux on the desk","line":"Programs and Arch packages for a daily Linux machine, made for anybody."}
+{"id":"rust","seq":3,"title":"Editing Rust","line":"One Rust editor for people and agents, and an editor core that works on the program's tree."}
+{"id":"agents","seq":4,"title":"How agents work","line":"The ways, roles and hooks our AI agents follow, and the principles our code is held to."}
+{"id":"git","seq":5,"title":"Git and packages","line":"Forks and pins kept in step, and packages built, signed and served."}
+{"id":"data","seq":6,"title":"Data and knowledge","line":"A database made of text files, and the way a project's knowledge is kept in it."}
+{"id":"base","seq":7,"title":"Foundations","line":"Small libraries that many of our programs are built with."}
+{"id":"research","seq":8,"title":"Research and ideas","line":"Questions worked on for their own sake, and ideas with no program yet."}
+{"id":"others","seq":9,"title":"Work for other projects","line":"What we found, wrote and sent to projects that are not ours."}

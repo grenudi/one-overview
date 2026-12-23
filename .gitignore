@@ -1,0 +1,3 @@
+# The pages tad renders, one per table: made on demand, never committed. The composed pages in docs/composed/ are.
+/docs/*.md
+/target
