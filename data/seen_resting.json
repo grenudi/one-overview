@@ -1,0 +1,68 @@
+{"repo":"Mnemonic-Vocabulary-org/lens","line":"The Mnemonic Vocabulary lens: its grand view, declared as data - rendered by the Open Commons Observatory","fork_of":null,"observed":"2026-12-23"}
+{"repo":"Mnemonic-Vocabulary-org/mnevo","line":"website using MVVM pattern.This is View and View-Model For Mnemonic Vocabulary store. Using Vue.js , Node.js.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"Mnemonic-Vocabulary-org/mnevo-docs","line":"documentation for mnevo application","fork_of":null,"observed":"2026-12-23"}
+{"repo":"Mnemonic-Vocabulary-org/mnevo-licuha","line":null,"fork_of":null,"observed":"2026-12-23"}
+{"repo":"Mnemonic-Vocabulary-org/mnevo-server","line":"view-model for Mvemonic Vocabulary","fork_of":null,"observed":"2026-12-23"}
+{"repo":"argenv-opencommons/.github","line":"Org profile and project brainstorming/backlog log for argenv","fork_of":null,"observed":"2026-12-23"}
+{"repo":"creation-guidelines/text-as-data-template","line":"Retired 2026-11-17: start a database with tad init (creation-guidelines/tad-engine), a knowledge base with grenudi/ideal-knowledge-base","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/BigBagKbdTrixPKL","line":"\"DreymaR's Big Bag of Keyboard Tricks\" for Windows with EPKL","fork_of":"DreymaR/BigBagKbdTrixPKL","observed":"2026-12-23"}
+{"repo":"grenudi/EasyEffectPresets","line":"my selection of EasyEffect Presets","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/adds-free-hosts","line":"adds free hosts file","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/all-tasks","line":"website to manage tasks","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/android_device_xiaomi_lmi_lineageos","line":"fork to make ubport","fork_of":"LineageOS/android_device_xiaomi_lmi","observed":"2026-12-23"}
+{"repo":"grenudi/angry-android-debloat","line":"Warning: This is as aggressive as it gets without bricking your device.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/bacon-ls","line":"A Language Server for Rust using Bacon diagnostics","fork_of":"crisidev/bacon-ls","observed":"2026-12-23"}
+{"repo":"grenudi/csharp-dotnet-guided-cookbook","line":"dotnet guide. all in one. dotnet zero to hero. all you need to know about c# dotnet. (AI \"slop\" take it or leave it)","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/delusion","line":"image to lightweight svg. (Server)","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/docs.ubports.com","line":"UBports Documentation","fork_of":"ubports/docs.ubports.com","observed":"2026-12-23"}
+{"repo":"grenudi/dotmp","line":"temporary storage of dot files","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/dwm","line":"all set dwm","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/electronReact","line":null,"fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/factorio-proxy","line":"proxy for dynamyc ip adress","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/file-list-rename","line":"a program to rename file lists to match certain requirements","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/gamerig","line":"nixos configuration for sunshine stream gaming rig","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/gamesteam","line":"One line in your Steam launch options. Every game, every GPU, tuned right.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/h2mm-auto","line":null,"fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/helldivers2-best-graphic-presets","line":"a bunch of configs setting graphic settings in helldivers 2 for different hardware. to not set them up by hand every time you reinstall the game","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/hot-rod","line":"VS Code extension pack that turns VS Code into a proper Rust IDE.   Installs everything. Detects your machine. Configures everything on first launch.   Only activates when a Rust project is detected — silent otherwise.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/input-remapper","line":"🎮 ⌨ An easy to use tool to change the behaviour of your input devices.","fork_of":"sezanzeb/input-remapper","observed":"2026-12-23"}
+{"repo":"grenudi/keyspam-macro","line":"alternative to autohotkey, xmousebutton, etc for linux","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/l4d2-autobhop","line":"Left 4 Dead 2 auto bhop","fork_of":"mads256h/l4d2-autobhop","observed":"2026-12-23"}
+{"repo":"grenudi/layered-diagram.com","line":"a web site to create,import,export layered diagrams","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/mnevo-micro","line":"microservices backend for \"Mnemonic Vocabulary\" application","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/music-tools","line":"Converts FLAC / DSD (.dsf, .dff) → MP3 V0 (VBR, transparent quality) Fetches and embeds tags + album art from free open APIs Renames files using a {token} template Preserves original folder structure throughout","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/needleshelf","line":null,"fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/nvim","line":null,"fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/oneline-timeline-chart","line":"one line timeline chart","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/osctrl-arch","line":"osctrl (osquery fleet manager) for Arch Linux: a signed pacman repository, systemd units, localhost-only by default, follows upstream releases","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/persistent-json","line":"node js module to sync json object with json file","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/proctoredu-integration-test","line":"230520012021 ProctorEdu:test:0","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/random-scripts","line":"random scripts for different purposes","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/rustnix","line":"rust boilerplate project in nix to make vscodium into rust,nix ide and install all required dependencies for both","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/showdown","line":"A bidirectional Markdown to HTML to Markdown converter written in Javascript","fork_of":"showdownjs/showdown","observed":"2026-12-23"}
+{"repo":"grenudi/socratus","line":"telegram bot for disput judgment","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/spacejs","line":"spacemacs like shortcut manager (the thing with keys that slides up, when you press SPACE)","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/spacemacsconfig","line":"my spacemacs config","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/st-user","line":"sublime text 3 settings","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/svgserver","line":"server to convert image to svg","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/sxmo-utils","line":"Mirror of sxmo-utils (git.sr.ht/~mil/sxmo-utils) carrying linux-phone-oco's device profiles until they are sent upstream","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/telegram-bot-organizer","line":"telegram bot to manage reminders to yourself","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/testserver","line":"simple node.js server to serve static files","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/ubports-docker","line":"Docker environment with all that is needed for porting linux to android device byhand","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/vimconfig","line":"my vim config","fork_of":null,"observed":"2026-12-23"}
+{"repo":"grenudi/vimium","line":"The hacker's browser.","fork_of":"philc/vimium","observed":"2026-12-23"}
+{"repo":"linux-package-distribution-oco/lens","line":"The package conveyor's lens: its grand view, declared as data","fork_of":null,"observed":"2026-12-23"}
+{"repo":"linux-phone-oco/.github","line":"The organisation's profile and shared defaults","fork_of":null,"observed":"2026-12-23"}
+{"repo":"linux-phone-oco/lens","line":"The Linux Phones lens: the grand view of the linux-phone-oco family, declared as data - rendered by the Open Commons Observatory","fork_of":null,"observed":"2026-12-23"}
+{"repo":"marshall-oco/conversation","line":"The conversation: what the author and the agent said, as it was said - a place of the Open Commons Observatory","fork_of":null,"observed":"2026-12-23"}
+{"repo":"marshall-oco/marshall-oco.github.io","line":"Marshall's observatory: every constellation and star he tends, as one sky - made with OCO","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/dolt-pipeline-scratch","line":"SCRATCH: test that a Doltgres database can live in a GitHub repo and render docs via Evidence in CI. Safe to delete.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/ecosystem","line":"OCO: the open commons' ecosystem, as a constellation - what holds between ocoeco, oco-agent and tad","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/foss-insights","line":"FOSS Insights (fi): business insights for open-source projects. Turn a project public history into an evidence-backed, versioned map of its problems, features and risks (Doltgres + SQL + Jinja + CI). Use this template.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/human-manual-oco","line":"Человеческий мануал: факт-чек здоровья и физиологии, структура TAD, RU/EN","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/input-remapper-fi","line":"FOSS Insights of sezanzeb/input-remapper: an evidence-backed, versioned map of its problems, features and risks.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/input-remapper-prior-art","line":"Prior-art analysis of sezanzeb/input-remapper: issues tagged, grouped, triaged, and mapped to PRs.","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/ocoeco","line":"ocoeco - the observatory's information ecosystem: data produced by projects as they are made and as they work, never by hand - its principle, formats, gatherers, chaining and propagation","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/ocoeco-engine","line":"ocoeco-engine: draws the Open Commons Observatory from ocoeco's data - its lenses, in every language","fork_of":null,"observed":"2026-12-23"}
+{"repo":"open-commons-observatory/open-commons-observatory.github.io","line":"The face of the Open Commons Observatory: one living picture of every project, from the projects' own data","fork_of":null,"observed":"2026-12-23"}
+{"repo":"rhizome-oco/lens","line":"The Rhizome lens: its grand view, declared as data - rendered by the Open Commons Observatory","fork_of":null,"observed":"2026-12-23"}

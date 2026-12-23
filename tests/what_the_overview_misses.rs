@@ -1,0 +1,154 @@
+//! The check, on a small world made here: it is quiet when the overview is whole, and names each thing it misses.
+
+use overview::base::{Account, Base, Relation, Resting, Seen, Standing, Thing};
+use overview::github::{Home, Repository, World};
+use overview::{findings, homes};
+
+fn thing(id: &str, repo: &str, path: Option<&str>) -> Thing {
+    Thing { id: id.into(), repo: repo.into(), path: path.map(Into::into), standing: Standing::Active, line: None }
+}
+
+fn repository(name: &str) -> Repository {
+    Repository {
+        full_name: name.into(),
+        description: Some(format!("what {name} is for")),
+        fork: false,
+        archived: false,
+        private: false,
+    }
+}
+
+fn home(files: &[(&str, &str)]) -> Home {
+    Home {
+        files: files.iter().map(|(path, _)| (*path).to_owned()).collect(),
+        texts: files.iter().map(|(path, text)| ((*path).to_owned(), (*text).to_owned())).collect(),
+        fork_of: None,
+    }
+}
+
+/// A library, a repository of two tools, a base that follows one of them, and a fork.
+fn world() -> World {
+    let library = "[package]\nname = 'words'\n";
+    let tool = "[package]\nname = 'saw'\ndescription = 'cuts'\n[dependencies]\nwords = '1'\nserde = '1'\n";
+    let other = "[package]\nname = 'plane'\ndescription = 'smooths'\n\
+                 [dependencies]\ntree = { git = 'https://github.com/us/editor', package = 'syntax' }\n\
+                 [dev-dependencies]\nsaw = '1'\n";
+    let workflow =
+        "jobs:\n  release:\n    uses: us/words/.github/workflows/release.yml@v1\n  own:\n    steps:\n      - uses: ./here\n";
+    let homes = [
+        ("us/words", home(&[("Cargo.toml", library)])),
+        ("us/tools", home(&[("saw/Cargo.toml", tool), ("plane/Cargo.toml", other), (".github/workflows/r.yml", workflow)])),
+        ("us/notes", home(&[("idealkb.toml", "source = 'us/words'\nversion = '1'\n")])),
+        ("us/editor", Home { fork_of: Some("them/editor".into()), ..Home::default() }),
+    ];
+    World {
+        repositories: homes.iter().map(|(name, _)| ((*name).to_owned(), repository(name))).collect(),
+        homes: homes.into_iter().map(|(name, home)| (name.to_owned(), home)).collect(),
+    }
+}
+
+fn base_of(things: Vec<Thing>) -> Base {
+    Base { accounts: vec![Account { id: "us".into() }], things, resting: vec![], seen: Seen::default() }
+}
+
+/// The base that has every thing of `world`, and has read it.
+fn whole_base() -> Base {
+    let mut base = base_of(vec![
+        thing("words", "us/words", None),
+        thing("tools", "us/tools", None),
+        thing("saw", "us/tools", Some("saw")),
+        thing("plane", "us/tools", Some("plane")),
+        thing("notes", "us/notes", None),
+        thing("editor", "us/editor", None),
+    ]);
+    base.seen = homes::seen(&base, &world()).unwrap();
+    base
+}
+
+fn missed(base: &Base, world: &World) -> Vec<String> {
+    findings::all(base, world, &homes::seen(base, world).unwrap())
+}
+
+#[test]
+fn a_whole_overview_has_no_findings() {
+    assert_eq!(missed(&whole_base(), &world()), Vec::<String>::new());
+}
+
+#[test]
+fn relations_are_read_from_the_files_that_state_them() {
+    let read: Vec<(String, Relation, String)> =
+        whole_base().seen.relations.into_iter().map(|row| (row.from, row.kind, row.to)).collect();
+    let expected = [
+        ("notes", Relation::Follows, "words"),
+        ("plane", Relation::BuiltWith, "editor"),
+        ("saw", Relation::BuiltWith, "words"),
+        ("tools", Relation::Runs, "words"),
+    ];
+    assert_eq!(read, expected.map(|(from, kind, to)| (from.to_owned(), kind, to.to_owned())));
+}
+
+#[test]
+fn a_base_whose_pin_names_no_source_follows_idealkb() {
+    let idealkb = "grenudi/ideal-knowledge-base";
+    let mut world = world();
+    world.homes.insert(idealkb.into(), home(&[]));
+    world.homes.insert("us/notes".into(), home(&[("idealkb.toml", "version = '1'\n")]));
+    let base = base_of(vec![thing("notes", "us/notes", None), thing("idealkb", idealkb, None)]);
+    let read = homes::seen(&base, &world).unwrap().relations;
+    assert_eq!(read.iter().map(|row| (row.kind, row.to.as_str())).collect::<Vec<_>>(), [(Relation::Follows, "idealkb")]);
+}
+
+#[test]
+fn a_part_takes_its_line_from_its_own_manifest() {
+    let base = whole_base();
+    let line = |id: &str| base.seen.things.iter().find(|seen| seen.thing == id).unwrap().line.clone();
+    assert_eq!(line("saw").as_deref(), Some("cuts"));
+    assert_eq!(line("tools").as_deref(), Some("what us/tools is for"));
+}
+
+#[test]
+fn a_new_public_repository_is_missed_until_it_is_placed_or_rests() {
+    let mut world = world();
+    world.repositories.insert("us/new".into(), repository("us/new"));
+    let mut base = whole_base();
+    let found = missed(&base, &world);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].starts_with("us/new: on no page"));
+
+    base.resting.push(Resting { repo: "us/new".into() });
+    assert!(!missed(&base, &world).iter().any(|finding| finding.contains("on no page")));
+}
+
+#[test]
+fn a_home_that_is_gone_is_named() {
+    let mut world = world();
+    world.repositories.remove("us/words");
+    world.homes.remove("us/words");
+    assert!(missed(&whole_base(), &world).iter().any(|finding| finding.starts_with("words: its home us/words is not")));
+}
+
+#[test]
+fn a_part_that_moved_inside_its_repository_is_named() {
+    let mut world = world();
+    let tools = world.homes.get_mut("us/tools").unwrap();
+    tools.files.remove("saw/Cargo.toml");
+    tools.texts.remove("saw/Cargo.toml");
+    assert!(missed(&whole_base(), &world).contains(&"saw: us/tools has no saw now".to_owned()));
+}
+
+#[test]
+fn a_changed_line_or_relation_asks_for_a_new_reading() {
+    let mut world = world();
+    world.repositories.get_mut("us/notes").unwrap().description = Some("something else".into());
+    world.homes.get_mut("us/words").unwrap().texts.insert("idealkb.toml".into(), "source = 'us/notes'".into());
+    let found = missed(&whole_base(), &world);
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found.iter().all(|finding| finding.contains("make gather")));
+}
+
+#[test]
+fn an_archived_home_is_not_active() {
+    let mut world = world();
+    world.repositories.get_mut("us/notes").unwrap().archived = true;
+    assert_eq!(missed(&whole_base(), &world), ["notes: active here, but us/notes is archived"]);
+}

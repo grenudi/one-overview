@@ -1,0 +1,18 @@
+{"from":"ikb","kind":"runs","to":"tad","why":"ikb hands each record to the tad found on PATH"}
+{"from":"lpoco-attended","kind":"runs","to":"lpoco-lab","why":"an attended step calls devlab"}
+{"from":"lpoco-attended","kind":"runs","to":"lpoco-bringup","why":"an attended step calls lpoco-bringup"}
+{"from":"lpoco-lab","kind":"runs","to":"lpoco-bringup","why":"a test kernel's boot image is made by lpoco-bringup"}
+{"from":"lpoco-lab","kind":"runs","to":"land","why":"what a lab gathers is landed"}
+{"from":"lpoco-lab","kind":"runs","to":"tad","why":"what a lab gathers is checked"}
+{"from":"lpoco-host","kind":"runs","to":"land","why":"its timers land waiting releases"}
+{"from":"google-walleye-lab","kind":"runs","to":"osfact","why":"bin/install-osfact.sh; its images are made with it"}
+{"from":"google-walleye-lab","kind":"runs","to":"lpoco-bringup","why":"bin/install-bringup.sh; its land check calls it"}
+{"from":"google-walleye-lab","kind":"runs","to":"lpoco-lab","why":"reaches and checks the phone"}
+{"from":"google-walleye-lab","kind":"runs","to":"lpoco-health","why":"on the phone"}
+{"from":"surya-lab","kind":"runs","to":"lpoco-lab","why":"reach, flash, test kernel, health"}
+{"from":"linux-phone-docs","kind":"runs","to":"rhizoid","why":"its rhizoid.graph.toml says which forks and pins to keep in step"}
+{"from":"google-walleye-lab","kind":"built-with","to":"linux","why":"its test kernels are built from this fork's topics"}
+{"from":"surya-lab","kind":"built-with","to":"linux","why":"its kernel is built from this fork"}
+{"from":"rust-ide-one","kind":"ships","to":"zed","why":"its package zed-grenudi is built from this fork"}
+{"from":"ideal-agent","kind":"ships","to":"land","why":"one program and one version"}
+{"from":"ideal-knowledge-base","kind":"runs","to":"tad","why":"a base following it is a tad database"}

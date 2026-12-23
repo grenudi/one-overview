@@ -1,2 +1,27 @@
+---
+what: one map of everything we make - what each project and tool is for, where it lives, what it uses
+kept by: the owner of one-overview (another session sends it the change)
+records in: this repository's tad base (data/, through ikb)
+branches: ROLE/WHAT, one change each, deleted when it lands; main the only lasting one
+---
+
 # one-overview
-Everything we make, on one map: what each project and tool is for, where it lives, and what it stands on
+
+Everything we make, on one map: **[open the map](OVERVIEW.md)**.
+
+It has one drawing of the whole, then a page for each group with its own drawing and one line on every thing, linked to its
+home. Nothing is explained here that a thing's own home explains. If you want one tool, its home is all you need.
+
+| Here | What it is |
+|---|---|
+| [`OVERVIEW.md`](OVERVIEW.md) | the map |
+| [`docs/composed/`](docs/composed) | a page for each group, and the older repositories nobody works on |
+| [`DESIGN.md`](DESIGN.md) | how it works and why, in two minutes |
+| [`AGENTS.md`](AGENTS.md) | how to find something with it, and how to keep it fresh |
+| `data/`, `tables.toml` | the rows the pages are written from, and what they may hold |
+| `queries/`, `records/` | the questions that can be asked, and the ways to record |
+| `src/`, `tests/` | the program that reads the homes and says what the map misses |
+| `Makefile`, `.github/workflows/` | the checks of every change, and the daily one |
+| `research/` | what the design rests on |
+
+The pages are written from the rows and never by hand. Licence: 0BSD.

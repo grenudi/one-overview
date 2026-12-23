@@ -1,0 +1,14 @@
+# The checks every change passes, declared once in the Makefile (land-check); land runs the same.
+name: tad
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make land-check
