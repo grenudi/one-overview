@@ -5,7 +5,7 @@
 -- --sort      string          tool, library, bundle, packages, fork, phone-lab, base, shelf, rules, idea or study
 -- --repo      string          its repository, OWNER/NAME
 -- --path      string?         where in the repository it is, when it is one part of it
--- --standing  string = active  active, paused, idea or retiring
+-- --standing  string = active  active, paused, idea or retired
 -- --line      string?         only where the home says no line of its own for it
 DELETE FROM things_made
 WHERE

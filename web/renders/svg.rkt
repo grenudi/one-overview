@@ -4,27 +4,37 @@
 (require racket/contract/base racket/list racket/math racket/string xml
          "../model/web.rkt" "../layout/geometry.rkt" "../layout/scene.rkt")
 (provide (contract-out
-          [sizes (-> #:say-links? boolean? measure?)]
-          [scene->svg (-> scene? #:name string? #:kinds (listof string?) #:clusters (listof string?) string?)]))
+          [sizes (-> web? #:say-links? boolean? measure?)]
+          [scene->svg (-> scene? #:name string? #:clusters (listof string?) string?)]))
 
 ;; How large this renderer writes: 13 px letters in the boxes, 14 bold for a cluster's name, 11 on the links.
-(define (sizes #:say-links? say-links?)
+(define (sizes w #:say-links? say-links?)
   (define (wide letters text room) (+ room (exact-ceiling (* letters (string-length text)))))
-  (measure (lambda (t) (cons (wide 7.4 (thing-name t) 22) 30))
+  (measure (lambda (t) (cons (wide 7.4 (label-of t) 22) 30))
            (lambda (c) (cons (wide 8.2 (cluster-title c) 6) 18))
-           (lambda (r) (and say-links? (cons (wide 6.0 (words-of r) 6) 14)))))
+           (lambda (r)
+             (define lines (words-of w r))
+             (and say-links? (cons (apply max (map (lambda (line) (wide 6.0 line 6)) lines)) (* line-height (length lines)))))))
 
-(define (words-of r) (string-append (relation-says r) (if (> (relation-count r) 1) (format " ×~a" (relation-count r)) "")))
+(define line-height 14)
+;; What a link says, a line for each tie: "runs ×2".
+(define (words-of w r)
+  (for/list ([t (in-list (relation-ties r))])
+    (string-append (kind-says (web-kind w (tie-kind t))) (if (> (tie-count t) 1) (format " ×~a" (tie-count t)) ""))))
+;; A thing's name, and how it stands when that is worth saying.
+(define (label-of t) (if (string=? (thing-note t) "") (thing-name t) (format "~a (~a)" (thing-name t) (thing-note t))))
 
 (define cluster-colours '("#2f81f7" "#d29922" "#db6d28" "#a371f7" "#3fb950" "#1f9e9e" "#8b949e" "#db61a2" "#f85149"))
-(define kind-colours '("#768390" "#2f81f7" "#db6d28" "#3fb950" "#a371f7"))
-(define kind-dashes '("none" "7 4" "10 3 2 3" "2 4" "4 4"))
+(define kind-colours '("#768390" "#a371f7" "#2f81f7" "#1f9e9e" "#db6d28" "#3fb950"))
+(define kind-dashes '("none" "14 4" "7 4" "9 3 2 3" "4 2" "2 4"))
 (define (nth-of choices all one) (list-ref choices (modulo (or (index-of all one) 0) (length choices))))
 
 (define style #<<CSS
 svg{font:13px system-ui,sans-serif}
 .thing path,.thing rect{fill:#fff;stroke:#57606a;stroke-width:1.3}
 .thing text{fill:#1f2328;text-anchor:middle;dominant-baseline:central}
+.noted path,.noted rect{stroke-dasharray:4 3}
+.noted text{opacity:.65}
 .link path{fill:none;stroke-width:1.5;opacity:.8}
 .says{font-size:11px;fill:#424a53;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .name{font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
@@ -38,31 +48,39 @@ svg{font:13px system-ui,sans-serif}
 CSS
   )
 
-;; name: tells this picture's arrowheads from another's on the same page. kinds and clusters: all there are, in order, so that
-;; a colour means the same in every picture made of one web.
-(define (scene->svg s #:name name #:kinds kinds #:clusters clusters)
-  (define relations (web-relations (scene-web s)))
-  (define shown (filter (lambda (k) (memf (lambda (r) (equal? (relation-kind r) k)) relations)) kinds))
+;; name: tells this picture's arrowheads from another's on the same page. clusters: all there are, in order, so that a
+;; colour means the same in every picture made of one web, as a kind's does by its place among the web's kinds.
+(define (scene->svg s #:name name #:clusters clusters)
+  (define w (scene-web s))
+  (define kinds (map kind-id (web-kinds w)))
+  (define shown (remove-duplicates (map kinds-of (web-relations w))))
+  (define in-order (append (filter (lambda (k) (member (list k) shown)) kinds) (if (ormap (lambda (ks) (pair? (cdr ks))) shown) '(several) '())))
   (define-values (left top right bottom) (edges-of s))
   (define legend-top (+ bottom 18))
   (define width (- right left))
-  (define height (+ (- legend-top top) (* 20 (length shown)) 4))
+  (define height (+ (- legend-top top) (* 20 (length in-order)) 4))
   (define (cluster-colour b) (nth-of cluster-colours clusters (cluster-id (bubble-cluster b))))
-  (define (kind-look k) (look k (string-append name "-to-" k) (nth-of kind-colours kinds k) (nth-of kind-dashes kinds k)))
+  (define (kind-look k)
+    (if (eq? k 'several)
+        (look (string-append name "-to-several") "#57606a" "none")
+        (look (string-append name "-to-" k) (nth-of kind-colours kinds k) (nth-of kind-dashes kinds k))))
+  (define (relation-look r) (kind-look (if (null? (cdr (kinds-of r))) (car (kinds-of r)) 'several)))
   (xexpr->string
    `(svg ((xmlns "http://www.w3.org/2000/svg") (viewBox ,(numbers left top width height)) (width ,(number width)) (height ,(number height)) (role "img"))
          (style () ,style)
-         (defs () ,@(map (lambda (k) (arrow-head (kind-look k))) shown))
+         (defs () ,@(map (lambda (k) (arrow-head (kind-look k))) in-order))
          ,@(map (lambda (b) (bubble-shape b (cluster-colour b))) (scene-bubbles s))
-         ,@(map (lambda (r) (link r (kind-look (relation-kind (route-relation r))))) (scene-routes s))
+         ,@(map (lambda (r) (link w r (relation-look (route-relation r)))) (scene-routes s))
          ,@(map (lambda (t) (node t (hash-ref (scene-boxes s) (thing-id t)))) (web-things (scene-web s)))
          ,@(map (lambda (b) (bubble-name-text b (cluster-colour b))) (scene-bubbles s))
-         ,@(for/list ([k (in-list shown)] [i (in-naturals)])
-             (define says (relation-says (findf (lambda (r) (equal? (relation-kind r) k)) relations)))
+         ,@(for/list ([k (in-list in-order)] [i (in-naturals)])
+             (define says (if (eq? k 'several) "in more ways than one" (kind-says (web-kind w k))))
              (legend-line (kind-look k) says (+ left 14) (+ legend-top (* 20 i)))))))
 
-;; How a kind of relation is drawn.
-(struct look (kind arrow colour dashes))
+(define (kinds-of r) (map tie-kind (relation-ties r)))
+
+;; How a kind of relation is drawn, or a link of several.
+(struct look (arrow colour dashes))
 
 (define (edges-of s)
   (define points
@@ -92,10 +110,10 @@ CSS
 (define (node t b)
   (define-values (w h) (values (box-at-width b) (box-at-height b)))
   (define-values (x y) (values (point-x (box-at-middle b)) (point-y (box-at-middle b))))
-  `(g ((class "thing") (data-thing ,(thing-id t)))
+  `(g ((class ,(if (string=? (thing-note t) "") "thing" "thing noted")) (data-thing ,(thing-id t)))
       (title () ,(string-append (thing-name t) ": " (thing-line t)))
       ,(outline-of (thing-nature t) (- x (/ w 2)) (- y (/ h 2)) w h)
-      (text ((x ,(number x)) (y ,(number y))) ,(thing-name t))))
+      (text ((x ,(number x)) (y ,(number y))) ,(label-of t))))
 
 ;; The shape says the thing's nature: a place is a drum, a wish written down is round, something observed is slanted.
 (define (outline-of nature x y w h)
@@ -113,14 +131,18 @@ CSS
     [("cluster") (rect 10)]
     [else (rect 3)]))
 
-(define (link r how)
+(define (link w r how)
   (define one (route-relation r))
-  `(g ((class "link") (data-kind ,(relation-kind one)) (data-from ,(relation-from one)) (data-to ,(relation-to one)))
-      (title () ,(string-join (list (relation-from one) (words-of one) (relation-to one)) " "))
+  (define lines (words-of w one))
+  `(g ((class "link") (data-kind ,(string-join (kinds-of one) " ")) (data-from ,(relation-from one)) (data-to ,(relation-to one)))
+      (title () ,(string-join (list (relation-from one) (string-join lines ", ") (relation-to one)) " "))
       ,(line (string-append "M" (at (route-from r)) "Q" (at (route-bend r)) " " (at (route-to r))) how)
-      ,@(if (route-words r)
-            `((text ((class "says") (x ,(number (point-x (route-words r)))) (y ,(number (point-y (route-words r))))) ,(words-of one)))
-            '())))
+      ,@(if (route-words r) (map (lambda (line place) (written line place)) lines (line-places (route-words r) (length lines))) '())))
+
+(define (written line p) `(text ((class "says") (x ,(number (point-x p))) (y ,(number (point-y p)))) ,line))
+;; The middles of n lines around the middle of them all.
+(define (line-places p n)
+  (for/list ([i (in-range n)]) (point (point-x p) (+ (point-y p) (* line-height (- i (/ (sub1 n) 2)))))))
 
 (define (line d how)
   `(path ((d ,d) (stroke ,(look-colour how)) (stroke-dasharray ,(look-dashes how)) (marker-end ,(format "url(#~a)" (look-arrow how))))))
@@ -130,6 +152,6 @@ CSS
            (path ((d "M0 0L8 4L0 8Z") (fill ,(look-colour how)) (stroke "none")))))
 
 (define (legend-line how says x y)
-  `(g ((class "link key") (data-kind ,(look-kind how)))
+  `(g ((class "link key"))
       ,(line (string-append "M" (numbers x y) "L" (numbers (+ x 44) y)) how)
       (text ((class "legend") (x ,(number (+ x 54))) (y ,(number (+ y 4)))) ,says)))

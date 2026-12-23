@@ -1,6 +1,6 @@
 # Data and knowledge
 
-A database made of text files, and the way a project's knowledge is kept in it. [The whole web](README.md)
+A database made of text files, and the way a project's knowledge is kept in it. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Data and knowledge and what it is tied to](pictures/group-data.svg)
 

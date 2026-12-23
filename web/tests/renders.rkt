@@ -4,12 +4,12 @@
          "../renders/svg.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "samples.rkt")
 
 (define (drawn w #:say-links? [say? #t])
-  (scene->svg (compose-scene w (sizes #:say-links? say?) 'near)
-              #:name "one" #:kinds '("built-with" "runs" "follows") #:clusters '("tools" "base" "paper")))
+  (scene->svg (compose-scene w (sizes w #:say-links? say?) 'near)
+              #:name "one" #:clusters '("tools" "base" "paper")))
 (define picture (drawn small))
 (define (count-of needle text) (length (regexp-match* (regexp-quote needle) text)))
 (define (root-of text) (element-name (document-element (read-xml (open-input-string text)))))
-(define (web-of line) (make-web (list (thing "a" "a" line "tool" "place" "" #f)) '() '()))
+(define (web-of line) (make-web kinds (list (thing "a" "a" line "tool" "place" "" #f)) '() '()))
 
 (test-case "the picture is XML, and holds each thing, link and cluster once"
   (check-equal? (root-of picture) 'svg)
@@ -18,7 +18,7 @@
   (check-equal? (count-of "data-cluster=" picture) (length clusters)))
 
 (test-case "an empty web and a lone thing are pictures too"
-  (check-equal? (root-of (drawn (make-web '() '() '()))) 'svg)
+  (check-equal? (root-of (drawn (make-web '() '() '() '()))) 'svg)
   (check-equal? (count-of "data-thing=" (drawn (web-of "")) ) 1))
 
 (test-case "each link says what it means, or only the legend does"
@@ -45,3 +45,13 @@
   (check-false (regexp-match? #rx"(src|href)=\"[^\"#]" page))
   (define data (second (regexp-match #rx"application/json\">(.*?)</script>" page)))
   (check-equal? (hash-ref (first (hash-ref (string->jsexpr data) 'things)) 'line) line))
+
+(test-case "one link of several ties says each, on its own line, and can be found by each"
+  (define both (drawn (make-web kinds things (list (relation "saw" "plane" (list (tie "built-with" 3) (tie "runs" 1)))) '())))
+  (check-equal? (count-of "data-from=" both) 1)
+  (check-true (string-contains? both "data-kind=\"built-with runs\""))
+  (check-true (string-contains? both ">is built with ×3<"))
+  (check-true (string-contains? both ">in more ways than one<")))
+
+(test-case "a thing says how it stands when that is worth saying"
+  (check-true (string-contains? (drawn (make-web '() (list (thing "a" "a" "" "tool" "place" "retired" #f)) '() '())) ">a (retired)<")))

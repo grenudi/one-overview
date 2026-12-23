@@ -1,6 +1,6 @@
 # Linux on the desk
 
-Programs and Arch packages for a daily Linux machine, made for anybody. [The whole web](README.md)
+Programs and Arch packages for a daily Linux machine, made for anybody. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Linux on the desk and what it is tied to](pictures/group-desk.svg)
 

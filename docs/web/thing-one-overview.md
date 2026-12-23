@@ -9,4 +9,6 @@ Home: [one-overview](https://github.com/grenudi/one-overview). In: [How agents w
 - one-overview is built with [argenv](thing-argenv.md)
 - one-overview keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

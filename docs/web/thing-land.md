@@ -6,8 +6,10 @@ Home: [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs). In: 
 
 ![land with all its ties](pictures/thing-land.svg)
 
+- [ideal-agent](thing-ideal-agent.md) ships land
 - [lpoco-host](thing-lpoco-host.md) runs land
 - [lpoco-lab](thing-lpoco-lab.md) runs land
-- [ideal-agent](thing-ideal-agent.md) ships land
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

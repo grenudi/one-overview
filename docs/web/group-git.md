@@ -1,6 +1,6 @@
 # Git and packages
 
-Forks and pins kept in step, and packages built, signed and served. [The whole web](README.md)
+Forks and pins kept in step, and packages built, signed and served. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Git and packages and what it is tied to](pictures/group-git.svg)
 

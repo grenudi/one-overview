@@ -6,13 +6,15 @@ Home: [tad](https://github.com/creation-guidelines/tad-engine). In: [Data and kn
 
 ![tad with all its ties](pictures/thing-tad.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) runs tad
 - [ikb](thing-ikb.md) is built with tad
+- [ikb](thing-ikb.md) runs tad
 - [lab-agent](thing-lab-agent.md) is built with tad
+- [lpoco-lab](thing-lpoco-lab.md) runs tad
 - tad is built with [argenv](thing-argenv.md)
 - tad is built with [schema-from-types](thing-schema-from-types.md)
-- [ideal-knowledge-base](thing-ideal-knowledge-base.md) runs tad
-- [ikb](thing-ikb.md) runs tad
-- [lpoco-lab](thing-lpoco-lab.md) runs tad
-- tad runs [conveyor](thing-conveyor.md)
+- tad calls the workflows of [conveyor](thing-conveyor.md)
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

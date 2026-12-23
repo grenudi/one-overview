@@ -2,16 +2,17 @@
 ;; A web is whole, or it is refused.
 (require rackunit "../model/web.rkt" "samples.rkt")
 
-(define-syntax-rule (refused why things relations clusters) (check-exn why (lambda () (make-web things relations clusters))))
-(define (tie from to) (relation from "runs" "runs" to 1))
+(define-syntax-rule (refused why things relations clusters) (check-exn why (lambda () (make-web kinds things relations clusters))))
+(define (ties from to [kind "runs"]) (relation from to (list (tie kind 1))))
 (define (of own members) (cluster "c" "C" "" own members))
 
 (check-equal? (thing-line (web-thing small "saw")) "what saw is for")
-(check-equal? (web-kinds small) '("built-with" "runs" "follows"))
-(refused #rx"not in the web.*\"glue\"" things (list (tie "saw" "glue")) '())
+(check-equal? (kind-means (web-kind small "runs")) "Starts it.")
+(refused #rx"kind is named.*\"eats\"" things (list (ties "saw" "plane" "eats")) '())
+(refused #rx"not in the web.*\"glue\"" things (list (ties "saw" "glue")) '())
 (refused #rx"not in the web.*\"glue\"" things '() (list (of '() '("glue"))))
 (refused #rx"two things have one name" (cons (car things) things) '() '())
-(refused #rx"tied to itself" things (list (tie "saw" "saw")) '())
+(refused #rx"tied to itself" things (list (ties "saw" "saw")) '())
 (refused #rx"no members" things '() (list (of '() '())))
 (refused #rx"a member twice" things '() (list (of '("saw") '("saw" "saw"))))
 (refused #rx"own thing is not its member" things '() (list (of '("saw") '("plane"))))

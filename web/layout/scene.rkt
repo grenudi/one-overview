@@ -27,23 +27,24 @@
 ;; is near one thing or group are read on a phone too, so they stand rather high; everything needs a wide screen.
 (define distances (hash 'groups '(0.9 170) 'near '(0.7 105) 'everything '(1.5 95)))
 
-;; The things stand as close as they can, and then wider, until no link misleads; failing that, the least misleading.
-(define wider '(1 1.3 1.6 1.9))
+;; The things stand as close as they can, and then wider, until no thing stands in a circle not its own and no link misleads.
+;; A link may mislead where nothing better is found; a circle may not hold a stranger, so then there is no picture.
+(define wider '(1 1.3 1.6 1.9 2.4))
 (define (compose-scene w sizes detail)
   (define-values (shape apart) (apply values (hash-ref distances detail)))
-  (define (at-width by) (place-words (lay-out w (measure-thing sizes) #:shape shape #:apart (* by apart)) sizes))
   (let try ([left wider] [best #f] [best-count +inf.0])
-    (cond
-      [(null? left) best]
-      [else
-       (define s (at-width (car left)))
-       (define count (length (misleading s)))
-       (cond [(zero? count) s]
-             [(< count best-count) (try (cdr left) s count)]
-             [else (try (cdr left) best best-count)])])))
+    (define p (lay-out w (measure-thing sizes) #:shape shape #:apart (* (car left) apart)))
+    (define s (if (and (pair? (intruders p)) (or best (pair? (cdr left)))) #f (place-words p sizes)))
+    (define count (if s (length (misleading s)) +inf.0))
+    (define-values (better better-count) (if (< count best-count) (values s count) (values best best-count)))
+    (if (or (eqv? better-count 0) (null? (cdr left))) better (try (cdr left) better better-count))))
 
-;; The names and links of a layout already made.
+;; The names and links of a layout already made. A layout in which a thing stands in a circle it does not lie in is refused:
+;; its picture would say something untrue.
 (define (place-words p sizes)
+  (define strangers (intruders p))
+  (unless (null? strangers)
+    (raise-arguments-error 'place-words "a thing stands in a circle it does not lie in" "things and circles" strangers))
   (define boxes (hash-values (placed-boxes p)))
   (define-values (bubbles names) (named-bubbles p (measure-name sizes) boxes))
   (scene (placed-web p) (placed-boxes p) bubbles (routes p (measure-words sizes) (append names boxes))))

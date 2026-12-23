@@ -6,6 +6,7 @@
           [group-page (-> string? string?)]
           [home-link (-> web? string? string?)]
           [ties-in-words (-> web? string? string?)]
+          [kinds-table (-> web? string?)]
           [things-table (-> web? (listof string?) string?)]
           [foot (-> string? string?)]))
 
@@ -20,8 +21,14 @@
 ;; Its ties both ways, a sentence each: "ikb runs tad".
 (define (ties-in-words w id)
   (define (named other) (if (equal? other id) (md-text (thing-name (web-thing w id))) (md-link (thing-name (web-thing w other)) (thing-page other))))
-  (define mine (filter (lambda (r) (or (equal? (relation-from r) id) (equal? (relation-to r) id))) (web-relations w)))
-  (string-join (for/list ([r (in-list mine)]) (string-append "- " (named (relation-from r)) " " (relation-says r) " " (named (relation-to r)))) "\n"))
+  (string-join
+   (for*/list ([r (in-list (web-relations w))] #:when (member id (list (relation-from r) (relation-to r))) [t (in-list (relation-ties r))])
+     (string-append "- " (named (relation-from r)) " " (kind-says (web-kind w (tie-kind t))) " " (named (relation-to r))))
+   "\n"))
+
+;; What each kind of tie means.
+(define (kinds-table w)
+  (md-table '("A link says" "It means") (map (lambda (k) (list (md-text (kind-says k)) (md-text (kind-means k)))) (web-kinds w))))
 
 (define (things-table w ids)
   (md-table '("Thing" "What it is for" "Sort" "Closer")

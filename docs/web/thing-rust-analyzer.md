@@ -8,4 +8,6 @@ Home: [rust-analyzer](https://github.com/grenudi/rust-analyzer). In: [Editing Ru
 
 - [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md) is built with rust-analyzer
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

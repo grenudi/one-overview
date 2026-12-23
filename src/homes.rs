@@ -1,5 +1,5 @@
 //! What the homes say of their things, read from the files whose formats they declare: a Cargo.toml (its line, what it is
-//! built with), a workflow (whose workflows it runs), idealkb.toml (what a base follows), packaging/conveyor.toml (which
+//! built with), a workflow (whose workflows it calls), idealkb.toml (what a base follows), packaging/conveyor.toml (which
 //! packages a repository serves), and GitHub's own description and fork parent. Pure: texts in, rows out.
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -106,7 +106,7 @@ fn stated(
     let whole = |repo: &str| owners.of_repository(repo).map(str::to_owned);
     if file.starts_with(".github/workflows/") {
         let workflow: Yaml = serde_norway::from_str(text).with_context(|| format!("{repo}: {file}"))?;
-        return Ok(uses(&workflow).iter().filter_map(|repo| whole(repo)).map(|to| (Relation::Runs, to)).collect());
+        return Ok(uses(&workflow).iter().filter_map(|repo| whole(repo)).map(|to| (Relation::CallsWorkflows, to)).collect());
     }
     let table = parsed(text, repo, file)?;
     Ok(match file {

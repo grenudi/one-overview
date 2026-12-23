@@ -28,7 +28,7 @@
 {"id":"software-engineering-canon","group":"agents","sort":"rules","repo":"creation-guidelines/software-engineering-canon","path":null,"standing":"active","line":null}
 {"id":"ideal-project-playbook","group":"agents","sort":"rules","repo":"creation-guidelines/ideal-project-playbook","path":null,"standing":"paused","line":null}
 {"id":"agent-access-oco","group":"agents","sort":"idea","repo":"creation-guidelines/agent-access-oco","path":null,"standing":"idea","line":null}
-{"id":"lab-agent","group":"agents","sort":"tool","repo":"creation-guidelines/lab-agent","path":null,"standing":"retiring","line":null}
+{"id":"lab-agent","group":"agents","sort":"tool","repo":"creation-guidelines/lab-agent","path":null,"standing":"retired","line":null}
 {"id":"one-overview","group":"agents","sort":"base","repo":"grenudi/one-overview","path":null,"standing":"active","line":null}
 {"id":"rhizoid","group":"git","sort":"tool","repo":"git-rhizoid/rhizoid","path":null,"standing":"active","line":null}
 {"id":"rhizoid-log","group":"git","sort":"base","repo":"git-rhizoid/git-rhizoid.github.io","path":null,"standing":"active","line":null}

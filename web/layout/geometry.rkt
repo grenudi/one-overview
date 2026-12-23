@@ -5,7 +5,7 @@
 (struct point (x y) #:transparent)
 ;; A box by its middle, its width and its height.
 (struct box-at (middle width height) #:transparent)
-(provide (struct-out point) (struct-out box-at) corners hull mean distance overlap how-far-out edge-point clearest)
+(provide (struct-out point) (struct-out box-at) corners hull mean distance overlap how-far-out edge-point clearest dots-around)
 
 (define (corners b)
   (define x (point-x (box-at-middle b)))
@@ -64,3 +64,10 @@
 
 ;; Of the places for some words, the one that covers least of what is already there; the first of equals.
 (define (clearest places taken) (argmin (lambda (b) (for/sum ([t (in-list taken)]) (overlap b t))) places))
+
+;; A box's middle, corners and points along its sides, close enough together that nothing of a cluster's size slips between.
+(define (dots-around b)
+  (define at (corners b))
+  (define (between p q share) (point (+ (point-x p) (* share (- (point-x q) (point-x p)))) (+ (point-y p) (* share (- (point-y q) (point-y p))))))
+  (cons (box-at-middle b)
+        (for*/list ([(p q) (in-parallel at (append (cdr at) (list (car at))))] [share (in-list '(0 0.2 0.4 0.6 0.8))]) (between p q share))))

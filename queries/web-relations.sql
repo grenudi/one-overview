@@ -1,8 +1,7 @@
--- Every relation between our things, read from the homes or said here, with what its kind says along the arrow.
+-- Every relation between our things, read from the homes or said here.
 SELECT
   r."from",
   r.kind,
-  k.says,
   r."to"
 FROM
   (
@@ -22,6 +21,6 @@ FROM
   ) r
   JOIN relation_kinds k ON k.id = r.kind
 ORDER BY
-  k.seq,
   r."from",
+  k.seq,
   r."to";

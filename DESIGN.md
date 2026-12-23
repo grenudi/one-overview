@@ -20,13 +20,17 @@ asks where something lives: `tad q what --name NAME`. Someone who wants one tool
 **What is kept here.** Only what no other place says: the group a thing is in and any second one it lies in too, its sort,
 whether it is active, and the few ties no file states, each with its reason. The one line about a thing is its home's own line.
 
-**The ties.** Four between our things, and one to others. What each says is a row (`relation_kinds`).
+**The ties.** Six between our things, and one to others. What each says and means is a row (`relation_kinds`), shown on
+[the web's page](docs/web/README.md#what-the-links-mean). A word is kept only if it is true of real cases: a repository does not
+"run" the conveyor, it calls its workflows.
 
 | Tie | Read from | Typed here |
 |---|---|---|
-| is built with | `Cargo.toml` | when it is not a crate: a phone's lab and its kernel |
-| runs | the workflows a workflow calls | a program that starts another |
-| ships | the package repository's own list | what a bundle carries |
+| is built with | `Cargo.toml` | - |
+| builds | - | a phone's lab and its kernel |
+| runs | - | a program that starts another |
+| calls the workflows of | the workflows | - |
+| ships | the package repository's own list | what a bundle or an image carries |
 | keeps its records by | `idealkb.toml` | - |
 | is a fork of | GitHub | - |
 
@@ -38,7 +42,7 @@ it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each
 | `model` | things, relations, clusters; refuses a web that is not whole | nothing of ours |
 | `sources` | asks tad, by named queries | model |
 | `views` | what is shown at a level of detail | model |
-| `layout` | where everything stands: circles first, no thing in a circle it is not in, links bent around what they do not concern | model |
+| `layout` | where everything stands: circles first, links bent around what they do not concern. A drawing in which a circle holds a stranger is refused | model |
 | `renders` | one module for each output: SVG, Markdown, the page to click | model, layout |
 | `documents` | the pages, put together from pieces | all but sources |
 

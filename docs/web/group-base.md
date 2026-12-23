@@ -1,6 +1,6 @@
 # Foundations
 
-Small libraries that many of our programs are built with. [The whole web](README.md)
+Small libraries that many of our programs are built with. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Foundations and what it is tied to](pictures/group-base.svg)
 

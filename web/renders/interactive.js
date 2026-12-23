@@ -44,11 +44,11 @@ function show(level) {
 choice.addEventListener("change", () => { show(choice.value); forget(); });
 document.getElementById("whole").addEventListener("click", () => { look(shown(), shown().whole.split(/\s+/)); forget(); });
 
-for (const [kind, says] of new Map(web.relations.map(r => [r.kind, r.says]))) {
-  const label = make("label"), tick = Object.assign(make("input"), { type: "checkbox", checked: true });
+for (const { id: kind, says, means } of web.kinds) {
+  const label = Object.assign(make("label"), { title: means }), tick = Object.assign(make("input"), { type: "checkbox", checked: true });
   tick.addEventListener("change", () => {
     tick.checked ? off.delete(kind) : off.add(kind);
-    for (const link of document.querySelectorAll(".link")) link.classList.toggle("off", off.has(link.dataset.kind));
+    for (const link of document.querySelectorAll(".link:not(.key)")) link.classList.toggle("off", link.dataset.kind.split(" ").every(k => off.has(k)));
   });
   label.append(tick, " " + says);
   document.getElementById("kinds").append(label);
@@ -69,7 +69,7 @@ function tell(id) {
   about.replaceChildren();
   if (thing) {
     about.append(make("h2", thing.id), make("p", thing.line), make("p", thing.sort + (thing.note ? ", " + thing.note : "")));
-    about.append(Object.assign(make("a", "Its home"), { href: thing.home }), list(ofGroups, links.map(r => [r.from, r.says, r.to]), id));
+    about.append(Object.assign(make("a", "Its home"), { href: thing.home }), list(ofGroups, links.flatMap(r => r.kinds.map(k => [r.from, web.kinds.find(one => one.id === k).says, r.to])), id));
   } else if (cluster) {
     const open = make("button", "Show this group");
     open.addEventListener("click", () => { show("group-" + id); forget(); });

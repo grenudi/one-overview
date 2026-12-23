@@ -6,9 +6,11 @@ Home: [arch-repository](https://github.com/grenudi/arch-repository). In: [Linux 
 
 ![arch-repository with all its ties](pictures/thing-arch-repository.svg)
 
-- arch-repository runs [conveyor](thing-conveyor.md)
+- arch-repository calls the workflows of [conveyor](thing-conveyor.md)
 - arch-repository ships [lem-arch](thing-lem-arch.md)
 - arch-repository ships [low-latency-arch](thing-low-latency-arch.md)
 - arch-repository ships [rust-ide-one](thing-rust-ide-one.md)
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

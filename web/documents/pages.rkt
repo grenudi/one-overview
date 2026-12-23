@@ -7,6 +7,7 @@
           [broken-links (-> (hash/c string? string?) #:way-home string? (listof (cons/c string? string?)))]))
 
 (define title "The web of everything we make")
+(define meanings "README.md#what-the-links-mean")
 (define (picture-file name) (string-append "pictures/" name ".svg"))
 
 ;; way-home: the way from these pages to the repository's root.
@@ -38,9 +39,13 @@
 
 @md-image["Our groups, and how the things in them are tied" (picture-file "groups")]
 
-Each arrow says what it means, and how many times. Closer: a page for each group below, @md-link["everything in one picture" (picture-file "everything")], and @md-link["a page to zoom and click" "web.html"] (save it and open it in a browser).
+Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, @md-link["everything in one picture" (picture-file "everything")], and @md-link["a page to zoom and click" "web.html"] (save it and open it in a browser).
 
 @(string-join (map (lambda (g) (group-in-a-line w g)) (web-clusters w)) "\n\n")
+
+## What the links mean
+
+@kinds-table[w]
 
 @foot[way-home]
 })
@@ -53,7 +58,7 @@ Each arrow says what it means, and how many times. Closer: a page for each group
   (define guests (remove* (cluster-own g) (cluster-members g)))
   @string-append{# @md-text[(cluster-title g)]
 
-@md-text[(cluster-line g)] @md-link["The whole web" "README.md"]
+@md-text[(cluster-line g)] @md-link["The whole web" "README.md"]. @md-link["What the links mean" meanings].
 
 @md-image[(string-append (cluster-title g) " and what it is tied to") (picture-file (string-append "group-" (cluster-id g)))]
 
@@ -74,7 +79,7 @@ Home: @home-link[w id]. In: @(string-join (map (lambda (g) (md-link (cluster-tit
 
 @md-image[(string-append (thing-name t) " with all its ties") (picture-file (string-append "thing-" id))]
 
-@(if (string=? ties "") "It has no ties to our other things." ties)
+@(if (string=? ties "") "It has no ties to our other things." (string-append ties "\n\n" (md-link "What the links mean" meanings) "."))
 
 @foot[way-home]
 })
@@ -84,5 +89,5 @@ Home: @home-link[w id]. In: @(string-join (map (lambda (g) (md-link (cluster-tit
   (for*/list ([(file page) (in-hash files)]
               #:when (path-has-extension? file #".md")
               [target (in-list (md-links page))]
-              #:unless (or (string-prefix? target "https://") (string-prefix? target way-home) (hash-has-key? files target)))
+              #:unless (or (string-prefix? target "https://") (string-prefix? target way-home) (hash-has-key? files (car (string-split target "#")))))
     (cons file target)))

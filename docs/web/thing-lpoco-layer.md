@@ -10,4 +10,6 @@ Home: [lpoco-layer](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/layer
 - lpoco-layer is built with [lpoco-manifest](thing-lpoco-manifest.md)
 - lpoco-layer is built with [osfact](thing-osfact.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

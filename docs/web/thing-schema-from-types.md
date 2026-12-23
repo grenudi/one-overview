@@ -9,4 +9,6 @@ Home: [schema-from-types](https://github.com/grenudi/schema-from-types). In: [Da
 - [rhizoid](thing-rhizoid.md) is built with schema-from-types
 - [tad](thing-tad.md) is built with schema-from-types
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -14,4 +14,6 @@ Home: [lpoco-manifest](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/ma
 - lpoco-manifest is built with [argenv](thing-argenv.md)
 - lpoco-manifest is built with [osfact](thing-osfact.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

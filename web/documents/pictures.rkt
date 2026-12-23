@@ -9,9 +9,8 @@
           [picture-around-thing (-> web? string? string?)]))
 
 (define (drawn name whole shown detail #:say-links? [say-links? #t])
-  (scene->svg (compose-scene shown (sizes #:say-links? say-links?) detail)
+  (scene->svg (compose-scene shown (sizes shown #:say-links? say-links?) detail)
               #:name name
-              #:kinds (web-kinds whole)
               #:clusters (map cluster-id (web-clusters whole))))
 
 (define (picture-of-groups w) (drawn "groups" w (as-clusters w) 'groups))

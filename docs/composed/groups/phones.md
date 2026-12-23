@@ -25,12 +25,12 @@ flowchart LR
     surya_lab[("surya-lab")]
     sxmo_deviceprofiles["sxmo-deviceprofiles"]
   end
-  google_walleye_lab --> linux
   google_walleye_lab --> lpoco_attended
+  google_walleye_lab -.->|builds| linux
   google_walleye_lab -.->|runs| lpoco_bringup
-  google_walleye_lab -.->|runs| lpoco_health
   google_walleye_lab -.->|runs| lpoco_lab
   google_walleye_lab -.->|runs| osfact
+  google_walleye_lab ==>|ships| lpoco_health
   lpoco_attended --> lpoco_manifest
   lpoco_attended -.->|runs| lpoco_bringup
   lpoco_attended -.->|runs| lpoco_lab
@@ -46,8 +46,8 @@ flowchart LR
   lpoco_layer --> lpoco_manifest
   lpoco_layer --> osfact
   lpoco_manifest --> osfact
-  surya_lab --> linux
   surya_lab --> lpoco_attended
+  surya_lab -.->|builds| linux
   surya_lab -.->|runs| lpoco_lab
   argenv["argenv"]
   ideal_agent["ideal-agent"]
@@ -68,7 +68,7 @@ A plain arrow reads "is built with". A box is a program, a library or a package;
 | Thing | What it is for | Sort | Uses |
 |---|---|---|---|
 | [device-template](https://github.com/linux-phone-oco/device-template) | A new phone's lab is a new device.toml: the conveyor (devlab) for any postmarketOS phone - surya was the first, not the mould | phone's lab | follows ideal-knowledge-base |
-| [google-walleye-lab](https://github.com/linux-phone-oco/google-walleye-lab) | The bring-up lab for the Google Pixel 2 (walleye, MSM8998): mainline Linux, fastboot-first, Android kept as the reference | phone's lab | built with argenv, built with linux, built with lpoco-attended, runs lpoco-bringup, runs lpoco-health, runs lpoco-lab, runs osfact, follows ideal-knowledge-base |
+| [google-walleye-lab](https://github.com/linux-phone-oco/google-walleye-lab) | The bring-up lab for the Google Pixel 2 (walleye, MSM8998): mainline Linux, fastboot-first, Android kept as the reference | phone's lab | built with argenv, built with lpoco-attended, builds linux, runs lpoco-bringup, runs lpoco-lab, runs osfact, ships lpoco-health, follows ideal-knowledge-base |
 | [linux](https://github.com/grenudi/linux) | Mainline Linux kernel work for Qualcomm SM7150 phones - patches on their way upstream. | fork of [sm7150-mainline/linux](https://github.com/sm7150-mainline/linux) |  |
 | [linux-phone-docs](https://github.com/linux-phone-oco/docs) | The project's memory: which phone does what, how we know, why we decided, what is next. | knowledge base | runs rhizoid, follows ideal-knowledge-base |
 | [lpoco](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/lpoco) | lpoco: one front door for the linux-phone-oco tools - `lpoco NAME args` runs `lpoco-NAME` | tool | built with argenv |
@@ -82,5 +82,5 @@ A plain arrow reads "is built with". A box is a program, a library or a package;
 | [lpoco-manifest](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/manifest) | lpoco manifest: device.toml declared once - the types every lpoco program reads, unknown fields refused, its JSON Schema projected | library | built with argenv, built with osfact |
 | [lpoco-tone](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/tone) | Make a test tone, and find it in a recording - so a device's speaker can test its microphone | tool | built with argenv |
 | [osfact](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/osfact) | osfact (os-factory): a device's installable image and its install command, from the device's declaration, a distro profile and the proven parts - any distro, any device | tool | built with argenv |
-| [surya-lab](https://github.com/linux-phone-oco/surya-lab) | The bring-up lab for the POCO X3 NFC (SM7150) as a daily-driver Linux phone: device-tree audits, safe flashing, experiments. | phone's lab | built with linux, built with lpoco-attended, runs lpoco-lab, follows ideal-knowledge-base |
+| [surya-lab](https://github.com/linux-phone-oco/surya-lab) | The bring-up lab for the POCO X3 NFC (SM7150) as a daily-driver Linux phone: device-tree audits, safe flashing, experiments. | phone's lab | built with lpoco-attended, builds linux, runs lpoco-lab, follows ideal-knowledge-base |
 | [sxmo-deviceprofiles](https://github.com/linux-phone-oco/sxmo-deviceprofiles) | Sxmo device profiles for Linux phones - tested here, then sent upstream to sxmo-utils | packages, paused |  |

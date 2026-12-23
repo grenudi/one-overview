@@ -10,4 +10,6 @@ Home: [lpoco-tone](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/tone).
 - [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-tone
 - lpoco-tone is built with [argenv](thing-argenv.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

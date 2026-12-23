@@ -1,6 +1,6 @@
 # Linux on phones
 
-Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [The whole web](README.md)
+Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Linux on phones and what it is tied to](pictures/group-phones.svg)
 

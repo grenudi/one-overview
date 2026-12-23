@@ -29,4 +29,6 @@ Home: [argenv](https://github.com/argenv-opencommons/argenv). In: [Foundations](
 - [snapall](thing-snapall.md) is built with argenv
 - [tad](thing-tad.md) is built with argenv
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)
