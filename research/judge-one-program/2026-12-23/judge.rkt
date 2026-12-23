@@ -2,8 +2,8 @@
 ;; The judgements of the map, unchanged, asked of one program's modules. In: lines of JSON from module-ties. Out: for each version
 ;; of the program how many modules and ties it has, and each circle with its modules.
 ;; racket judge.rkt [maker=a,b,c device=d,e,f] < ties.jsonl    with the two sides said, ties from the maker to the device are named
-(require json racket/list racket/string "../../../../web/model/web.rkt" "../../../../web/judgements/judgement.rkt" "../../../../web/judgements/need-in-a-circle.rkt"
-         "../../../../web/judgements/tool-on-bundle.rkt")
+(require json racket/list racket/string "../../../web/model/web.rkt" "../../../web/judgements/judgement.rkt" "../../../web/judgements/need-in-a-circle.rkt"
+         "../../../web/judgements/tool-on-bundle.rkt")
 
 (define sides
   (for/hash ([a (in-vector (current-command-line-arguments))])
