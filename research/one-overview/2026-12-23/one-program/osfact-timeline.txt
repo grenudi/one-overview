@@ -1,0 +1,15 @@
+2026-11-28-08384e6b modules=0 ties=0 circles=none maker->device=0 
+2026-11-28-fbc92255 modules=5 ties=3 circles=[2: android_bootimg boot] maker->device=0 
+2026-11-28-8ba573ff modules=9 ties=9 circles=[2: android_bootimg boot] [2: apk pkgformat] maker->device=0 
+2026-11-28-de4e9289 modules=10 ties=13 circles=[2: android_bootimg boot] [2: apk pkgformat] maker->device=1 pack>install
+2026-11-28-15c62a31 modules=12 ties=17 circles=[2: android_bootimg boot] [2: apk pkgformat] maker->device=2 declaration>install pack>install
+2026-11-28-4bcb0aa8 modules=13 ties=19 circles=[2: android_bootimg boot] [2: apk pkgformat] [2: install log] maker->device=2 declaration>install pack>install
+2026-11-28-e913baec modules=16 ties=30 circles=[2: android_bootimg boot] [2: apk pkgformat] [2: install log] maker->device=4 declaration>install pack>install relations>install schema>install
+2026-12-01-360e0a41 modules=27 ties=58 circles=[2: android_bootimg boot] [2: apk pkgformat] [2: install log] [2: mechanism nfpm] maker->device=4 declaration>install pack>install relations>install schema>install
+2026-12-02-a93733ee modules=28 ties=61 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [2: install log] [2: mechanism nfpm] maker->device=4 declaration>install pack>install relations>install schema>install
+2026-12-04-8174720d modules=33 ties=84 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [3: install lease log] [2: mechanism nfpm] maker->device=5 declaration>install declaration>lease pack>install relations>install schema>install
+2026-12-04-7c8406f1 modules=34 ties=85 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [3: install lease log] [2: mechanism nfpm] maker->device=6 declaration>install declaration>lease declaration>previous_form pack>install relations>install schema>install
+2026-12-12-700bcec2 modules=35 ties=90 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [4: install lease log slot] [2: mechanism nfpm] maker->device=8 declaration>install declaration>lease declaration>previous_form declaration>slot pack>install pack>slot relations>install schema>install
+2026-12-12-1e6ce2be modules=36 ties=99 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [5: install lease log slot slot_start] [2: mechanism nfpm] maker->device=11 declaration>install declaration>lease declaration>previous_form declaration>slot declaration>slot_start pack>install pack>lease pack>slot pack>slot_start relations>install schema>install
+2026-12-23-23e2c21f modules=39 ties=110 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [5: install lease log slot slot_start] [2: mechanism nfpm] maker->device=2 schema>install schema>install_tables
+2026-12-23-84c5d4db modules=40 ties=119 circles=[2: android_bootimg boot] [3: apk deb pkgformat] [2: distro pinned] [5: install lease log slot slot_start] [2: mechanism nfpm] maker->device=2 schema>install schema>install_tables
