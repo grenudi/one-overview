@@ -19,3 +19,17 @@ Left, in order:
    the address; an unoffered pair disabled; it opens with the fewest crossings that is readable in the window; flows marked.
 4. Tests for each new module, web/tests/layers.rkt and the old layout tests brought along; a canon review; make web; land.
 measure.rkt here prints wrong and crossings; it reads the old choices API (pairs of name and function) and needs a line changed.
+
+## For whoever takes it on
+
+- The Top's word since: find the cause of the slowness before making "everything" faster. If it is the arrow routing, offering
+  that level only with the layouts that finish is fine, said on the page. It may land in two pieces: first layouts and arrows
+  to choose from, then things that glide and the view in the address.
+- Not known yet: which step is slow for "everything". Time sprung alone first (it tries up to five widths, four starts each,
+  and routes curves to judge each), then each router alone.
+- The pinned tad and ikb are under ~/.cache/one-overview/tools/; an older tad on PATH has no `fmt`. `make web` tests and
+  checks, `make web-pages` writes, `make missed` is the daily check.
+- "tool scribble registered twice" on stderr is noise of this machine's Racket.
+- land refuses lines that main got lately and a change takes out: name each file by a `Takes-out: PATH` line in the commit.
+- The page must keep: no thing in a wrong circle (a build that fails), labels that say what is true, nothing private named.
+- Before landing: every new module needs a test (web/tests/layers.rkt holds that), and the Top asked for a canon review.
