@@ -74,7 +74,7 @@
              'levels (for/list ([l (in-list levels)])
                        (hasheq 'id (level-id l) 'web (index-of webs (level-web l)) 'note (level-note l) 'labelled (level-labelled? l)
                                'views (for/list ([v (in-list (level-views l))])
-                                        (hash-update v 'layout (lambda (id) (hash-ref title-of id)))))))))
+                                        (hash-set v 'title (hash-ref title-of (hash-ref v 'layout)))))))))
   (string-replace text "<" "\\u003c"))
 
 (define (web->jsexpr w)
