@@ -37,6 +37,12 @@ name = "waits"
 type = "string"
 pattern = "^(?s).+$"
 
+# what kind of wait it is when the item waits on something outside this base: hands (only his body can do it, on hardware), money, post (a post in his name), direction (a choice only he makes), or none (it is not the author: a SIM card, a part). A wait on the author is one of the first four, never another; an item with waits and no kind shows in `tad q author-waits` until it is put right.
+[[tables.backlog.fields]]
+name = "waits_kind"
+type = "string"
+enum = ["hands", "money", "post", "direction", "none"]
+
 # what the item waits on that is another item of this base: ids, comma-separated. It is clear when each is done - read off the data. waits stays for what is outside (the author, hardware).
 [[tables.backlog.fields]]
 name = "blocked_by"
@@ -606,10 +612,6 @@ name = "checked_on"
 type = "date"
 required = true
 
-[[rules.references]]
-field = "hardware.about"
-to = ["backlog"]
-
 
 # What a thing is and what it answers (one-research: seven kinds of thing, eleven questions each owes). kinds and
 # thing_questions are this release's rows, laid with it (data/kinds.json, data/thing_questions.json): one list,
@@ -745,7 +747,7 @@ field = "thing_answers.question"
 to = ["thing_questions"]
 
 # A composed page: a page for people written whole by one query - its md column, rows in order. page: where it is
-# written (docs/composed/NAME.md, docs/composed/FOLDER/NAME.md, or OVERVIEW.md); query: the named query that writes
+# written (docs/composed/NAME.md, docs/composed/FOLDER/NAME.md, OVERVIEW.md or README.md); query: the named query that writes
 # it; about: the subject it answers; brief: what it holds, in a line; param: the one value the query is asked with
 # (--of VALUE) when one query writes many pages of a kind. `ikb compose` writes every one, `ikb compose --check`
 # fails when a page is not what its query writes.
@@ -756,7 +758,7 @@ key = ["page"]
 name = "page"
 type = "string"
 required = true
-pattern = "^(docs/composed/([a-z0-9]+(-[a-z0-9]+)*/)?[a-z0-9]+(-[a-z0-9]+)*\\.md|docs/composed/README\\.md|OVERVIEW\\.md)$"
+pattern = "^(docs/composed/([a-z0-9]+(-[a-z0-9]+)*/)?[a-z0-9]+(-[a-z0-9]+)*\\.md|docs/composed/README\\.md|OVERVIEW\\.md|README\\.md)$"
 
 [[tables.composed_pages.fields]]
 name = "query"
