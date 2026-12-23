@@ -862,7 +862,7 @@ type = "string"
 name = "standing"
 type = "string"
 required = true
-enum = ["active", "paused", "idea", "retiring"]
+enum = ["active", "paused", "idea", "retired"]
 
 [[tables.things_made.fields]]
 name = "line"
@@ -881,7 +881,7 @@ required = true
 name = "kind"
 type = "string"
 required = true
-enum = ["built-with", "runs", "ships"]
+enum = ["built-with", "builds", "runs", "ships"]
 
 [[tables.relations.fields]]
 name = "to"
@@ -973,7 +973,7 @@ required = true
 name = "kind"
 type = "string"
 required = true
-enum = ["built-with", "runs", "ships", "follows"]
+enum = ["built-with", "calls-workflows", "ships", "follows"]
 
 [[tables.seen_relations.fields]]
 name = "to"
@@ -1065,6 +1065,11 @@ required = true
 
 [[tables.relation_kinds.fields]]
 name = "says"
+type = "string"
+required = true
+
+[[tables.relation_kinds.fields]]
+name = "means"
 type = "string"
 required = true
 

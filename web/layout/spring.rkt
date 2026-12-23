@@ -27,13 +27,14 @@
 (define (cluster-outline p c)
   (hull (append-map (lambda (id) (corners (hash-ref (placed-boxes p) id))) (cluster-members c))))
 
-;; Every thing that stands in a cluster it does not lie in, with that cluster: a picture that says something untrue.
+;; Every thing any part of whose box stands in a cluster it does not lie in, with that cluster: a picture that says something
+;; untrue.
 (define (intruders p)
   (for*/list ([c (in-list (web-clusters (placed-web p)))]
               [outline (in-value (cluster-outline p c))]
               [(id b) (in-hash (placed-boxes p))]
               #:unless (member id (cluster-members c))
-              #:when (< (how-far-out outline (box-at-middle b)) cluster-room))
+              #:when (ormap (lambda (dot) (< (how-far-out outline dot) cluster-room)) (dots-around b)))
     (cons id (cluster-id c))))
 
 ;; size-of: a thing's width and height. shape: how much wider than high the whole should be. apart: how far related things

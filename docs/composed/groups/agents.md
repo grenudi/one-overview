@@ -21,7 +21,7 @@ flowchart LR
   ideal_knowledge_base["ideal-knowledge-base"]
   tad["tad"]
   this -->|built with by 3| argenv
-  lab_agent -.->|runs| conveyor
+  lab_agent -.->|calls the workflows of| conveyor
   this --o|follows by 4| ideal_knowledge_base
   lab_agent --> tad
 ```
@@ -36,4 +36,4 @@ A plain arrow reads "is built with". A box is a program, a library or a package;
 | [software-engineering-canon](https://github.com/creation-guidelines/software-engineering-canon) | Curated canon of software design principles, type-driven techniques and architectures, as an open SQL-queryable dataset. | rules | follows ideal-knowledge-base |
 | [agent-access-oco](https://github.com/creation-guidelines/agent-access-oco) | Agent access: every tool usable by agents - two doors, a terminal driver, scenes run as evidence, offered over MCP | idea |  |
 | [ideal-project-playbook](https://github.com/creation-guidelines/ideal-project-playbook) | How to run any software project to an ideal of clarity and elegance with an agent: the idea, the loop, the guards, the automation. Text-as-data, reStructuredText. | rules, paused | follows ideal-knowledge-base |
-| [lab-agent](https://github.com/creation-guidelines/lab-agent) | A pull-based agent for a lab machine: runs the scripts it finds in a git repository, one at a time, and reports progress back through git. Outbound connections only. | tool, retiring | built with argenv, built with tad, runs conveyor |
+| [lab-agent](https://github.com/creation-guidelines/lab-agent) | A pull-based agent for a lab machine: runs the scripts it finds in a git repository, one at a time, and reports progress back through git. Outbound connections only. | tool, retired | built with argenv, built with tad, calls the workflows of conveyor |

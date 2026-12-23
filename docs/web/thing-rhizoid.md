@@ -6,8 +6,10 @@ Home: [rhizoid](https://github.com/git-rhizoid/rhizoid). In: [Git and packages](
 
 ![rhizoid with all its ties](pictures/thing-rhizoid.svg)
 
+- [linux-phone-docs](thing-linux-phone-docs.md) runs rhizoid
 - rhizoid is built with [argenv](thing-argenv.md)
 - rhizoid is built with [schema-from-types](thing-schema-from-types.md)
-- [linux-phone-docs](thing-linux-phone-docs.md) runs rhizoid
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

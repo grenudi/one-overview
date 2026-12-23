@@ -1,6 +1,6 @@
 # Research and ideas
 
-Questions worked on for their own sake, and ideas with no program yet. [The whole web](README.md)
+Questions worked on for their own sake, and ideas with no program yet. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Research and ideas and what it is tied to](pictures/group-research.svg)
 

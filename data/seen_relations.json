@@ -1,4 +1,4 @@
-{"from":"arch-repository","kind":"runs","to":"conveyor","read_from":"grenudi/arch-repository: .github/workflows/repos.yml","observed":"2026-12-23"}
+{"from":"arch-repository","kind":"calls-workflows","to":"conveyor","read_from":"grenudi/arch-repository: .github/workflows/repos.yml","observed":"2026-12-23"}
 {"from":"arch-repository","kind":"ships","to":"lem-arch","read_from":"grenudi/arch-repository: packaging/conveyor.toml","observed":"2026-12-23"}
 {"from":"arch-repository","kind":"ships","to":"low-latency-arch","read_from":"grenudi/arch-repository: packaging/conveyor.toml","observed":"2026-12-23"}
 {"from":"arch-repository","kind":"ships","to":"rust-ide-one","read_from":"grenudi/arch-repository: packaging/conveyor.toml","observed":"2026-12-23"}
@@ -11,18 +11,18 @@
 {"from":"google-walleye-lab","kind":"follows","to":"ideal-knowledge-base","read_from":"linux-phone-oco/google-walleye-lab: idealkb.toml","observed":"2026-12-23"}
 {"from":"ideal-agent","kind":"built-with","to":"argenv","read_from":"grenudi/ideal-agent: Cargo.toml","observed":"2026-12-23"}
 {"from":"ideal-agent","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/ideal-agent: idealkb.toml","observed":"2026-12-23"}
-{"from":"ideal-knowledge-base","kind":"runs","to":"conveyor","read_from":"grenudi/ideal-knowledge-base: .github/workflows/release.yml","observed":"2026-12-23"}
+{"from":"ideal-knowledge-base","kind":"calls-workflows","to":"conveyor","read_from":"grenudi/ideal-knowledge-base: .github/workflows/release.yml","observed":"2026-12-23"}
 {"from":"ideal-project-playbook","kind":"follows","to":"ideal-knowledge-base","read_from":"creation-guidelines/ideal-project-playbook: idealkb.toml","observed":"2026-12-23"}
 {"from":"ikb","kind":"built-with","to":"argenv","read_from":"grenudi/ideal-knowledge-base: ikb/Cargo.toml","observed":"2026-12-23"}
 {"from":"ikb","kind":"built-with","to":"tad","read_from":"grenudi/ideal-knowledge-base: ikb/Cargo.toml","observed":"2026-12-23"}
 {"from":"lab-agent","kind":"built-with","to":"argenv","read_from":"creation-guidelines/lab-agent: Cargo.toml","observed":"2026-12-23"}
 {"from":"lab-agent","kind":"built-with","to":"tad","read_from":"creation-guidelines/lab-agent: oco-agent/journal-in-tad/Cargo.toml","observed":"2026-12-23"}
-{"from":"lab-agent","kind":"runs","to":"conveyor","read_from":"creation-guidelines/lab-agent: .github/workflows/release-plz.yml","observed":"2026-12-23"}
-{"from":"lem-arch","kind":"runs","to":"conveyor","read_from":"grenudi/lem-arch: .github/workflows/attach.yml","observed":"2026-12-23"}
+{"from":"lab-agent","kind":"calls-workflows","to":"conveyor","read_from":"creation-guidelines/lab-agent: .github/workflows/release-plz.yml","observed":"2026-12-23"}
+{"from":"lem-arch","kind":"calls-workflows","to":"conveyor","read_from":"grenudi/lem-arch: .github/workflows/attach.yml","observed":"2026-12-23"}
 {"from":"linux-phone-docs","kind":"follows","to":"ideal-knowledge-base","read_from":"linux-phone-oco/docs: idealkb.toml","observed":"2026-12-23"}
 {"from":"logik-one","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/logik-one: idealkb.toml","observed":"2026-12-23"}
 {"from":"low-latency-arch","kind":"built-with","to":"argenv","read_from":"grenudi/low-latency-arch: charts/Cargo.toml","observed":"2026-12-23"}
-{"from":"low-latency-arch","kind":"runs","to":"conveyor","read_from":"grenudi/low-latency-arch: .github/workflows/release.yml","observed":"2026-12-23"}
+{"from":"low-latency-arch","kind":"calls-workflows","to":"conveyor","read_from":"grenudi/low-latency-arch: .github/workflows/release.yml","observed":"2026-12-23"}
 {"from":"lpoco","kind":"built-with","to":"argenv","read_from":"linux-phone-oco/lab-tools: lpoco/Cargo.toml","observed":"2026-12-23"}
 {"from":"lpoco-attended","kind":"built-with","to":"argenv","read_from":"linux-phone-oco/lab-tools: attended/Cargo.toml","observed":"2026-12-23"}
 {"from":"lpoco-attended","kind":"built-with","to":"lpoco-manifest","read_from":"linux-phone-oco/lab-tools: attended/Cargo.toml","observed":"2026-12-23"}
@@ -53,7 +53,7 @@
 {"from":"rhizoid","kind":"built-with","to":"argenv","read_from":"git-rhizoid/rhizoid: crates/rhizoid-cli/Cargo.toml","observed":"2026-12-23"}
 {"from":"rhizoid","kind":"built-with","to":"schema-from-types","read_from":"git-rhizoid/rhizoid: crates/rhizoid-core/Cargo.toml","observed":"2026-12-23"}
 {"from":"rust-ide-one","kind":"built-with","to":"argenv","read_from":"grenudi/rust-ide-one: Cargo.toml","observed":"2026-12-23"}
-{"from":"rust-ide-one","kind":"runs","to":"conveyor","read_from":"grenudi/rust-ide-one: .github/workflows/arch-piece-release.yml","observed":"2026-12-23"}
+{"from":"rust-ide-one","kind":"calls-workflows","to":"conveyor","read_from":"grenudi/rust-ide-one: .github/workflows/arch-piece-release.yml","observed":"2026-12-23"}
 {"from":"rust-ide-one","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/rust-ide-one: idealkb.toml","observed":"2026-12-23"}
 {"from":"rust-lowering-chains-lensed","kind":"built-with","to":"rust-analyzer","read_from":"grenudi/rust-lowering-chains-lensed: Cargo.toml","observed":"2026-12-23"}
 {"from":"rust-lowering-chains-lensed","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/rust-lowering-chains-lensed: idealkb.toml","observed":"2026-12-23"}
@@ -63,5 +63,5 @@
 {"from":"surya-lab","kind":"follows","to":"ideal-knowledge-base","read_from":"linux-phone-oco/surya-lab: idealkb.toml","observed":"2026-12-23"}
 {"from":"tad","kind":"built-with","to":"argenv","read_from":"creation-guidelines/tad-engine: tad/Cargo.toml","observed":"2026-12-23"}
 {"from":"tad","kind":"built-with","to":"schema-from-types","read_from":"creation-guidelines/tad-engine: tad/Cargo.toml","observed":"2026-12-23"}
-{"from":"tad","kind":"runs","to":"conveyor","read_from":"creation-guidelines/tad-engine: .github/workflows/release.yml","observed":"2026-12-23"}
+{"from":"tad","kind":"calls-workflows","to":"conveyor","read_from":"creation-guidelines/tad-engine: .github/workflows/release.yml","observed":"2026-12-23"}
 {"from":"tad-dbgate","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/tad-dbgate: idealkb.toml","observed":"2026-12-23"}

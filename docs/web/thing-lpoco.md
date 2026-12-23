@@ -8,4 +8,6 @@ Home: [lpoco](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/lpoco). In:
 
 - lpoco is built with [argenv](thing-argenv.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -3,17 +3,19 @@
 (require rackunit racket/list "../model/web.rkt" "../views/levels.rkt" "samples.rkt")
 
 (define (names w) (sort (map thing-id (web-things w)) string<?))
+(define (said w)
+  (for/list ([r (in-list (web-relations w))])
+    (list* (relation-from r) (relation-to r) (map (lambda (t) (cons (tie-kind t) (tie-count t))) (relation-ties r)))))
 
-(test-case "the clusters as things, their relations counted, none to itself"
-  (define w (as-clusters small))
-  (check-equal? (names w) '("base" "paper" "tools"))
-  (check-equal? (map (lambda (r) (list (relation-from r) (relation-kind r) (relation-to r) (relation-count r))) (web-relations w))
-                '(("tools" "built-with" "base" 2) ("paper" "follows" "tools" 1))))
+(test-case "the clusters as things: one relation between two, its kinds counted, none to itself"
+  (define also (make-web kinds things (cons (relation "plane" "words" (list (tie "runs" 1))) relations) clusters))
+  (check-equal? (names (as-clusters also)) '("base" "paper" "tools"))
+  (check-equal? (said (as-clusters also)) '(("tools" "base" ("built-with" . 2) ("runs" . 1)) ("paper" "tools" ("follows" . 1)))))
 
 (test-case "around a cluster: its things, what they are tied to, and only the relations that touch it"
   (define w (around-cluster small "paper"))
   (check-equal? (names w) '("notes" "plan" "plane" "trial"))
-  (check-equal? (map relation-kind (web-relations w)) '("follows"))
+  (check-equal? (said w) '(("notes" "plane" ("follows" . 1))))
   (check-equal? (cluster-members (web-cluster w "tools")) '("plane")))
 
 (test-case "around a thing: all its relations, both ways"

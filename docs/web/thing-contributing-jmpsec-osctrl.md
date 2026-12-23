@@ -8,4 +8,6 @@ Home: [contributing-jmpsec-osctrl](https://github.com/grenudi/contributing-jmpse
 
 - contributing-jmpsec-osctrl keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

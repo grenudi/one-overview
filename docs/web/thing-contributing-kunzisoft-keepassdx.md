@@ -8,4 +8,6 @@ Home: [contributing-kunzisoft-keepassdx](https://github.com/grenudi/contributing
 
 - contributing-kunzisoft-keepassdx keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -24,9 +24,16 @@ WITH
       (
         VALUES
           ('built-with', 'built with', '-->', 1),
-          ('runs', 'runs', '-.->', 2),
-          ('ships', 'ships', '==>', 3),
-          ('follows', 'follows', '--o', 4)
+          ('builds', 'builds', '-.->', 2),
+          ('runs', 'runs', '-.->', 3),
+          (
+            'calls-workflows',
+            'calls the workflows of',
+            '-.->',
+            4
+          ),
+          ('ships', 'ships', '==>', 5),
+          ('follows', 'follows', '--o', 6)
       ) AS w (kind, said, arrow, seq)
   ),
   things AS (

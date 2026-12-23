@@ -44,7 +44,7 @@ pub struct SeenResting {
 #[serde(rename_all = "kebab-case")]
 pub enum Relation {
     BuiltWith,
-    Runs,
+    CallsWorkflows,
     Ships,
     Follows,
 }

@@ -8,7 +8,9 @@ Home: [lpoco-host](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/host).
 
 - lpoco-host is built with [argenv](thing-argenv.md)
 - lpoco-host is built with [lpoco-manifest](thing-lpoco-manifest.md)
-- [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-host
 - lpoco-host runs [land](thing-land.md)
+- [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-host
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -82,7 +82,7 @@ fn relations_are_read_from_the_files_that_state_them() {
         ("notes", Relation::Follows, "words"),
         ("plane", Relation::BuiltWith, "editor"),
         ("saw", Relation::BuiltWith, "words"),
-        ("tools", Relation::Runs, "words"),
+        ("tools", Relation::CallsWorkflows, "words"),
     ];
     assert_eq!(read, expected.map(|(from, kind, to)| (from.to_owned(), kind, to.to_owned())));
 }

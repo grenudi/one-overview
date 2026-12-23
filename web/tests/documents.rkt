@@ -24,6 +24,6 @@
   (check-true (string-contains? (page "thing-plan.md") "no ties")))
 
 (test-case "a missing fact stops the build"
-  (define silent (make-web (list (thing "saw" "saw" "" "tool" "place" "" "https://github.com/us/saw")) '() '()))
+  (define silent (make-web '() (list (thing "saw" "saw" "" "tool" "place" "" "https://github.com/us/saw")) '() '()))
   (check-exn #rx"says no line.*saw" (lambda () (things-table silent '("saw"))))
   (check-exn #rx"no thing of that name" (lambda () (home-link small "glue"))))

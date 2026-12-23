@@ -2,7 +2,7 @@
 
 ![Our groups, and how the things in them are tied](pictures/groups.svg)
 
-Each arrow says what it means, and how many times. Closer: a page for each group below, [everything in one picture](pictures/everything.svg), and [a page to zoom and click](web.html) (save it and open it in a browser).
+Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, [everything in one picture](pictures/everything.svg), and [a page to zoom and click](web.html) (save it and open it in a browser).
 
 **[Linux on phones](group-phones.md)**. Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [device-template](thing-device-template.md), [google-walleye-lab](thing-google-walleye-lab.md), [linux](thing-linux.md), [linux-phone-docs](thing-linux-phone-docs.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [surya-lab](thing-surya-lab.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md).
 
@@ -21,5 +21,16 @@ Each arrow says what it means, and how many times. Closer: a page for each group
 **[Research and ideas](group-research.md)**. Questions worked on for their own sake, and ideas with no program yet. [essence-oco](thing-essence-oco.md), [kernel-names-spelled-out](thing-kernel-names-spelled-out.md), [logik-one](thing-logik-one.md), [mnemonic-vocabulary-oco](thing-mnemonic-vocabulary-oco.md), [one-research](thing-one-research.md), [rhizome](thing-rhizome.md).
 
 **[Work for other projects](group-others.md)**. What we found, wrote and sent to projects that are not ours. [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md), [osctrl](thing-osctrl.md).
+
+## What the links mean
+
+| A link says | It means |
+| --- | --- |
+| is built with | Its code is compiled with the other: a dependency in its Cargo.toml. |
+| builds | It makes the other from its source, for its own use. |
+| runs | It starts the other's program while it works. |
+| calls the workflows of | Its releases are made and served by the other's GitHub workflows. |
+| ships | It carries the other to whoever uses it: in its package, its release, its repository or its image. |
+| keeps its records by | It holds a knowledge base laid out by the other, at a pinned release. |
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -1,6 +1,6 @@
 # Editing Rust
 
-One Rust editor for people and agents, and an editor core that works on the program's tree. [The whole web](README.md)
+One Rust editor for people and agents, and an editor core that works on the program's tree. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Editing Rust and what it is tied to](pictures/group-rust.svg)
 

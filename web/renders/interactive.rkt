@@ -42,10 +42,11 @@
 (define (web->json w)
   (define text
     (jsexpr->string
-     (hasheq 'things (for/list ([t (in-list (web-things w))])
+     (hasheq 'kinds (for/list ([k (in-list (web-kinds w))]) (hasheq 'id (kind-id k) 'says (kind-says k) 'means (kind-means k)))
+             'things (for/list ([t (in-list (web-things w))])
                        (hasheq 'id (thing-id t) 'name (thing-name t) 'line (thing-line t) 'sort (thing-sort t) 'note (thing-note t) 'home (or (thing-home t) (json-null))))
              'relations (for/list ([r (in-list (web-relations w))])
-                          (hasheq 'from (relation-from r) 'kind (relation-kind r) 'says (relation-says r) 'to (relation-to r)))
+                          (hasheq 'from (relation-from r) 'to (relation-to r) 'kinds (map tie-kind (relation-ties r))))
              'clusters (for/list ([c (in-list (web-clusters w))])
                          (hasheq 'id (cluster-id c) 'title (cluster-title c) 'line (cluster-line c) 'members (cluster-members c))))))
   (string-replace text "<" "\\u003c"))

@@ -9,8 +9,10 @@ Home: [lpoco-attended](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/at
 - [google-walleye-lab](thing-google-walleye-lab.md) is built with lpoco-attended
 - lpoco-attended is built with [argenv](thing-argenv.md)
 - lpoco-attended is built with [lpoco-manifest](thing-lpoco-manifest.md)
-- [surya-lab](thing-surya-lab.md) is built with lpoco-attended
 - lpoco-attended runs [lpoco-bringup](thing-lpoco-bringup.md)
 - lpoco-attended runs [lpoco-lab](thing-lpoco-lab.md)
+- [surya-lab](thing-surya-lab.md) is built with lpoco-attended
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

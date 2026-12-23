@@ -10,4 +10,6 @@ Home: [ikb](https://github.com/grenudi/ideal-knowledge-base/tree/HEAD/ikb). In: 
 - ikb is built with [tad](thing-tad.md)
 - ikb runs [tad](thing-tad.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

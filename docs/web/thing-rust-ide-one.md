@@ -6,10 +6,12 @@ Home: [rust-ide-one](https://github.com/grenudi/rust-ide-one). In: [Editing Rust
 
 ![rust-ide-one with all its ties](pictures/thing-rust-ide-one.svg)
 
-- rust-ide-one is built with [argenv](thing-argenv.md)
-- rust-ide-one runs [conveyor](thing-conveyor.md)
 - [arch-repository](thing-arch-repository.md) ships rust-ide-one
+- rust-ide-one is built with [argenv](thing-argenv.md)
+- rust-ide-one calls the workflows of [conveyor](thing-conveyor.md)
 - rust-ide-one ships [zed](thing-zed.md)
 - rust-ide-one keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

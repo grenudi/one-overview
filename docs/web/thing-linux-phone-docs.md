@@ -9,4 +9,6 @@ Home: [linux-phone-docs](https://github.com/linux-phone-oco/docs). In: [Linux on
 - linux-phone-docs runs [rhizoid](thing-rhizoid.md)
 - linux-phone-docs keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

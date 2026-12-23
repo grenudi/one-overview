@@ -1,6 +1,6 @@
 # Work for other projects
 
-What we found, wrote and sent to projects that are not ours. [The whole web](README.md)
+What we found, wrote and sent to projects that are not ours. [The whole web](README.md). [What the links mean](README.md#what-the-links-mean).
 
 ![Work for other projects and what it is tied to](pictures/group-others.svg)
 

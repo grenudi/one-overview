@@ -12,7 +12,7 @@ flowchart LR
     rhizoid["rhizoid"]
     rhizoid_log[("rhizoid-log")]
   end
-  arch_repository -.->|runs| conveyor
+  arch_repository -.->|calls the workflows of| conveyor
   argenv["argenv"]
   lem_arch["lem-arch"]
   low_latency_arch["low-latency-arch"]
@@ -29,7 +29,7 @@ A plain arrow reads "is built with". A box is a program, a library or a package;
 
 | Thing | What it is for | Sort | Uses |
 |---|---|---|---|
-| [arch-repository](https://github.com/grenudi/arch-repository) | [grenudi]: a signed pacman repository of packages built and tested by their projects | package repository | runs conveyor, ships lem-arch, ships low-latency-arch, ships rust-ide-one |
+| [arch-repository](https://github.com/grenudi/arch-repository) | [grenudi]: a signed pacman repository of packages built and tested by their projects | package repository | calls the workflows of conveyor, ships lem-arch, ships low-latency-arch, ships rust-ide-one |
 | [conveyor](https://github.com/linux-package-distribution-oco/conveyor) | One packaging conveyor every project calls, not copies: signed Arch and Alpine repositories from one declaration | tool | built with argenv |
 | [rhizoid](https://github.com/git-rhizoid/rhizoid) | Rhizoid - fork, own, and sync git dependencies (rhizoid-cuttings) instead of relying on a package manager. | tool | built with argenv, built with schema-from-types |
 | [rhizoid-log](https://github.com/git-rhizoid/git-rhizoid.github.io) | Design log and progress for the Rhizoid project - decisions, concepts, and backlog, kept the tad way. | knowledge base |  |

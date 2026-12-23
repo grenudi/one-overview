@@ -6,8 +6,10 @@ Home: [low-latency-arch](https://github.com/grenudi/low-latency-arch). In: [Linu
 
 ![low-latency-arch with all its ties](pictures/thing-low-latency-arch.svg)
 
-- low-latency-arch is built with [argenv](thing-argenv.md)
-- low-latency-arch runs [conveyor](thing-conveyor.md)
 - [arch-repository](thing-arch-repository.md) ships low-latency-arch
+- low-latency-arch is built with [argenv](thing-argenv.md)
+- low-latency-arch calls the workflows of [conveyor](thing-conveyor.md)
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

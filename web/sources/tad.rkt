@@ -2,17 +2,18 @@
 ;; Reads the web from a tad base, by its named queries. The only module that knows there is a database.
 (require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt")
 (provide (contract-out [read-web (-> path-string? web?)]
-                       [rows->web (-> (listof hash?) (listof hash?) (listof hash?) web?)]))
+                       [rows->web (-> (listof hash?) (listof hash?) (listof hash?) (listof hash?) web?)]))
 
 (define (read-web base)
-  (rows->web (ask base "web-things") (ask base "web-relations") (ask base "web-clusters")))
+  (rows->web (ask base "web-kinds") (ask base "web-things") (ask base "web-relations") (ask base "web-clusters")))
 
-(define (rows->web things relations members)
+(define (rows->web kinds things relations members)
   (make-web
+   (for/list ([row (in-list kinds)]) (kind (field row 'id) (field row 'says) (field row 'means)))
    (for/list ([row (in-list things)])
      (apply thing (map (lambda (name) (field row name)) '(id name line sort nature note home))))
    (for/list ([row (in-list relations)])
-     (relation (field row 'from) (field row 'kind) (field row 'says) (field row 'to) 1))
+     (relation (field row 'from) (field row 'to) (list (tie (field row 'kind) 1))))
    (for/list ([rows (in-list (group-by (lambda (row) (field row 'id)) members))])
      (define (named rows) (map (lambda (row) (field row 'thing)) rows))
      (define first-row (first rows))

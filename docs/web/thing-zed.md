@@ -8,4 +8,6 @@ Home: [zed](https://github.com/grenudi/zed). In: [Editing Rust](group-rust.md).
 
 - [rust-ide-one](thing-rust-ide-one.md) ships zed
 
+[What the links mean](README.md#what-the-links-mean).
+
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

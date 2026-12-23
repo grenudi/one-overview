@@ -6,8 +6,10 @@ Home: [lpoco-health](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/heal
 
 ![lpoco-health with all its ties](pictures/thing-lpoco-health.svg)
 
+- [google-walleye-lab](thing-google-walleye-lab.md) ships lpoco-health
 - lpoco-health is built with [argenv](thing-argenv.md)
 - lpoco-health is built with [lpoco-tone](thing-lpoco-tone.md)
-- [google-walleye-lab](thing-google-walleye-lab.md) runs lpoco-health
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)
