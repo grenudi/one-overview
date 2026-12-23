@@ -53,7 +53,7 @@
 
 (test-case "the page to click stands alone, and no line can break out of its data"
   (define line "<!--<script></script><b>")
-  (define page (interactive-page "T" (list (a-level (web-of line) line))))
+  (define page (interactive-page "T" (list (a-level (web-of line) line)) #:findings '()))
   (check-equal? (count-of "</script>" page) 2)
   (check-equal? (count-of "<!--" page) 0)
   (check-false (regexp-match? #rx"(src|href)=\"[^\"#]" page))
@@ -62,7 +62,7 @@
   (check-equal? (hash-ref (first (hash-ref data 'levels)) 'note) line))
 
 (test-case "the choices of the page: each layout by its title once, each way of arrows, and when links speak"
-  (define page (interactive-page "T" (list (a-level small ""))))
+  (define page (interactive-page "T" (list (a-level small "")) #:findings '()))
   (check-equal? (count-of ">a web</option>" page) 1)
   (for ([title (in-list '("layers" "columns" "curved" "straight" "in lanes" "always" "of what you point at"))])
     (check-equal? (count-of (string-append ">" title "</option>") page) 1 title))
@@ -82,3 +82,13 @@
 
 (test-case "a forward takes its reader on, with and without the refresh"
   (check-regexp-match #rx"content=\"0; url=../\".*<a href=\"../\">" (forward-page "../")))
+
+(test-case "links that go against a principle, and those that do not fit, are marked, and the key says what that means"
+  (define s (scene-of small))
+  (define r (list (first relations)))
+  (check-false (regexp-match? #rx"link (against|unfit)" (scene->svg s #:name "x" #:clusters '())))
+  (for ([picture (list (scene->svg s #:name "x" #:clusters '() #:against r) (scene->svg s #:name "x" #:clusters '() #:unfit r))]
+        [class '("against" "unfit")] [says '("against a principle of ours" "a weak sign")])
+    (check-true (string-contains? picture (string-append "class=\"link " class "\"")))
+    (check-true (string-contains? picture (string-append "class=\"link key " class "\"")))
+    (check-true (string-contains? picture says))))

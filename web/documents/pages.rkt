@@ -2,9 +2,10 @@
 ;; Every page there is, as the files it is written to. It puts pieces and pictures together, and reads and writes nothing.
 (require racket/contract/base racket/list racket/path racket/string
          "../model/web.rkt" "../model/flow.rkt" "../views/levels.rkt"
-         "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt")
+         "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt" "judged.rkt"
+         "../layout/side-by-side.rkt" "../judgements/judgement.rkt" "../judgements/all.rkt")
 (provide (contract-out
-          [pages (-> web? (listof flow?) #:of string? #:way-home string? (hash/c string? string?))]
+          [pages (-> web? (listof flow?) roles? (listof finding?) #:of string? #:way-home string? (hash/c string? string?))]
           [broken-links (-> (hash/c string? string?) #:way-home string? (listof (cons/c string? string?)))]))
 
 (define title "The web of everything we make")
@@ -13,37 +14,51 @@
 
 ;; of: the thing among them that is this map; its site is where the page to click is served, from the folder above these
 ;; pages. way-home: the way from these pages to the repository's root.
-(define (pages w flows #:of us #:way-home way-home)
+(define (pages w flows r findings #:of us #:way-home way-home)
   (define groups (web-clusters w))
+  (define levels (levels-to-click w flows findings))
+  (define found (concerned findings))
+  (define findings-picture (and (pair? found) (picture-file "judgements")))
   (make-immutable-hash
    (append
     (list (cons "README.md" (front-page w (site-of w us) way-home))
-          (cons (string-append served-from "index.html") (interactive-page title (levels-to-click w flows)))
+          (cons (string-append served-from "index.html") (interactive-page title levels #:findings (append-map finding->jsexpr findings)))
+          (cons "judgements.md" (page-of-findings w r judgements findings #:picture findings-picture #:flatness (flatness levels) #:way-home way-home))
           (cons "web.html" (forward-page served-from))
           (cons (picture-file "groups") (picture-of-groups w))
           (cons (picture-file "everything") (picture-of-everything w)))
+    (if findings-picture (list (cons findings-picture (picture-of-findings w (among w found) (against findings)))) '())
     (for/list ([g (in-list groups)])
       (cons (picture-file (string-append "group-" (cluster-id g))) (picture-around-group w (cluster-id g))))
     (for/list ([g (in-list groups)]) (cons (group-page (cluster-id g)) (page-of-group w g way-home)))
-    (for*/list ([t (in-list (web-things w))] [file (in-list (files-of-thing w t way-home))]) file))))
+    (append* (side-by-side (lambda (t) (files-of-thing w t way-home)) (web-things w))))))
 
 ;; The pictures of the page to click: the groups, everything, each group with what it is tied to, and the flows.
-(define (levels-to-click w flows)
+(define (levels-to-click w flows findings)
+  (define marked (against findings))
   (define (of-the-web id title shown #:labelled? [labelled? #t])
-    (define-values (picture views) (to-choose id w shown))
+    (define-values (picture views) (to-choose id w shown #:against marked))
     (level id title "The web" "" labelled? w picture views))
   (define (of-a-flow f)
     (define id (string-append "flow-" (flow-id f)))
-    (define-values (picture views) (to-choose id (flow-web f) (flow-web f)))
+    (define-values (picture views) (to-choose id (flow-web f) (flow-web f) #:against '()))
     (level id (string-append "Flow: " (lowered (flow-title f))) "Flows: from a wish to something observed"
            (string-append (flow-line f) " A flow, not a part of the web. Read from " (flow-read-from f) ".")
            #t (flow-web f) picture views))
-  (append
-   (list (of-the-web "groups" "the groups" (as-clusters w))
-         (of-the-web "everything" "everything" w #:labelled? #f))
-   (for/list ([g (in-list (web-clusters w))])
-     (of-the-web (string-append "group-" (cluster-id g)) (cluster-title g) (around-cluster w (cluster-id g))))
-   (map of-a-flow flows)))
+  (side-by-side
+   (lambda (work) (work))
+   (append
+    (list (lambda () (of-the-web "groups" "the groups" (as-clusters w)))
+          (lambda () (of-the-web "everything" "everything" w #:labelled? #f)))
+    (for/list ([g (in-list (web-clusters w))])
+      (lambda () (of-the-web (string-append "group-" (cluster-id g)) (cluster-title g) (around-cluster w (cluster-id g)))))
+    (for/list ([f (in-list flows)]) (lambda () (of-a-flow f))))))
+
+;; Of each picture of the web that can be drawn flat: how many links it has, and how many of them do not fit.
+(define (flatness levels)
+  (for*/list ([l (in-list levels)] #:when (equal? (level-group l) "The web")
+              [v (in-value (findf (lambda (v) (equal? (hash-ref v 'layout) "flat")) (level-views l)))] #:when v)
+    (list (level-title l) (length (hash-ref (hash-ref v 'places) 'links)) (length (hash-ref v 'unfit)))))
 
 (define (lowered words) (string-append (string-downcase (substring words 0 1)) (substring words 1)))
 
@@ -68,6 +83,10 @@
 Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, and @md-link["everything in one picture" (picture-file "everything")].
 
 @(string-join (map (lambda (g) (group-in-a-line w g)) (web-clusters w)) "\n\n")
+
+## What our principles say of it
+
+@md-link["What the principles of our canon find in these ties" "judgements.md"], with the reasons.
 
 ## What the links mean
 

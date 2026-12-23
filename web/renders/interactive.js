@@ -12,7 +12,7 @@ let level = data.levels[0], view, told = null;
 const web = () => data.webs[level.web];
 const svg = () => document.querySelector(`#level-${CSS.escape(level.id)} svg`);
 
-// --- which view: of those that may be shown, one that can be read in this window and crosses the fewest links ---
+// --- which view: of those that may be shown and need not be asked for, one that can be read in this window and crosses the fewest links ---
 const smallestReadable = 0.6; // of the size the picture is drawn at: its 13 px names are then 8 px
 const scale = v => Math.min(stage.clientWidth / v.places.box[2], stage.clientHeight / v.places.box[3]);
 function best(views) {
@@ -22,8 +22,9 @@ function best(views) {
     : views.reduce((a, b) => scale(b) > scale(a) ? b : a);
 }
 function pick() {
-  let views = level.views;
   const wanted = named || chosen;
+  let views = level.views.filter(v => !v.asked || v.title === wanted.layout);
+  if (!views.length) views = level.views;
   for (const [choice, of] of [["variant", "layout"], ["layout", "title"], ["router", "router"]]) {
     const narrowed = views.filter(v => v[of] === wanted[choice]);
     if (narrowed.length) views = narrowed;
@@ -145,6 +146,10 @@ function draw(smoothly) {
   view = pick();
   picture.classList.toggle("nocircles", !Object.keys(view.places.circles).length);
   picture.classList.toggle("quiet", labels() === "pointed");
+  for (const link of picture.querySelectorAll(".link")) link.classList.toggle("unfit", view.unfit.includes(+link.dataset.link));
+  const crossing = view.unfit.length && `${view.unfit.length} of ${view.places.links.length} links, in yellow, cannot be drawn without crossing others. A weak sign: things that rightly share the same foundations do this too.`;
+  note.textContent = [level.note, crossing].filter(Boolean).join(" ");
+  note.hidden = !note.textContent;
   smoothly ? glide(picture, view.places) : arrange(picture, view.places);
   offer();
   writeAddress();
@@ -155,8 +160,6 @@ function show(id, as = null) {
   level = data.levels.find(l => l.id === id);
   selects.level.value = id;
   for (const l of document.querySelectorAll(".level")) l.classList.toggle("shown", l.id === "level-" + id);
-  note.textContent = level.note;
-  note.hidden = !level.note;
   unmark();
   listKinds();
   draw(false);
@@ -258,6 +261,9 @@ function tell(id) {
     about.append(make("h2", thing.name), make("p", thing.line), make("p", thing.sort + (thing.note ? ", " + thing.note : "")));
     if (thing.home) about.append(Object.assign(make("a", "Its home"), { href: thing.home }));
     if (thing.site) about.append(" ", Object.assign(make("a", "Its site"), { href: thing.site }));
+    if (web() === data.webs[data.levels.find(l => l.id === "everything").web])
+      for (const f of data.findings.filter(f => f.from === id || f.to === id))
+        about.append(Object.assign(make("p", `${f.says} (${f.principle}) What would settle it: ${f.settles} ${f.stands}`), { className: "finding" }));
     about.append(list(links.flatMap(r => r.kinds.map(k => [r.from, web().kinds.find(one => one.id === k).says, r.to])), id, nameOf));
   } else if (cluster) {
     const open = make("button", "Show this group");

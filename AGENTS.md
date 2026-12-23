@@ -15,7 +15,8 @@ One map of everything we make. This is a tad base with a small Rust program; how
 In the same piece of work as the new thing, on a branch here:
 1. `ikb place --id NAME --group GROUP --sort SORT --repo OWNER/NAME` (`--path DIR` for one tool in a repository). Something
    that ended: `ikb rest --repo OWNER/NAME --why "..."` after `ikb remove things_made --key NAME`.
-2. `make gather`: reads its line and its ties from its home, and writes the pages. Commit, then `make land-check`, then `land`.
+2. `make gather`: reads its line and its ties from its home, and writes the pages. A tie of yours that docs/web/judgements.md calls new: say how it
+   stands with `ikb known-finding`. Commit, then `make land-check`, then `land`.
 3. A tie no file states: `ikb relate --from A --kind runs --to B --why "..."`.
 4. A thing that belongs to a second group too: a row in `also_in`, by `ikb also-in --thing NAME --group GROUP --why "..."`.
 

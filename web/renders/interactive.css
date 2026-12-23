@@ -19,6 +19,7 @@ main{flex:1;display:flex;min-height:0}
 .nocircles .thing path,.nocircles .thing rect{stroke:var(--own);stroke-width:2}
 .quiet .words{display:none}
 .quiet .link.near .words,.quiet .link:hover .words{display:inline}
+.finding{border-left:4px solid #cf222e;padding-left:.6rem}
 .off{display:none}
 .dim{opacity:.12!important}
 aside{width:20rem;overflow:auto;padding:.8rem;border-left:1px solid var(--line)}

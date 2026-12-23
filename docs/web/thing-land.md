@@ -7,6 +7,7 @@ Home: [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs). In: 
 ![land with all its ties](pictures/thing-land.svg)
 
 - [ideal-agent](thing-ideal-agent.md) ships land
+- land is built with [ideal-agent](thing-ideal-agent.md)
 - [lpoco-host](thing-lpoco-host.md) runs land
 - [lpoco-lab](thing-lpoco-lab.md) runs land
 

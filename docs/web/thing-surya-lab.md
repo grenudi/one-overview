@@ -7,6 +7,7 @@ Home: [surya-lab](https://github.com/linux-phone-oco/surya-lab). In: [Linux on p
 ![surya-lab with all its ties](pictures/thing-surya-lab.svg)
 
 - surya-lab is built with [lpoco-attended](thing-lpoco-attended.md)
+- surya-lab is built with [osfact](thing-osfact.md)
 - surya-lab builds [linux](thing-linux.md)
 - surya-lab runs [lpoco-lab](thing-lpoco-lab.md)
 - surya-lab keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)

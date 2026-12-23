@@ -832,6 +832,13 @@ name = "kind"
 type = "string"
 required = true
 
+# What a thing of this sort is to the canon's principle a-tool-needs-no-bundle: a tool (a library is one too: it does one job and
+# is used alone) or a bundle. The other sorts are neither, and the principle does not bind them.
+[[tables.sorts.fields]]
+name = "role"
+type = "string"
+enum = ["tool", "bundle"]
+
 # A thing we make: its group, its sort and its home - repo, and path when it is one part of a repository. line is given only
 # where the home has no line of its own for it (land in ideal-agent); otherwise the line is read from the home (seen_things).
 [tables.things_made]
@@ -1083,6 +1090,13 @@ name = "seq"
 type = "integer"
 required = true
 
+# Whether the first cannot be built, run, tested or released without the second. To carry a thing is no need of it, and a
+# knowledge base kept beside a tool is not a need of the tool.
+[[tables.relation_kinds.fields]]
+name = "need"
+type = "boolean"
+required = true
+
 # A thing that lies in a second group too, and why: the overlapping circles of the drawing.
 [tables.also_in]
 key = ["thing", "group"]
@@ -1262,3 +1276,52 @@ to = ["kinds"]
 [[rules.references]]
 field = "flow_columns.nature"
 to = ["kinds"]
+
+# What was said of a finding of the web's judgements (web/judgements): that it is right as it is, or that it is to change and
+# where that is tracked. A row whose finding is found no more fails `make web`: it is to be taken out.
+[tables.known_findings]
+key = ["judgement", "from", "to"]
+
+[[tables.known_findings.fields]]
+name = "judgement"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.known_findings.fields]]
+name = "from"
+type = "string"
+required = true
+
+[[tables.known_findings.fields]]
+name = "to"
+type = "string"
+required = true
+
+[[tables.known_findings.fields]]
+name = "stands"
+type = "string"
+required = true
+enum = ["right", "to-change"]
+
+[[tables.known_findings.fields]]
+name = "why"
+type = "string"
+required = true
+
+[[tables.known_findings.fields]]
+name = "tracked_at"
+type = "string"
+
+[[tables.known_findings.fields]]
+name = "said_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "known_findings.from"
+to = ["things_made"]
+
+[[rules.references]]
+field = "known_findings.to"
+to = ["things_made"]

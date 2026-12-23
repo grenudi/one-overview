@@ -9,6 +9,7 @@ Home: [ideal-agent](https://github.com/grenudi/ideal-agent). In: [How agents wor
 - ideal-agent is built with [argenv](thing-argenv.md)
 - ideal-agent ships [land](thing-land.md)
 - ideal-agent keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+- [land](thing-land.md) is built with ideal-agent
 - [lpoco-lab](thing-lpoco-lab.md) is built with ideal-agent
 
 [What the links mean](README.md#what-the-links-mean).

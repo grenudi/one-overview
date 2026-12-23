@@ -1,11 +1,11 @@
-{"id":"tool","title":"tool","kind":"thing-at-rest"}
-{"id":"library","title":"library","kind":"thing-at-rest"}
-{"id":"bundle","title":"bundle","kind":"thing-at-rest"}
-{"id":"packages","title":"packages","kind":"thing-at-rest"}
-{"id":"fork","title":"fork","kind":"place"}
-{"id":"phone-lab","title":"phone's lab","kind":"place"}
-{"id":"base","title":"knowledge base","kind":"place"}
-{"id":"shelf","title":"package repository","kind":"place"}
-{"id":"rules","title":"rules","kind":"intent"}
-{"id":"idea","title":"idea","kind":"intent"}
-{"id":"study","title":"study","kind":"evidence"}
+{"id":"tool","title":"tool","kind":"thing-at-rest","role":"tool"}
+{"id":"library","title":"library","kind":"thing-at-rest","role":"tool"}
+{"id":"bundle","title":"bundle","kind":"thing-at-rest","role":"bundle"}
+{"id":"packages","title":"packages","kind":"thing-at-rest","role":null}
+{"id":"fork","title":"fork","kind":"place","role":null}
+{"id":"phone-lab","title":"phone's lab","kind":"place","role":null}
+{"id":"base","title":"knowledge base","kind":"place","role":null}
+{"id":"shelf","title":"package repository","kind":"place","role":null}
+{"id":"rules","title":"rules","kind":"intent","role":null}
+{"id":"idea","title":"idea","kind":"intent","role":null}
+{"id":"study","title":"study","kind":"evidence","role":null}

@@ -1,8 +1,10 @@
 #lang racket/base
 ;; Reads the web and the flows from a tad base, by its named queries. The only module that knows there is a database.
-(require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt" "../model/flow.rkt")
+(require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt" "../model/flow.rkt" "../judgements/judgement.rkt")
 (provide (contract-out [read-web (-> path-string? web?)]
                        [read-flows (-> path-string? (listof flow?))]
+                       [read-roles (-> path-string? roles?)]
+                       [read-known (-> path-string? (listof known?))]
                        [rows->web (-> (listof hash?) (listof hash?) (listof hash?) (listof hash?) web?)]))
 
 (define (read-web base)
@@ -14,6 +16,16 @@
     (define (of-this query) (ask base query "--of" (field row 'id)))
     (flow (field row 'id) (field row 'title) (field row 'line) (field row 'read_from)
           (rows->web kinds (of-this "flow-things") (of-this "flow-relations") (of-this "flow-clusters")))))
+
+;; What the judgements read a web by, and what was said of what they found.
+(define (read-roles base)
+  (define rows (ask base "web-roles"))
+  (define (named role) (for/list ([row (in-list rows)] #:when (equal? (field row 'role) role)) (field row 'name)))
+  (roles (named "tool") (named "bundle") (named "need")))
+
+(define (read-known base)
+  (for/list ([row (in-list (ask base "web-known"))])
+    (apply known (map (lambda (name) (field row name)) '(judgement from to stands why tracked_at said_on)))))
 
 (define (rows->web kinds things relations members)
   (make-web

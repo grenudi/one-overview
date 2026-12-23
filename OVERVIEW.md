@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart LR
-  phones["<b>Linux on phones</b><br/>lpoco-manifest, osfact, lpoco-lab"]
+  phones["<b>Linux on phones</b><br/>osfact, lpoco-manifest, lpoco-lab"]
   desk["<b>Linux on the desk</b><br/>low-latency-arch, lem-arch, snapall"]
   rust["<b>Editing Rust</b><br/>rust-ide-one, rust-analyzer, zed"]
   agents["<b>How agents work</b><br/>land, ideal-agent, one-overview"]
