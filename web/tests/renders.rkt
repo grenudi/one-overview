@@ -39,7 +39,7 @@
 
 (test-case "the page to click stands alone, and no line can break out of its data"
   (define line "<!--<script></script><b>")
-  (define page (interactive-page "T" (web-of line) (list (level "one" "One" (drawn (web-of line))))))
+  (define page (interactive-page "T" (web-of line) (list (level "one" "One" (drawn (web-of line)) #f))))
   (check-equal? (count-of "</script>" page) 2)
   (check-equal? (count-of "<!--" page) 0)
   (check-false (regexp-match? #rx"(src|href)=\"[^\"#]" page))

@@ -16,7 +16,7 @@ home. Nothing is explained here that a thing's own home explains. If you want on
 |---|---|
 | [`OVERVIEW.md`](OVERVIEW.md) | the map |
 | [`docs/web/`](docs/web/README.md) | the same as a web of relations: every link says what it means, circles overlap, and `web.html` can be zoomed and clicked |
-| [`docs/composed/`](docs/composed) | a page for each group, and the older repositories nobody works on |
+| [`docs/composed/`](docs/composed/resting.md) | the older repositories nobody works on |
 | [`DESIGN.md`](DESIGN.md) | how it works and why, in two minutes |
 | [`AGENTS.md`](AGENTS.md) | how to find something with it, and how to keep it fresh |
 | `data/`, `tables.toml` | the rows the pages are written from, and what they may hold |

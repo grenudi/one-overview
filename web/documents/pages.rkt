@@ -17,15 +17,15 @@
   (define of-everything (picture-of-everything w))
   (define around-groups (for/list ([g (in-list groups)]) (picture-around-group w (cluster-id g))))
   (define levels
-    (list* (level "groups" "the groups" of-groups)
-           (level "everything" "everything" of-everything)
+    (list* (level "groups" "the groups" (picture-of-groups-wide w) of-groups)
+           (level "everything" "everything" of-everything #f)
            (for/list ([g (in-list groups)] [picture (in-list around-groups)])
-             (level (string-append "group-" (cluster-id g)) (cluster-title g) picture))))
+             (level (string-append "group-" (cluster-id g)) (cluster-title g) picture #f))))
   (make-immutable-hash
    (append
     (list (cons "README.md" (front-page w way-home))
           (cons "web.html" (interactive-page title w levels)))
-    (for/list ([l (in-list levels)]) (cons (picture-file (level-id l)) (level-picture l)))
+    (for/list ([l (in-list levels)]) (cons (picture-file (level-id l)) (or (level-tall l) (level-picture l))))
     (for/list ([g (in-list groups)]) (cons (group-page (cluster-id g)) (page-of-group w g way-home)))
     (for*/list ([t (in-list (web-things w))] [file (in-list (files-of-thing w t way-home))]) file))))
 

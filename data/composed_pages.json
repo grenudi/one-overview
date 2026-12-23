@@ -1,11 +1,2 @@
 {"page":"OVERVIEW.md","query":"overview","about":"one-overview","brief":"The front page: every group and thing we make, in one drawing","param":null}
 {"page":"docs/composed/resting.md","query":"resting-page","about":"one-overview","brief":"The public repositories nobody works on now","param":null}
-{"page":"docs/composed/groups/phones.md","query":"group-page","about":"phones","brief":"The things of one group, drawn, each with its line and its home","param":"phones"}
-{"page":"docs/composed/groups/desk.md","query":"group-page","about":"desk","brief":"The things of one group, drawn, each with its line and its home","param":"desk"}
-{"page":"docs/composed/groups/rust.md","query":"group-page","about":"rust","brief":"The things of one group, drawn, each with its line and its home","param":"rust"}
-{"page":"docs/composed/groups/agents.md","query":"group-page","about":"agents","brief":"The things of one group, drawn, each with its line and its home","param":"agents"}
-{"page":"docs/composed/groups/git.md","query":"group-page","about":"git","brief":"The things of one group, drawn, each with its line and its home","param":"git"}
-{"page":"docs/composed/groups/data.md","query":"group-page","about":"data","brief":"The things of one group, drawn, each with its line and its home","param":"data"}
-{"page":"docs/composed/groups/base.md","query":"group-page","about":"base","brief":"The things of one group, drawn, each with its line and its home","param":"base"}
-{"page":"docs/composed/groups/research.md","query":"group-page","about":"research","brief":"The things of one group, drawn, each with its line and its home","param":"research"}
-{"page":"docs/composed/groups/others.md","query":"group-page","about":"others","brief":"The things of one group, drawn, each with its line and its home","param":"others"}
