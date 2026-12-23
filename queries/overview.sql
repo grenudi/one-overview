@@ -193,7 +193,7 @@ SELECT
   string_agg(
     '## ['
     || g.title
-    || '](docs/composed/groups/'
+    || '](docs/web/group-'
     || g.id
     || '.md)'
     || chr(10)

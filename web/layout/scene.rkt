@@ -10,7 +10,7 @@
           [cluster-room exact-positive-integer?]
           [misleading (-> scene? (listof (cons/c relation? string?)))]
           [place-words (-> placed? measure? scene?)]
-          [compose-scene (-> web? measure? (or/c 'groups 'near 'everything) scene?)]))
+          [compose-scene (-> web? measure? (or/c 'groups 'groups-wide 'near 'everything) scene?)]))
 
 (define positive/c (and/c real? positive?))
 (define size/c (cons/c positive/c positive/c))
@@ -25,7 +25,7 @@
 
 ;; How much wider than high a picture is, and how far apart its things begin, at each level of detail: the groups and what
 ;; is near one thing or group are read on a phone too, so they stand rather high; everything needs a wide screen.
-(define distances (hash 'groups '(0.9 170) 'near '(0.7 105) 'everything '(1.5 95)))
+(define distances (hash 'groups-wide '(2.1 150) 'groups '(0.9 170) 'near '(0.7 105) 'everything '(1.5 95)))
 
 ;; The things stand as close as they can, and then wider, until no thing stands in a circle not its own and no link misleads.
 ;; A link may mislead where nothing better is found; a circle may not hold a stranger, so then there is no picture.

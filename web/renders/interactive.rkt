@@ -3,11 +3,12 @@
 ;; off and on; and what a thing is, with its links and the way to its home, when it is clicked. No other file, no network.
 (require json racket/contract/base racket/runtime-path racket/file racket/string xml "../model/web.rkt")
 (provide (contract-out
-          [struct level ([id string?] [title string?] [picture string?])]
+          [struct level ([id string?] [title string?] [picture string?] [tall (or/c string? #f)])]
           [interactive-page (-> string? web? (listof level?) string?)]))
 
 ;; picture: an SVG whose parts carry data-thing, data-kind, data-from and data-to.
-(struct level (id title picture))
+;; tall: the same for a window higher than wide, when there is one.
+(struct level (id title picture tall))
 (define-runtime-path script-file "interactive.js")
 (define-runtime-path style-file "interactive.css")
 
@@ -27,11 +28,12 @@
                          (label ((for "level")) "Show ")
                          (select ((id "level")) ,@(map (lambda (l) `(option ((value ,(level-id l))) ,(level-title l))) levels))
                          (span ((id "kinds")))
-                         (button ((id "whole")) "Fit"))
+                         (button ((id "whole")) "Fit")
+                         (span ((class "hint")) "Drag, zoom, or click a thing."))
                  (main ()
                        (div ((id "stage"))
-                            ,@(map (lambda (l) `(div ((class "level") (id ,(string-append "level-" (level-id l)))) ,(raw (level-picture l)))) levels))
-                       (aside ((id "about")) (p () "Click a thing to see what it is and what it is tied to.")))
+                            ,@(map level-shown levels))
+                       (aside ((id "about") (hidden "hidden"))))
                  (script ((id "web") (type "application/json")) ,(raw (web->json w)))
                  (script () ,(raw (file->string script-file))))))))
 
@@ -50,3 +52,9 @@
              'clusters (for/list ([c (in-list (web-clusters w))])
                          (hasheq 'id (cluster-id c) 'title (cluster-title c) 'line (cluster-line c) 'members (cluster-members c))))))
   (string-replace text "<" "\\u003c"))
+
+(define (level-shown l)
+  (define (picture class svg) `(div ((class ,class)) ,(raw svg)))
+  `(div ((class ,(if (level-tall l) "level both" "level")) (id ,(string-append "level-" (level-id l))))
+        ,(picture "wide" (level-picture l))
+        ,@(if (level-tall l) (list (picture "tall" (level-tall l))) '())))

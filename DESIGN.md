@@ -7,7 +7,7 @@ flowchart LR
   homes[("the homes on GitHub")] -->|"their line, what they are built with, run, follow and fork"| gather["overview gather"]
   person(["a person or an agent"]) -->|"which group, which sort, the few ties no file states"| rows
   gather --> rows[("the rows here")]
-  rows -->|"ikb compose"| calm["OVERVIEW.md, the calm map"]
+  rows -->|"ikb compose"| calm["OVERVIEW.md, the calm first view"]
   rows -->|"racket web/"| web["docs/web, the web of relations"]
   homes --> check["overview check, once a day"]
   rows --> check

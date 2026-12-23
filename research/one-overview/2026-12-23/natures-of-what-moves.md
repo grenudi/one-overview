@@ -56,3 +56,18 @@ flowchart LR
 - What to do with it: flows as a second kind of drawing beside the web. Each step would be a row (its flow, its nature, what it
   is, what comes next), drawn by the same renderer. It is the item `flows-by-nature`. It waits for the author's word, because it
   is a new kind of page and somebody has to keep the steps true.
+
+## The release as a picture
+
+Drawn by `web/`'s renderer without a change to it, on a layout of its own ([release.rkt](flow/release.rkt)): each nature is a
+column, and time runs down.
+
+![How an Arch package of ours reaches a user, by nature](flow/release.svg)
+
+What it shows at a glance:
+
+- **A missing box.** Nothing in the conveyor's files says who makes a release. The box is drawn dashed.
+- **A wait.** Nothing ties a new release to the round that takes it. The round starts by itself every six hours, or when
+  somebody starts it, so a package can wait that long.
+- **Three things observed on the way:** the sums, the signatures and the version installed. The first two are each read by a later step; the
+  last one ends the flow.

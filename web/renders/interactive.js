@@ -1,11 +1,10 @@
 const web = JSON.parse(document.getElementById("web").textContent);
 const stage = document.getElementById("stage"), about = document.getElementById("about"), choice = document.getElementById("level");
 const off = new Set();
-const shown = () => document.querySelector(".level.shown svg");
+const shown = () => [...document.querySelectorAll(".level.shown svg")].find(svg => svg.getClientRects().length);
 const make = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text });
 
 // the view of each picture, moved and scaled through its viewBox
-for (const svg of document.querySelectorAll(".level svg")) svg.whole = svg.getAttribute("viewBox");
 const box = svg => svg.getAttribute("viewBox").split(/\s+/).map(Number);
 const look = (svg, b) => svg.setAttribute("viewBox", b.join(" "));
 function place(svg, x, y) {
@@ -37,12 +36,19 @@ stage.addEventListener("pointermove", e => {
   }
 });
 
+// all that is drawn, and a little room; the key is not shown here, so its place is not kept
+function fit() {
+  const svg = shown(), b = svg.getBBox(), room = 24;
+  look(svg, [b.x - room, b.y - room, b.width + 2 * room, b.height + 2 * room]);
+}
 function show(level) {
   for (const l of document.querySelectorAll(".level")) l.classList.toggle("shown", l.id === "level-" + level);
   choice.value = level;
+  fit();
 }
 choice.addEventListener("change", () => { show(choice.value); forget(); });
-document.getElementById("whole").addEventListener("click", () => { look(shown(), shown().whole.split(/\s+/)); forget(); });
+document.getElementById("whole").addEventListener("click", () => { forget(); fit(); });
+addEventListener("resize", fit);
 
 for (const { id: kind, says, means } of web.kinds) {
   const label = Object.assign(make("label"), { title: means }), tick = Object.assign(make("input"), { type: "checkbox", checked: true });
@@ -54,7 +60,10 @@ for (const { id: kind, says, means } of web.kinds) {
   document.getElementById("kinds").append(label);
 }
 
-function forget() { for (const part of document.querySelectorAll(".dim")) part.classList.remove("dim"); }
+function forget() {
+  about.hidden = true;
+  for (const part of document.querySelectorAll(".dim")) part.classList.remove("dim");
+}
 function tell(id) {
   const ofGroups = choice.value === "groups", cluster = ofGroups && web.clusters.find(c => c.id === id);
   const thing = !ofGroups && web.things.find(t => t.id === id);
@@ -67,6 +76,7 @@ function tell(id) {
   }
   for (const node of document.querySelectorAll(".thing")) node.classList.toggle("dim", !near.has(node.dataset.thing));
   about.replaceChildren();
+  about.hidden = false;
   if (thing) {
     about.append(make("h2", thing.id), make("p", thing.line), make("p", thing.sort + (thing.note ? ", " + thing.note : "")));
     about.append(Object.assign(make("a", "Its home"), { href: thing.home }), list(ofGroups, links.flatMap(r => r.kinds.map(k => [r.from, web.kinds.find(one => one.id === k).says, r.to])), id));
