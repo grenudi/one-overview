@@ -46,7 +46,7 @@
     (jsexpr->string
      (hasheq 'kinds (for/list ([k (in-list (web-kinds w))]) (hasheq 'id (kind-id k) 'says (kind-says k) 'means (kind-means k)))
              'things (for/list ([t (in-list (web-things w))])
-                       (hasheq 'id (thing-id t) 'name (thing-name t) 'line (thing-line t) 'sort (thing-sort t) 'note (thing-note t) 'home (or (thing-home t) (json-null))))
+                       (hasheq 'id (thing-id t) 'name (thing-name t) 'line (thing-line t) 'sort (thing-sort t) 'note (thing-note t) 'home (or (thing-home t) (json-null)) 'site (thing-site t)))
              'relations (for/list ([r (in-list (web-relations w))])
                           (hasheq 'from (relation-from r) 'to (relation-to r) 'kinds (map tie-kind (relation-ties r))))
              'clusters (for/list ([c (in-list (web-clusters w))])

@@ -9,7 +9,7 @@ use std::process::ExitCode;
 use anyhow::Result;
 use argenv_resolve::{InputResolveExt, OnProblems, contract};
 
-use overview::{base::Base, contract::Command, findings, github, homes};
+use overview::{base::Base, contract::Command, findings, github, homes, sites};
 
 contract! {
     COMMAND: Command = Command::INPUT;
@@ -40,7 +40,8 @@ fn gather(root: &Path) -> Result<ExitCode> {
 fn check(root: &Path) -> Result<ExitCode> {
     let base = Base::read(root)?;
     let world = github::read_world(&base)?;
-    let missed = findings::all(&base, &world, &homes::seen(&base, &world)?);
+    let now = homes::seen(&base, &world)?;
+    let missed = findings::all(&base, &world, &now, &sites::silent(&now)?);
     for finding in &missed {
         println!("{finding}");
     }

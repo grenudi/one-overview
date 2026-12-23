@@ -11,7 +11,7 @@
   (make-web
    (for/list ([row (in-list kinds)]) (kind (field row 'id) (field row 'says) (field row 'means)))
    (for/list ([row (in-list things)])
-     (apply thing (map (lambda (name) (field row name)) '(id name line sort nature note home))))
+     (apply thing (map (lambda (name) (field row name)) '(id name line sort nature note home site))))
    (for/list ([row (in-list relations)])
      (relation (field row 'from) (field row 'to) (list (tie (field row 'kind) 1))))
    (for/list ([rows (in-list (group-by (lambda (row) (field row 'id)) members))])

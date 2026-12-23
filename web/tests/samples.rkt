@@ -5,7 +5,7 @@
 (provide kinds things relations clusters small)
 
 (define (a-thing id [nature "thing-at-rest"])
-  (thing id id (string-append "what " id " is for") "tool" nature "" (string-append "https://github.com/us/" id)))
+  (thing id id (string-append "what " id " is for") "tool" nature "" (string-append "https://github.com/us/" id) (if (equal? id "notes") "https://us.example/" "")))
 (define things (list (a-thing "saw") (a-thing "plane") (a-thing "words") (a-thing "notes" "place") (a-thing "plan" "intent") (a-thing "trial" "evidence")))
 (define kinds
   (list (kind "built-with" "is built with" "Compiled with it.") (kind "runs" "runs" "Starts it.") (kind "follows" "keeps its records by" "Laid out by it.")))

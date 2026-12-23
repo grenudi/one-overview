@@ -18,6 +18,7 @@ const READERS: usize = 8;
 pub struct Repository {
     pub full_name: String,
     pub description: Option<String>,
+    pub homepage: Option<String>,
     pub fork: bool,
     pub archived: bool,
     pub private: bool,
@@ -98,7 +99,7 @@ fn public_repositories(account: &str) -> Result<Vec<Repository>> {
         "--paginate",
         &format!("users/{account}/repos?type=public&per_page=100"),
         "--jq",
-        ".[]|{full_name,description,fork,archived,private}",
+        ".[]|{full_name,description,homepage,fork,archived,private}",
     ])?;
     let all: Vec<Repository> =
         lines.lines().map(serde_json::from_str).collect::<Result<_, _>>().with_context(|| account.to_owned())?;
@@ -113,7 +114,10 @@ fn gh(arguments: &[&str]) -> Result<String> {
     Ok(String::from_utf8(output.stdout)?)
 }
 
-fn in_parallel<Item: Sync, Done: Send>(items: &[Item], work: impl Fn(&Item) -> Result<Done> + Sync) -> Result<Vec<Done>> {
+pub(crate) fn in_parallel<Item: Sync, Done: Send>(
+    items: &[Item],
+    work: impl Fn(&Item) -> Result<Done> + Sync,
+) -> Result<Vec<Done>> {
     let next = AtomicUsize::new(0);
     let done = Mutex::new(Vec::with_capacity(items.len()));
     std::thread::scope(|scope| {

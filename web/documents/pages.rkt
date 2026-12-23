@@ -1,17 +1,18 @@
 #lang at-exp racket/base
 ;; Every page there is, as the files it is written to. It puts pieces and pictures together, and reads and writes nothing.
 (require racket/contract/base racket/list racket/path racket/string
-         "../model/web.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "pieces.rkt" "pictures.rkt")
+         "../model/web.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt")
 (provide (contract-out
-          [pages (-> web? #:way-home string? (hash/c string? string?))]
+          [pages (-> web? #:of string? #:way-home string? (hash/c string? string?))]
           [broken-links (-> (hash/c string? string?) #:way-home string? (listof (cons/c string? string?)))]))
 
 (define title "The web of everything we make")
 (define meanings "README.md#what-the-links-mean")
 (define (picture-file name) (string-append "pictures/" name ".svg"))
 
-;; way-home: the way from these pages to the repository's root.
-(define (pages w #:way-home way-home)
+;; of: the thing among them that is this map; its site is where the page to click is served, from the folder above these
+;; pages. way-home: the way from these pages to the repository's root.
+(define (pages w #:of us #:way-home way-home)
   (define groups (web-clusters w))
   (define of-groups (picture-of-groups w))
   (define of-everything (picture-of-everything w))
@@ -23,8 +24,9 @@
              (level (string-append "group-" (cluster-id g)) (cluster-title g) picture #f))))
   (make-immutable-hash
    (append
-    (list (cons "README.md" (front-page w way-home))
-          (cons "web.html" (interactive-page title w levels)))
+    (list (cons "README.md" (front-page w (site-of w us) way-home))
+          (cons (string-append served-from "index.html") (interactive-page title w levels))
+          (cons "web.html" (forward-page served-from)))
     (for/list ([l (in-list levels)]) (cons (picture-file (level-id l)) (or (level-tall l) (level-picture l))))
     (for/list ([g (in-list groups)]) (cons (group-page (cluster-id g)) (page-of-group w g way-home)))
     (for*/list ([t (in-list (web-things w))] [file (in-list (files-of-thing w t way-home))]) file))))
@@ -34,12 +36,20 @@
   (list (cons (thing-page id) (page-of-thing w t way-home))
         (cons (picture-file (string-append "thing-" id)) (picture-around-thing w id))))
 
-(define (front-page w way-home)
+(define served-from "../")
+(define (site-of w id)
+  (define site (thing-site (web-thing w id)))
+  (when (string=? site "") (raise-arguments-error 'pages "this map does not say where it is served" "name" id))
+  site)
+
+(define (front-page w site way-home)
   @string-append{# @title
+
+**@md-link["Open it to zoom and click" site]**
 
 @md-image["Our groups, and how the things in them are tied" (picture-file "groups")]
 
-Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, @md-link["everything in one picture" (picture-file "everything")], and @md-link["a page to zoom and click" "web.html"] (save it and open it in a browser).
+Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, and @md-link["everything in one picture" (picture-file "everything")].
 
 @(string-join (map (lambda (g) (group-in-a-line w g)) (web-clusters w)) "\n\n")
 

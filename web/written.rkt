@@ -17,7 +17,7 @@
         (for/list ([file (in-directory folder)] #:when (file-exists? file)) (path->string (find-relative-path (path->complete-path folder) (path->complete-path file))))
         '()))
   (define (state file)
-    (cond [(not (member file there)) "is not written"]
+    (cond [(not (file-exists? (build-path folder file))) "is not written"]
           [(equal? (file->string (build-path folder file)) (hash-ref files file)) #f]
           [else "is not what the rows write"]))
   (sort (append (for*/list ([file (in-hash-keys files)] [why (in-value (state file))] #:when why) (cons file why))

@@ -79,7 +79,9 @@ function tell(id) {
   about.hidden = false;
   if (thing) {
     about.append(make("h2", thing.id), make("p", thing.line), make("p", thing.sort + (thing.note ? ", " + thing.note : "")));
-    about.append(Object.assign(make("a", "Its home"), { href: thing.home }), list(ofGroups, links.flatMap(r => r.kinds.map(k => [r.from, web.kinds.find(one => one.id === k).says, r.to])), id));
+    about.append(Object.assign(make("a", "Its home"), { href: thing.home }));
+    if (thing.site) about.append(" ", Object.assign(make("a", "Its site"), { href: thing.site }));
+    about.append(list(ofGroups, links.flatMap(r => r.kinds.map(k => [r.from, web.kinds.find(one => one.id === k).says, r.to])), id));
   } else if (cluster) {
     const open = make("button", "Show this group");
     open.addEventListener("click", () => { show("group-" + id); forget(); });

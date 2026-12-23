@@ -1,5 +1,7 @@
 //! The check, on a small world made here: it is quiet when the overview is whole, and names each thing it misses.
 
+use std::collections::BTreeSet;
+
 use overview::base::{Account, Base, Relation, Resting, Seen, Thing};
 use overview::github::{Home, Repository, World};
 use overview::{findings, homes};
@@ -12,6 +14,7 @@ fn repository(name: &str) -> Repository {
     Repository {
         full_name: name.into(),
         description: Some(format!("what {name} is for")),
+        homepage: None,
         fork: false,
         archived: false,
         private: false,
@@ -66,7 +69,23 @@ fn whole_base() -> Base {
 }
 
 fn missed(base: &Base, world: &World) -> Vec<String> {
-    findings::all(base, world, &homes::seen(base, world).unwrap())
+    findings::all(base, world, &homes::seen(base, world).unwrap(), &BTreeSet::new())
+}
+
+#[test]
+fn a_site_that_gives_no_page_is_named_and_a_forks_site_is_not_its_own() {
+    let mut world = world();
+    for repo in ["us/notes", "us/editor", "us/words"] {
+        world.repositories.get_mut(repo).unwrap().homepage = Some(format!("https://example.org/{repo}"));
+    }
+    world.repositories.get_mut("us/editor").unwrap().fork = true;
+    let mut base = whole_base();
+    base.seen = homes::seen(&base, &world).unwrap();
+    let sites: Vec<&str> = base.seen.things.iter().filter_map(|seen| seen.site.as_deref()).collect();
+    assert_eq!(sites, ["https://example.org/us/notes", "https://example.org/us/words"]);
+
+    let silent = BTreeSet::from(["https://example.org/us/notes".to_owned()]);
+    assert_eq!(findings::all(&base, &world, &base.seen, &silent), ["notes: its site https://example.org/us/notes gives no page"]);
 }
 
 #[test]

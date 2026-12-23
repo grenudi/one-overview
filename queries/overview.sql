@@ -112,6 +112,18 @@ SELECT
   || chr(10)
   || (
     SELECT
+      '**[Open it to zoom and click]('
+      || site
+      || ')**'
+    FROM
+      seen_things
+    WHERE
+      thing = 'one-overview'
+  )
+  || chr(10)
+  || chr(10)
+  || (
+    SELECT
       count(*)
     FROM
       things_made

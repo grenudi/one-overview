@@ -52,7 +52,7 @@
 
 (define w
   (make-web kinds
-            (for/list ([s (in-list steps)]) (thing (second s) (second s) "" "step" (third s) (fourth s) #f))
+            (for/list ([s (in-list steps)]) (thing (second s) (second s) "" "step" (third s) (fourth s) #f ""))
             (for/list ([f (in-list flow)]) (relation (first f) (third f) (list (tie (second f) 1))))
             (for/list ([c (in-list columns)])
               (define mine (for/list ([s (in-list steps)] #:when (equal? (third s) (first c))) (second s)))

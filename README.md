@@ -7,7 +7,9 @@ branches: ROLE/WHAT, one change each, deleted when it lands; main the only lasti
 
 # one-overview
 
-Everything we make, on one map: **[open the map](OVERVIEW.md)**.
+**[Open the map to zoom and click](https://grenudi.github.io/one-overview/)**, or [read it here](OVERVIEW.md).
+
+Everything we make, on one map.
 
 It has one drawing of the whole, then a page for each group with its own drawing and one line on every thing, linked to its
 home. Nothing is explained here that a thing's own home explains. If you want one tool, its home is all you need.

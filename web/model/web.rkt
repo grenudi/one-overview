@@ -6,8 +6,8 @@
 
 ;; What a relation can be: what it says along its arrow, and what that means in a line.
 (struct kind (id says means) #:transparent)
-;; name: what people read; note: what is worth saying of how it stands, or nothing
-(struct thing (id name line sort nature note home) #:transparent)
+;; name: what people read; note: what is worth saying of how it stands, or nothing; site: the web page it has, or nothing
+(struct thing (id name line sort nature note home site) #:transparent)
 ;; How one thing uses another, in one way or several.
 (struct relation (from to ties) #:transparent)
 ;; count: how many relations of the things themselves a tie stands for (1 when it is one of them)
@@ -51,7 +51,7 @@
 (provide
  (contract-out
   [struct kind ([id id/c] [says id/c] [means id/c])]
-  [struct thing ([id id/c] [name id/c] [line string?] [sort string?] [nature string?] [note string?] [home (or/c string? #f)])]
+  [struct thing ([id id/c] [name id/c] [line string?] [sort string?] [nature string?] [note string?] [home (or/c string? #f)] [site string?])]
   [struct relation ([from id/c] [to id/c] [ties (non-empty-listof tie?)])]
   [struct tie ([kind id/c] [count exact-positive-integer?])]
   [struct cluster ([id id/c] [title string?] [line string?] [own (listof id/c)] [members (listof id/c)])]

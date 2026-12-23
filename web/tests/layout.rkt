@@ -34,13 +34,13 @@
   (check-equal? (overlap (box-at (point 0 0) 10 10) (box-at (point 5 0) 10 10)) 50))
 
 (test-case "a link bends around a thing that stands between its ends"
-  (define w (make-web kinds (map (lambda (id) (thing id id "" "" "" "" #f)) (list "a" "b" "between"))
+  (define w (make-web kinds (map (lambda (id) (thing id id "" "" "" "" #f "")) (list "a" "b" "between"))
                       (list (relation "a" "b" (list (tie "runs" 1)))) '()))
   (define line (placed w (hash "a" (box-at (point 0 0) 40 20) "between" (box-at (point 0 100) 60 20) "b" (box-at (point 0 200) 40 20))))
   (check-equal? (misleading (place-words line (measure size size (lambda (_) #f)))) '()))
 
 (test-case "a picture in which a circle holds a stranger is refused, were it only by a box's edge"
-  (define two (make-web '() (map (lambda (id) (thing id id "" "" "" "" #f)) '("in" "out")) '() (list (cluster "c" "C" "" '("in") '("in")))))
+  (define two (make-web '() (map (lambda (id) (thing id id "" "" "" "" #f "")) '("in" "out")) '() (list (cluster "c" "C" "" '("in") '("in")))))
   (define (with-out-at x) (placed two (hash "in" (box-at (point 0 0) 40 20) "out" (box-at (point x 0) 200 20))))
   (define no-words (measure size size (lambda (_) #f)))
   (check-equal? (intruders (with-out-at 150)) '())

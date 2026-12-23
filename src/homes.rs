@@ -1,6 +1,6 @@
 //! What the homes say of their things, read from the files whose formats they declare: a Cargo.toml (its line, what it is
 //! built with), a workflow (whose workflows it calls), idealkb.toml (what a base follows), packaging/conveyor.toml (which
-//! packages a repository serves), and GitHub's own description and fork parent. Pure: texts in, rows out.
+//! packages a repository serves), and GitHub's own description, website and fork parent. Pure: texts in, rows out.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -19,7 +19,12 @@ pub fn seen(base: &Base, world: &World) -> Result<Seen> {
         .things
         .iter()
         .map(|thing| {
-            Ok(SeenThing { thing: thing.id.clone(), line: line_of(thing, world)?, fork_of: fork_of(&thing.repo, world) })
+            Ok(SeenThing {
+                thing: thing.id.clone(),
+                line: line_of(thing, world)?,
+                fork_of: fork_of(&thing.repo, world),
+                site: site_of(thing, world),
+            })
         })
         .collect::<Result<_>>()?;
     let mut resting: Vec<SeenResting> = base
@@ -38,6 +43,13 @@ pub fn seen(base: &Base, world: &World) -> Result<Seen> {
 
 fn fork_of(repo: &str, world: &World) -> Option<String> {
     world.homes.get(repo).and_then(|home| home.fork_of.clone())
+}
+
+/// The site its repository names, when it is the thing's own: not a part's, not a fork's (that is its upstream's), and not
+/// the repository itself again.
+fn site_of(thing: &Thing, world: &World) -> Option<String> {
+    let repository = world.repositories.get(&thing.repo).filter(|repository| !repository.fork && thing.path.is_none())?;
+    said(repository.homepage.as_deref()).filter(|site| !site.starts_with("https://github.com/"))
 }
 
 /// The thing's one line: the one given here where its home has none, else its Cargo.toml's, else its repository's.

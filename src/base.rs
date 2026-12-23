@@ -31,6 +31,7 @@ pub struct SeenThing {
     pub thing: String,
     pub line: Option<String>,
     pub fork_of: Option<String>,
+    pub site: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]

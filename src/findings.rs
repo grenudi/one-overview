@@ -5,8 +5,25 @@ use std::collections::BTreeSet;
 use crate::base::{Base, Seen};
 use crate::github::World;
 
-pub fn all(base: &Base, world: &World, now: &Seen) -> Vec<String> {
-    [unplaced(base, world), gone(base, world), archived(base, world), without_a_line(now), changed(&base.seen, now)].concat()
+/// silent_sites: the sites named in `now` that gave no page.
+pub fn all(base: &Base, world: &World, now: &Seen, silent_sites: &BTreeSet<String>) -> Vec<String> {
+    [
+        unplaced(base, world),
+        gone(base, world),
+        archived(base, world),
+        without_a_line(now),
+        dead_sites(now, silent_sites),
+        changed(&base.seen, now),
+    ]
+    .concat()
+}
+
+fn dead_sites(now: &Seen, silent_sites: &BTreeSet<String>) -> Vec<String> {
+    let named = now.things.iter().filter_map(|seen| seen.site.as_ref().map(|site| (&seen.thing, site)));
+    named
+        .filter(|(_, site)| silent_sites.contains(*site))
+        .map(|(thing, site)| format!("{thing}: its site {site} gives no page"))
+        .collect()
 }
 
 fn unplaced(base: &Base, world: &World) -> Vec<String> {
