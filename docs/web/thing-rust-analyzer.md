@@ -1,0 +1,11 @@
+# rust-analyzer
+
+A Rust compiler front-end for IDEs
+
+Home: [rust-analyzer](https://github.com/grenudi/rust-analyzer). In: [Editing Rust](group-rust.md).
+
+![rust-analyzer with all its ties](pictures/thing-rust-analyzer.svg)
+
+- [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md) is built with rust-analyzer
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

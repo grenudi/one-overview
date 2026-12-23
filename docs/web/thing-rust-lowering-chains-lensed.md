@@ -1,0 +1,12 @@
+# rust-lowering-chains-lensed
+
+The lens editor core: a Rust crate whose document is rust-analyzer's lossless tree, not a text buffer
+
+Home: [rust-lowering-chains-lensed](https://github.com/grenudi/rust-lowering-chains-lensed). In: [Editing Rust](group-rust.md).
+
+![rust-lowering-chains-lensed with all its ties](pictures/thing-rust-lowering-chains-lensed.svg)
+
+- rust-lowering-chains-lensed is built with [rust-analyzer](thing-rust-analyzer.md)
+- rust-lowering-chains-lensed keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -1,0 +1,88 @@
+#lang at-exp racket/base
+;; Every page there is, as the files it is written to. It puts pieces and pictures together, and reads and writes nothing.
+(require racket/contract/base racket/list racket/path racket/string
+         "../model/web.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "pieces.rkt" "pictures.rkt")
+(provide (contract-out
+          [pages (-> web? #:way-home string? (hash/c string? string?))]
+          [broken-links (-> (hash/c string? string?) #:way-home string? (listof (cons/c string? string?)))]))
+
+(define title "The web of everything we make")
+(define (picture-file name) (string-append "pictures/" name ".svg"))
+
+;; way-home: the way from these pages to the repository's root.
+(define (pages w #:way-home way-home)
+  (define groups (web-clusters w))
+  (define of-groups (picture-of-groups w))
+  (define of-everything (picture-of-everything w))
+  (define around-groups (for/list ([g (in-list groups)]) (picture-around-group w (cluster-id g))))
+  (define levels
+    (list* (level "groups" "the groups" of-groups)
+           (level "everything" "everything" of-everything)
+           (for/list ([g (in-list groups)] [picture (in-list around-groups)])
+             (level (string-append "group-" (cluster-id g)) (cluster-title g) picture))))
+  (make-immutable-hash
+   (append
+    (list (cons "README.md" (front-page w way-home))
+          (cons "web.html" (interactive-page title w levels)))
+    (for/list ([l (in-list levels)]) (cons (picture-file (level-id l)) (level-picture l)))
+    (for/list ([g (in-list groups)]) (cons (group-page (cluster-id g)) (page-of-group w g way-home)))
+    (for*/list ([t (in-list (web-things w))] [file (in-list (files-of-thing w t way-home))]) file))))
+
+(define (files-of-thing w t way-home)
+  (define id (thing-id t))
+  (list (cons (thing-page id) (page-of-thing w t way-home))
+        (cons (picture-file (string-append "thing-" id)) (picture-around-thing w id))))
+
+(define (front-page w way-home)
+  @string-append{# @title
+
+@md-image["Our groups, and how the things in them are tied" (picture-file "groups")]
+
+Each arrow says what it means, and how many times. Closer: a page for each group below, @md-link["everything in one picture" (picture-file "everything")], and @md-link["a page to zoom and click" "web.html"] (save it and open it in a browser).
+
+@(string-join (map (lambda (g) (group-in-a-line w g)) (web-clusters w)) "\n\n")
+
+@foot[way-home]
+})
+
+(define (group-in-a-line w g)
+  (define things (map (lambda (id) (md-link (thing-name (web-thing w id)) (thing-page id))) (cluster-own g)))
+  @string-append{**@md-link[(cluster-title g) (group-page (cluster-id g))]**. @md-text[(cluster-line g)] @(string-join things ", ").})
+
+(define (page-of-group w g way-home)
+  (define guests (remove* (cluster-own g) (cluster-members g)))
+  @string-append{# @md-text[(cluster-title g)]
+
+@md-text[(cluster-line g)] @md-link["The whole web" "README.md"]
+
+@md-image[(string-append (cluster-title g) " and what it is tied to") (picture-file (string-append "group-" (cluster-id g)))]
+
+@things-table[w (cluster-own g)]
+@(if (null? guests) "" (string-append "\nThese lie here too:\n\n" (things-table w guests) "\n"))
+@foot[way-home]
+})
+
+(define (page-of-thing w t way-home)
+  (define id (thing-id t))
+  (define ties (ties-in-words w id))
+  (define groups (filter (lambda (g) (member id (cluster-members g))) (web-clusters w)))
+  @string-append{# @md-text[(thing-name t)]
+
+@md-text[(thing-line t)]
+
+Home: @home-link[w id]. In: @(string-join (map (lambda (g) (md-link (cluster-title g) (group-page (cluster-id g)))) groups) ", ").
+
+@md-image[(string-append (thing-name t) " with all its ties") (picture-file (string-append "thing-" id))]
+
+@(if (string=? ties "") "It has no ties to our other things." ties)
+
+@foot[way-home]
+})
+
+;; Each link of a page to a file of ours that is not among the pages: the page, and where it points.
+(define (broken-links files #:way-home way-home)
+  (for*/list ([(file page) (in-hash files)]
+              #:when (path-has-extension? file #".md")
+              [target (in-list (md-links page))]
+              #:unless (or (string-prefix? target "https://") (string-prefix? target way-home) (hash-has-key? files target)))
+    (cons file target)))

@@ -1,0 +1,11 @@
+# one-research
+
+Probing toward one: researching systems that treat a machine as one typed, related whole rather than files and strings
+
+Home: [one-research](https://github.com/grenudi/one-research). In: [Research and ideas](group-research.md).
+
+![one-research with all its ties](pictures/thing-one-research.svg)
+
+- one-research keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

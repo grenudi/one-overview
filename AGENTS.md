@@ -9,7 +9,7 @@ One map of everything we make. This is a tad base with a small Rust program; how
 | To know | Ask |
 |---|---|
 | what a thing is, where it lives, what it uses and what uses it | `tad q what --name NAME`; its owner is the **Owner** line of its home's own AGENTS.md |
-| the whole, or one group | OVERVIEW.md, docs/composed/groups/GROUP.md |
+| the whole, one group, or one thing with all its ties | OVERVIEW.md; docs/web/README.md, docs/web/group-GROUP.md, docs/web/thing-NAME.md |
 
 ## When you make something new, or end something
 In the same piece of work as the new thing, on a branch here:
@@ -17,6 +17,7 @@ In the same piece of work as the new thing, on a branch here:
    that ended: `ikb rest --repo OWNER/NAME --why "..."` after `ikb remove things_made --key NAME`.
 2. `make gather`: reads its line and its ties from its home, and writes the pages. Commit, then `make land-check`, then `land`.
 3. A tie no file states: `ikb relate --from A --kind runs --to B --why "..."`.
+4. A thing that belongs to a second group too: a row in `also_in`, by `ikb also-in --thing NAME --group GROUP --why "..."`.
 
 Never type here what the home says. A line that reads badly is changed at its home: the GitHub description, or the
 description in its Cargo.toml.

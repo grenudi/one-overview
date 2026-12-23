@@ -1,0 +1,16 @@
+# lpoco-attended
+
+lpoco attended: a lane's attended procedure as a plain list of named steps that each stop the run, with --dry-run and a log
+
+Home: [lpoco-attended](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/attended). In: [Linux on phones](group-phones.md).
+
+![lpoco-attended with all its ties](pictures/thing-lpoco-attended.svg)
+
+- [google-walleye-lab](thing-google-walleye-lab.md) is built with lpoco-attended
+- lpoco-attended is built with [argenv](thing-argenv.md)
+- lpoco-attended is built with [lpoco-manifest](thing-lpoco-manifest.md)
+- [surya-lab](thing-surya-lab.md) is built with lpoco-attended
+- lpoco-attended runs [lpoco-bringup](thing-lpoco-bringup.md)
+- lpoco-attended runs [lpoco-lab](thing-lpoco-lab.md)
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

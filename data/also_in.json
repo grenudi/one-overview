@@ -1,0 +1,7 @@
+{"thing":"land","group":"git","why":"it is how every branch reaches main"}
+{"thing":"rust-ide-one","group":"agents","why":"agents rename and look up code through it"}
+{"thing":"schema-from-types","group":"data","why":"it says what a data file may hold"}
+{"thing":"ikb","group":"agents","why":"agents record what they do with it"}
+{"thing":"arch-repository","group":"desk","why":"it serves the desk's Arch packages"}
+{"thing":"linux","group":"others","why":"its patches are on their way to the Linux kernel"}
+{"thing":"sxmo-deviceprofiles","group":"others","why":"they are meant for Sxmo itself"}

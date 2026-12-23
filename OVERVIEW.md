@@ -16,25 +16,27 @@ flowchart LR
   research["<b>Research and ideas</b><br/>one-research, kernel-names-spelled-out, logik-one"]
   others["<b>Work for other projects</b><br/>contributing-jmpsec-osctrl, contributing-kunzisoft-keepassdx, osctrl"]
   agents -->|3| base
-  agents -->|5| data
+  agents -->|1| data
+  agents -.->|records 4| data
   agents -->|1| git
   data -->|3| base
   data -->|2| git
   desk -->|2| base
   desk -->|2| git
   git -->|3| base
-  others -->|2| data
+  others -.->|records 2| data
   phones -->|3| agents
   phones -->|12| base
-  phones -->|5| data
+  phones -->|1| data
+  phones -.->|records 4| data
   phones -->|1| git
-  research -->|2| data
+  research -.->|records 2| data
   rust -->|1| base
-  rust -->|2| data
+  rust -.->|records 2| data
   rust -->|1| git
 ```
 
-An arrow says that things in one group use things in the other: are built with them, run them or follow them. The number counts how many times. A box names up to three of its things, those with the most ties; all of them are below, and each group's page draws them.
+A plain arrow says that things in one group are built with things in the other, or run them. A dotted one says only that they keep their records the way ideal-knowledge-base lays down. The number counts how many times. A box names up to three of its things, those with the most ties; all of them are below, and each group's page draws them. [The same as a web](docs/web/README.md), where every link says what it means.
 
 ## [Linux on phones](docs/composed/groups/phones.md)
 

@@ -1053,3 +1053,57 @@ to = ["groups", "things_made", "backlog"]
 [[rules.references]]
 field = "turns.about"
 to = ["decisions", "research", "backlog", "things_made"]
+
+# What a kind of relation says, read along its arrow: "tad is built with argenv".
+[tables.relation_kinds]
+key = ["id"]
+
+[[tables.relation_kinds.fields]]
+name = "id"
+type = "string"
+required = true
+
+[[tables.relation_kinds.fields]]
+name = "says"
+type = "string"
+required = true
+
+[[tables.relation_kinds.fields]]
+name = "seq"
+type = "integer"
+required = true
+
+# A thing that lies in a second group too, and why: the overlapping circles of the drawing.
+[tables.also_in]
+key = ["thing", "group"]
+
+[[tables.also_in.fields]]
+name = "thing"
+type = "string"
+required = true
+
+[[tables.also_in.fields]]
+name = "group"
+type = "string"
+required = true
+
+[[tables.also_in.fields]]
+name = "why"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "also_in.thing"
+to = ["things_made"]
+
+[[rules.references]]
+field = "also_in.group"
+to = ["groups"]
+
+[[rules.references]]
+field = "relations.kind"
+to = ["relation_kinds"]
+
+[[rules.references]]
+field = "seen_relations.kind"
+to = ["relation_kinds"]
