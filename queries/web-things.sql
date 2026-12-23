@@ -16,7 +16,8 @@ SELECT
   || coalesce(
     '/tree/HEAD/'
     || t.path, ''
-  ) AS home
+  ) AS home,
+  coalesce(seen.site, '') AS site
 FROM
   things_made t
   JOIN sorts s ON s.id = t.sort

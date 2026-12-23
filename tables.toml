@@ -380,6 +380,11 @@ type = "string"
 name = "fork_of"
 type = "string"
 
+# the site its repository names, when it is the thing's own
+[[tables.seen_things.fields]]
+name = "site"
+type = "string"
+
 # What was headed to an upstream: a patch, a piece of information, a correction, a question, a finding. It
 # links back to the work here it comes from (from_work: a backlog item, decision or research id) and may be a
 # row, a file in upstream/UPSTREAM/ID/ (file), or both. The state only moves forward; the person's word that

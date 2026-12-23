@@ -1,8 +1,10 @@
 # The web of everything we make
 
+**[Open it to zoom and click](https://grenudi.github.io/one-overview/)**
+
 ![Our groups, and how the things in them are tied](pictures/groups.svg)
 
-Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, [everything in one picture](pictures/everything.svg), and [a page to zoom and click](web.html) (save it and open it in a browser).
+Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, and [everything in one picture](pictures/everything.svg).
 
 **[Linux on phones](group-phones.md)**. Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [device-template](thing-device-template.md), [google-walleye-lab](thing-google-walleye-lab.md), [linux](thing-linux.md), [linux-phone-docs](thing-linux-phone-docs.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [surya-lab](thing-surya-lab.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md).
 

@@ -23,7 +23,7 @@
   (make-web
    (web-kinds w)
    (for/list ([c (in-list (web-clusters w))])
-     (thing (cluster-id c) (cluster-title c) (cluster-line c) "group" "cluster" "" #f))
+     (thing (cluster-id c) (cluster-title c) (cluster-line c) "group" "cluster" "" #f ""))
    (for/list ([same (in-list (group-by (lambda (r) (cons (relation-from r) (relation-to r))) across))])
      (struct-copy relation (first same) [ties (counted (append-map relation-ties same))]))
    '()))

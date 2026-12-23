@@ -15,7 +15,7 @@
   (unless (member verb '(("write") ("check")))
     (eprintf "usage: racket web/main.rkt write|check\n")
     (exit 2))
-  (define files (pages (read-web (current-directory)) #:way-home way-home))
+  (define files (pages (read-web (current-directory)) #:of "one-overview" #:way-home way-home))
   (refuse (for/list ([b (in-list (broken-links files #:way-home way-home))]) (cons (car b) (string-append "links to a page that is not there: " (cdr b)))))
   (when (equal? verb '("write")) (write-pages files folder))
   (refuse (not-as-written files folder))

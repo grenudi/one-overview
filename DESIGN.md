@@ -34,7 +34,7 @@ whether it is active, and the few ties no file states, each with its reason. The
 | keeps its records by | `idealkb.toml` | - |
 | is a fork of | GitHub | - |
 
-**The web, and its layers.** [`docs/web`](docs/web/README.md) shows the same rows at three levels: the groups, one group with what
+**The web, and its layers.** [`docs/web`](docs/web/README.md), and [the page to click](https://grenudi.github.io/one-overview/), show the same rows at three levels: the groups, one group with what
 it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each folder has one concern:
 
 | Folder | What it does | May use |
@@ -58,7 +58,7 @@ here, what do you touch. A sixth in part: are you still true. The other five bel
 you, how do I ask you, where did you come from, who may change you, how do we know. Copied here, they would be second copies.
 
 **Fresh how.** Once a day `overview check` reads every public repository of our accounts. It fails when one is on no page, a home
-is renamed, archived or gone, or a home says something else than it did. It sees only the accounts listed, only public things,
+is renamed, archived or gone, a site gives no page, or a home says something else than it did. It sees only the accounts listed, only public things,
 and only ties a file states. A tie typed here is checked by nobody but its reader.
 
 **The other maps.** [linux-phone-oco's MAP.md](https://github.com/linux-phone-oco/docs/blob/main/MAP.md) stays: it says where

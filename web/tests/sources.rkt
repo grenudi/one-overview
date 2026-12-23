@@ -3,7 +3,7 @@
 (require rackunit "../model/web.rkt" "../sources/tad.rkt")
 
 (define (thing-row id)
-  (hasheq 'id id 'name id 'line "a line" 'sort "tool" 'nature "place" 'note "" 'home "https://github.com/us/it"))
+  (hasheq 'id id 'name id 'line "a line" 'sort "tool" 'nature "place" 'note "" 'home "https://github.com/us/it" 'site ""))
 (define kinds (list (hasheq 'id "runs" 'says "runs" 'means "Starts it.")))
 (define relation-row (hasheq 'from "a" 'kind "runs" 'to "b"))
 (define (member-row thing own) (hasheq 'id "g" 'title "G" 'line "The g." 'thing thing 'own own))

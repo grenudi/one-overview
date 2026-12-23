@@ -1,7 +1,7 @@
 #lang racket/base
 ;; What each renderer writes: everything in the scene, and nothing that breaks the format it writes.
 (require rackunit racket/list racket/string json xml "../model/web.rkt" "../layout/scene.rkt"
-         "../renders/svg.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "samples.rkt")
+         "../renders/svg.rkt" "../renders/forward.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "samples.rkt")
 
 (define (drawn w #:say-links? [say? #t])
   (scene->svg (compose-scene w (sizes w #:say-links? say?) 'near)
@@ -9,7 +9,7 @@
 (define picture (drawn small))
 (define (count-of needle text) (length (regexp-match* (regexp-quote needle) text)))
 (define (root-of text) (element-name (document-element (read-xml (open-input-string text)))))
-(define (web-of line) (make-web kinds (list (thing "a" "a" line "tool" "place" "" #f)) '() '()))
+(define (web-of line) (make-web kinds (list (thing "a" "a" line "tool" "place" "" #f "")) '() '()))
 
 (test-case "the picture is XML, and holds each thing, link and cluster once"
   (check-equal? (root-of picture) 'svg)
@@ -54,4 +54,7 @@
   (check-true (string-contains? both ">in more ways than one<")))
 
 (test-case "a thing says how it stands when that is worth saying"
-  (check-true (string-contains? (drawn (make-web '() (list (thing "a" "a" "" "tool" "place" "retired" #f)) '() '())) ">a (retired)<")))
+  (check-true (string-contains? (drawn (make-web '() (list (thing "a" "a" "" "tool" "place" "retired" #f "")) '() '())) ">a (retired)<")))
+
+(test-case "a forward takes its reader on, with and without the refresh"
+  (check-regexp-match #rx"content=\"0; url=../\".*<a href=\"../\">" (forward-page "../")))

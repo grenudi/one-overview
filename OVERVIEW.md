@@ -2,6 +2,8 @@
 
 # Everything we make
 
+**[Open it to zoom and click](https://grenudi.github.io/one-overview/)**
+
 51 things in 9 groups, as their homes described them on 2026-12-23.
 
 ```mermaid
