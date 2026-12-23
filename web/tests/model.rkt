@@ -1,6 +1,6 @@
 #lang racket/base
 ;; A web is whole, or it is refused.
-(require rackunit "../model/web.rkt" "samples.rkt")
+(require rackunit "../model/web.rkt" "../model/flow.rkt" "samples.rkt")
 
 (define-syntax-rule (refused why things relations clusters) (check-exn why (lambda () (make-web kinds things relations clusters))))
 (define (ties from to [kind "runs"]) (relation from to (list (tie kind 1))))
@@ -18,3 +18,8 @@
 (refused #rx"own thing is not its member" things '() (list (of '("saw") '("plane"))))
 (refused #rx"two clusters have one name" things '() (list (of '() '("saw")) (of '() '("plane"))))
 (check-exn #rx"no thing of that name" (lambda () (web-thing small "glue")))
+
+(test-case "a flow is a web with what it is and what it was read from"
+  (check-equal? (flow-id a-flow) "make")
+  (check-equal? (flow-read-from a-flow) "nowhere, 2026-01-01")
+  (check-equal? (map cluster-id (web-clusters (flow-web a-flow))) '("intent" "thing-that-runs")))

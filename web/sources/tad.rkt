@@ -1,11 +1,19 @@
 #lang racket/base
-;; Reads the web from a tad base, by its named queries. The only module that knows there is a database.
-(require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt")
+;; Reads the web and the flows from a tad base, by its named queries. The only module that knows there is a database.
+(require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt" "../model/flow.rkt")
 (provide (contract-out [read-web (-> path-string? web?)]
+                       [read-flows (-> path-string? (listof flow?))]
                        [rows->web (-> (listof hash?) (listof hash?) (listof hash?) (listof hash?) web?)]))
 
 (define (read-web base)
   (rows->web (ask base "web-kinds") (ask base "web-things") (ask base "web-relations") (ask base "web-clusters")))
+
+(define (read-flows base)
+  (define kinds (ask base "flow-kinds"))
+  (for/list ([row (in-list (ask base "flows"))])
+    (define (of-this query) (ask base query "--of" (field row 'id)))
+    (flow (field row 'id) (field row 'title) (field row 'line) (field row 'read_from)
+          (rows->web kinds (of-this "flow-things") (of-this "flow-relations") (of-this "flow-clusters")))))
 
 (define (rows->web kinds things relations members)
   (make-web
@@ -21,16 +29,18 @@
               (named (filter (lambda (row) (field row 'own)) rows))
               (named rows)))))
 
+;; A field that is there but holds nothing is #f.
 (define (field row name)
-  (hash-ref row name (lambda () (raise-arguments-error 'read-web "a row lacks a field" "field" name "row" row))))
+  (define value (hash-ref row name (lambda () (raise-arguments-error 'rows->web "a row lacks a field" "field" name "row" row))))
+  (if (eq? value (json-null)) #f value))
 
-(define (ask base query)
-  (define tad (or (find-executable-path "tad") (error 'read-web "tad is needed on PATH")))
+(define (ask base query . arguments)
+  (define tad (or (find-executable-path "tad") (error 'ask "tad is needed on PATH")))
   (define said (open-output-string))
   (define answer
     (parameterize ([current-directory base] [current-error-port said])
       (with-output-to-string
         (lambda ()
-          (unless (system* tad "q" query "--format" "json")
-            (error 'read-web "tad q ~a: ~a" query (get-output-string said)))))))
+          (unless (apply system* tad "q" query (append arguments '("--format" "json")))
+            (error 'ask "tad q ~a: ~a" query (get-output-string said)))))))
   (string->jsexpr answer))

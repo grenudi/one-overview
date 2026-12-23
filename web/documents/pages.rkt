@@ -1,9 +1,10 @@
 #lang at-exp racket/base
 ;; Every page there is, as the files it is written to. It puts pieces and pictures together, and reads and writes nothing.
 (require racket/contract/base racket/list racket/path racket/string
-         "../model/web.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt")
+         "../model/web.rkt" "../model/flow.rkt" "../views/levels.rkt"
+         "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt")
 (provide (contract-out
-          [pages (-> web? #:of string? #:way-home string? (hash/c string? string?))]
+          [pages (-> web? (listof flow?) #:of string? #:way-home string? (hash/c string? string?))]
           [broken-links (-> (hash/c string? string?) #:way-home string? (listof (cons/c string? string?)))]))
 
 (define title "The web of everything we make")
@@ -12,24 +13,39 @@
 
 ;; of: the thing among them that is this map; its site is where the page to click is served, from the folder above these
 ;; pages. way-home: the way from these pages to the repository's root.
-(define (pages w #:of us #:way-home way-home)
+(define (pages w flows #:of us #:way-home way-home)
   (define groups (web-clusters w))
-  (define of-groups (picture-of-groups w))
-  (define of-everything (picture-of-everything w))
-  (define around-groups (for/list ([g (in-list groups)]) (picture-around-group w (cluster-id g))))
-  (define levels
-    (list* (level "groups" "the groups" (picture-of-groups-wide w) of-groups)
-           (level "everything" "everything" of-everything #f)
-           (for/list ([g (in-list groups)] [picture (in-list around-groups)])
-             (level (string-append "group-" (cluster-id g)) (cluster-title g) picture #f))))
   (make-immutable-hash
    (append
     (list (cons "README.md" (front-page w (site-of w us) way-home))
-          (cons (string-append served-from "index.html") (interactive-page title w levels))
-          (cons "web.html" (forward-page served-from)))
-    (for/list ([l (in-list levels)]) (cons (picture-file (level-id l)) (or (level-tall l) (level-picture l))))
+          (cons (string-append served-from "index.html") (interactive-page title (levels-to-click w flows)))
+          (cons "web.html" (forward-page served-from))
+          (cons (picture-file "groups") (picture-of-groups w))
+          (cons (picture-file "everything") (picture-of-everything w)))
+    (for/list ([g (in-list groups)])
+      (cons (picture-file (string-append "group-" (cluster-id g))) (picture-around-group w (cluster-id g))))
     (for/list ([g (in-list groups)]) (cons (group-page (cluster-id g)) (page-of-group w g way-home)))
     (for*/list ([t (in-list (web-things w))] [file (in-list (files-of-thing w t way-home))]) file))))
+
+;; The pictures of the page to click: the groups, everything, each group with what it is tied to, and the flows.
+(define (levels-to-click w flows)
+  (define (of-the-web id title shown #:labelled? [labelled? #t])
+    (define-values (picture views) (to-choose id w shown))
+    (level id title "The web" "" labelled? w picture views))
+  (define (of-a-flow f)
+    (define id (string-append "flow-" (flow-id f)))
+    (define-values (picture views) (to-choose id (flow-web f) (flow-web f)))
+    (level id (string-append "Flow: " (lowered (flow-title f))) "Flows: from a wish to something observed"
+           (string-append (flow-line f) " A flow, not a part of the web. Read from " (flow-read-from f) ".")
+           #t (flow-web f) picture views))
+  (append
+   (list (of-the-web "groups" "the groups" (as-clusters w))
+         (of-the-web "everything" "everything" w #:labelled? #f))
+   (for/list ([g (in-list (web-clusters w))])
+     (of-the-web (string-append "group-" (cluster-id g)) (cluster-title g) (around-cluster w (cluster-id g))))
+   (map of-a-flow flows)))
+
+(define (lowered words) (string-append (string-downcase (substring words 0 1)) (substring words 1)))
 
 (define (files-of-thing w t way-home)
   (define id (thing-id t))
@@ -45,7 +61,7 @@
 (define (front-page w site way-home)
   @string-append{# @title
 
-**@md-link["Open it to zoom and click" site]**
+**@md-link["Open it to zoom and click, and to choose how it is laid out" site]**
 
 @md-image["Our groups, and how the things in them are tied" (picture-file "groups")]
 

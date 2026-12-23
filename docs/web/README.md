@@ -1,6 +1,6 @@
 # The web of everything we make
 
-**[Open it to zoom and click](https://grenudi.github.io/one-overview/)**
+**[Open it to zoom and click, and to choose how it is laid out](https://grenudi.github.io/one-overview/)**
 
 ![Our groups, and how the things in them are tied](pictures/groups.svg)
 

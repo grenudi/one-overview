@@ -40,16 +40,24 @@ it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each
 | Folder | What it does | May use |
 |---|---|---|
 | `model` | things, relations, clusters; refuses a web that is not whole | nothing of ours |
-| `sources` | asks tad, by named queries | model |
+| `sources` | asks tad, by named queries: the web and the flows | model |
 | `views` | what is shown at a level of detail | model |
-| `layout` | where everything stands: circles first, links bent around what they do not concern. A drawing in which a circle holds a stranger is refused | model |
+| `layout` | where everything stands and how the links run: each layout and each way of arrows a module; which pairs may be shown. A drawing in which a circle holds a stranger is refused | model |
 | `renders` | one module for each output: SVG, Markdown, the page to click | model, layout |
 | `documents` | the pages, put together from pieces | all but sources |
+
+**To choose.** On the page to click, a visitor picks what is shown, the layout (a web, layers, columns), how the arrows run
+(curved, straight, in lanes) and when links speak. A pair is offered only where its picture says nothing untrue: no thing in a
+circle it does not lie in, no link over a third thing; the rest is greyed. The page opens with the one that can be read in the
+window and has the fewest links crossing. Racket works out every place before; the page's script only moves parts to them.
+
+**Flows.** The page also shows two flows, marked as such: a package's way to its user and a phone's run, each from a wish to
+something observed, the seven natures as its groups. Their steps are rows (`tad q flows`), typed from what each names.
 
 A test fails when a layer uses what it may not. A new output is a new module in `renders`, and touches no other.
 The relations live in tad and not in Racket: there they are typed, checked, dated and asked by anybody, and a fact has one home.
 
-**The seven natures.** As groups they say little: more than half of our things are "a thing at rest". They give the drawings
+**The seven natures.** As groups of the web they say little: more than half of our things are "a thing at rest". They give the drawings
 their shapes. On what moves they do more: a package's way to its user, or a phone's run, falls into a wish, who acts, what runs,
 what it leaves, where, and what was observed. That would be a second kind of drawing ([the try](research/one-overview/2026-12-23/natures-of-what-moves.md)).
 

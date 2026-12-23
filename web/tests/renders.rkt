@@ -1,11 +1,11 @@
 #lang racket/base
 ;; What each renderer writes: everything in the scene, and nothing that breaks the format it writes.
-(require rackunit racket/list racket/string json xml "../model/web.rkt" "../layout/scene.rkt"
+(require rackunit racket/list racket/string json xml "../model/web.rkt" "../layout/scene.rkt" "../layout/choices.rkt"
          "../renders/svg.rkt" "../renders/forward.rkt" "../renders/markdown.rkt" "../renders/interactive.rkt" "samples.rkt")
 
-(define (drawn w #:say-links? [say? #t])
-  (scene->svg (compose-scene w (sizes w #:say-links? say?) 'near)
-              #:name "one" #:clusters '("tools" "base" "paper")))
+(define (scene-of w #:say-links? [say? #t]) (picture-scene w (sizes w #:say-links? say?) 'high))
+(define (drawn w #:say-links? [say? #t] #:key? [key? #t])
+  (scene->svg (scene-of w #:say-links? say?) #:name "one" #:clusters '("tools" "base" "paper") #:key? key?))
 (define picture (drawn small))
 (define (count-of needle text) (length (regexp-match* (regexp-quote needle) text)))
 (define (root-of text) (element-name (document-element (read-xml (open-input-string text)))))
@@ -21,9 +21,10 @@
   (check-equal? (root-of (drawn (make-web '() '() '() '()))) 'svg)
   (check-equal? (count-of "data-thing=" (drawn (web-of "")) ) 1))
 
-(test-case "each link says what it means, or only the legend does"
+(test-case "each link says what it means, or only the legend does; a page with its own switches has no legend"
   (check-equal? (count-of ">is built with<" picture) 3)
-  (check-equal? (count-of ">is built with<" (drawn small #:say-links? #f)) 1))
+  (check-equal? (count-of ">is built with<" (drawn small #:say-links? #f)) 1)
+  (check-equal? (count-of ">is built with<" (drawn small #:key? #f)) 2))
 
 (test-case "two pictures on one page do not share an arrowhead's name"
   (check-true (string-contains? picture "id=\"one-to-runs\""))
@@ -32,19 +33,41 @@
 (test-case "a line that holds markup is written as text"
   (check-false (string-contains? (drawn (web-of "<script>&\"")) "<script>")))
 
+(test-case "where everything stands is said in the words of the picture, a link by its place among the relations"
+  (define places (scene->places (scene-of small)))
+  (check-equal? (sort (map symbol->string (hash-keys (hash-ref places 'things))) string<?) (sort (map thing-id things) string<?))
+  (check-equal? (hash-count (hash-ref places (quote circles))) (length clusters))
+  (check-equal? (length (hash-ref places 'links)) (length relations))
+  (for ([link (in-list (hash-ref places 'links))])
+    (check-true (string-contains? picture (hash-ref link 'd))))
+  (check-true (jsexpr? places)))
+
 (test-case "Markdown: words from elsewhere stay words"
   (check-equal? (md-text "see [x](y.md) | <b> a_b\\ \n end") "see \\[x\\](y.md) \\| \\<b\\> a\\_b\\\\ end")
   (check-equal? (md-links (string-append (md-text "[x](y.md)") (md-link "a" "b.md") (md-image "c" "d.svg"))) '("b.md" "d.svg"))
   (check-equal? (md-table '("A" "B") '(("x" "y"))) "| A | B |\n| --- | --- |\n| x | y |"))
 
+(define (a-level w line)
+  (level "one" "One" "Some" line #t w (drawn w #:key? #f)
+         (list (hasheq 'layout "web" 'router "curved" 'crossings 0 'places (scene->places (scene-of w))))))
+
 (test-case "the page to click stands alone, and no line can break out of its data"
   (define line "<!--<script></script><b>")
-  (define page (interactive-page "T" (web-of line) (list (level "one" "One" (drawn (web-of line)) #f))))
+  (define page (interactive-page "T" (list (a-level (web-of line) line))))
   (check-equal? (count-of "</script>" page) 2)
   (check-equal? (count-of "<!--" page) 0)
   (check-false (regexp-match? #rx"(src|href)=\"[^\"#]" page))
-  (define data (second (regexp-match #rx"application/json\">(.*?)</script>" page)))
-  (check-equal? (hash-ref (first (hash-ref (string->jsexpr data) 'things)) 'line) line))
+  (define data (string->jsexpr (second (regexp-match #rx"application/json\">(.*?)</script>" page))))
+  (check-equal? (hash-ref (first (hash-ref (first (hash-ref data 'webs)) 'things)) 'line) line)
+  (check-equal? (hash-ref (first (hash-ref data 'levels)) 'note) line))
+
+(test-case "the choices of the page: each layout by its title once, each way of arrows, and when links speak"
+  (define page (interactive-page "T" (list (a-level small ""))))
+  (check-equal? (count-of ">a web</option>" page) 1)
+  (for ([title (in-list '("layers" "columns" "curved" "straight" "in lanes" "always" "of what you point at"))])
+    (check-equal? (count-of (string-append ">" title "</option>") page) 1 title))
+  (define data (string->jsexpr (second (regexp-match #rx"application/json\">(.*?)</script>" page))))
+  (check-equal? (hash-ref (first (hash-ref (first (hash-ref data 'levels)) 'views)) 'layout) "a web"))
 
 (test-case "one link of several ties says each, on its own line, and can be found by each"
   (define both (drawn (make-web kinds things (list (relation "saw" "plane" (list (tie "built-with" 3) (tie "runs" 1)))) '())))
