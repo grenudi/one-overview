@@ -1,0 +1,22 @@
+# lpoco-lab
+
+The device lab for Linux phones: reach a phone, try a kernel, test - for any device, from its manifest
+
+Home: [lpoco-lab](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/devlab). In: [Linux on phones](group-phones.md).
+
+![lpoco-lab with all its ties](pictures/thing-lpoco-lab.svg)
+
+- lpoco-lab is built with [argenv](thing-argenv.md)
+- lpoco-lab is built with [ideal-agent](thing-ideal-agent.md)
+- lpoco-lab is built with [lpoco-host](thing-lpoco-host.md)
+- lpoco-lab is built with [lpoco-manifest](thing-lpoco-manifest.md)
+- lpoco-lab is built with [lpoco-tone](thing-lpoco-tone.md)
+- lpoco-lab is built with [osfact](thing-osfact.md)
+- [google-walleye-lab](thing-google-walleye-lab.md) runs lpoco-lab
+- [lpoco-attended](thing-lpoco-attended.md) runs lpoco-lab
+- lpoco-lab runs [land](thing-land.md)
+- lpoco-lab runs [lpoco-bringup](thing-lpoco-bringup.md)
+- lpoco-lab runs [tad](thing-tad.md)
+- [surya-lab](thing-surya-lab.md) runs lpoco-lab
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

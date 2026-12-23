@@ -15,12 +15,14 @@ home. Nothing is explained here that a thing's own home explains. If you want on
 | Here | What it is |
 |---|---|
 | [`OVERVIEW.md`](OVERVIEW.md) | the map |
+| [`docs/web/`](docs/web/README.md) | the same as a web of relations: every link says what it means, circles overlap, and `web.html` can be zoomed and clicked |
 | [`docs/composed/`](docs/composed) | a page for each group, and the older repositories nobody works on |
 | [`DESIGN.md`](DESIGN.md) | how it works and why, in two minutes |
 | [`AGENTS.md`](AGENTS.md) | how to find something with it, and how to keep it fresh |
 | `data/`, `tables.toml` | the rows the pages are written from, and what they may hold |
 | `queries/`, `records/` | the questions that can be asked, and the ways to record |
 | `src/`, `tests/` | the program that reads the homes and says what the map misses |
+| `web/` | the Racket that draws the web, one folder for each concern |
 | `Makefile`, `.github/workflows/` | the checks of every change, and the daily one |
 | `research/` | what the design rests on |
 

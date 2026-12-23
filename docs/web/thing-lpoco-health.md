@@ -1,0 +1,13 @@
+# lpoco-health
+
+The phone's health, measured on the phone: one suite that runs scheduled tests, gathers their results, and switches tests on or off with a reason
+
+Home: [lpoco-health](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/health). In: [Linux on phones](group-phones.md).
+
+![lpoco-health with all its ties](pictures/thing-lpoco-health.svg)
+
+- lpoco-health is built with [argenv](thing-argenv.md)
+- lpoco-health is built with [lpoco-tone](thing-lpoco-tone.md)
+- [google-walleye-lab](thing-google-walleye-lab.md) runs lpoco-health
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

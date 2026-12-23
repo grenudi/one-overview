@@ -1,0 +1,13 @@
+# land
+
+Brings a branch to main: runs every check, refuses when one fails, merges, and reads main back
+
+Home: [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs). In: [How agents work](group-agents.md), [Git and packages](group-git.md).
+
+![land with all its ties](pictures/thing-land.svg)
+
+- [lpoco-host](thing-lpoco-host.md) runs land
+- [lpoco-lab](thing-lpoco-lab.md) runs land
+- [ideal-agent](thing-ideal-agent.md) ships land
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

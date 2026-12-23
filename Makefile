@@ -4,8 +4,8 @@
 TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-tad.sh bin/install-ikb.sh | sha256sum | cut -c1-16)
 export PATH := $(TOOLS):$(PATH)
 
-.PHONY: land-check code data gather missed pages
-land-check: code data
+.PHONY: land-check code data web web-pages gather missed pages
+land-check: code data web
 
 code:
 	cargo fmt --check
@@ -20,10 +20,21 @@ pages: $(TOOLS)/tad $(TOOLS)/ikb
 	tad engine >/dev/null
 	tad fmt && tad canon && ikb compose
 
+# the web of relations: its layers hold, and docs/web/ is what the rows write
+web: $(TOOLS)/tad
+	raco make web/main.rkt web/tests/*.rkt
+	raco test -q web/tests
+	tad engine >/dev/null
+	racket web/main.rkt check
+
+web-pages: $(TOOLS)/tad
+	tad engine >/dev/null
+	racket web/main.rkt write
+
 # what the homes say now, read from GitHub, and the pages written from it
 gather: $(TOOLS)/tad $(TOOLS)/ikb
 	cargo run --locked --quiet -- gather
-	$(MAKE) pages
+	$(MAKE) pages web-pages
 
 # what the overview misses: fails when a public repository is on no page, a home is gone, or a home says something else
 missed:

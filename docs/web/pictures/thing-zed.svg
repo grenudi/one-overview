@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="454 -387 320 220" width="320" height="220" role="img"><style>svg{font:13px system-ui,sans-serif}
+.thing path,.thing rect{fill:#fff;stroke:#57606a;stroke-width:1.3}
+.thing text{fill:#1f2328;text-anchor:middle;dominant-baseline:central}
+.link path{fill:none;stroke-width:1.5;opacity:.8}
+.says{font-size:11px;fill:#424a53;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.name{font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.legend{font-size:12px;fill:#424a53}
+@media (prefers-color-scheme:dark){
+.thing path,.thing rect{fill:#161b22;stroke:#8b949e}
+.thing text{fill:#e6edf3}
+.says{fill:#c9d1d9;stroke:#0d1117}
+.name{stroke:#0d1117}
+.legend{fill:#c9d1d9}}</style><defs><marker id="thing-zed-to-ships" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#db6d28" stroke="none"></path></marker></defs><g class="cluster" data-cluster="rust" opacity=".16"><path d="M548.5 -269L691.5 -316L736.5 -316L736.5 -286L659.5 -239L548.5 -239Z" fill="#db6d28" stroke="#db6d28" stroke-width="44" stroke-linejoin="round"></path></g><g class="cluster" data-cluster="agents" opacity=".16"><path d="M548.5 -269L659.5 -269L659.5 -239L548.5 -239Z" fill="#a371f7" stroke="#a371f7" stroke-width="44" stroke-linejoin="round"></path></g><g class="link" data-kind="ships" data-from="rust-ide-one" data-to="zed"><title>rust-ide-one ships zed</title><path d="M659.5 -265.6Q663.7 -266.5 692.1 -286" stroke="#db6d28" stroke-dasharray="10 3 2 3" marker-end="url(#thing-zed-to-ships)"></path><text class="says" x="679" y="-277.1">ships</text></g><g class="thing" data-thing="rust-ide-one"><title>rust-ide-one: One composed Rust IDE for people and agents: Zed (through our rhizcut), rust-analyzer and the bridges, declared once</title><rect x="548.5" y="-269" width="111" height="30" rx="3"></rect><text x="604" y="-254">rust-ide-one</text></g><g class="thing" data-thing="zed"><title>zed: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</title><path d="M691.5 -312L691.5 -290Q714 -282 736.5 -290L736.5 -312Q714 -320 691.5 -312Q714 -304 736.5 -312"></path><text x="714" y="-301">zed</text></g><text class="name" fill="#db6d28" x="691.5" y="-348">Editing Rust</text><text class="name" fill="#a371f7" x="548.5" y="-301">How agents work</text><g class="link key" data-kind="ships"><path d="M468 -191L512 -191" stroke="#db6d28" stroke-dasharray="10 3 2 3" marker-end="url(#thing-zed-to-ships)"></path><text class="legend" x="522" y="-187">ships</text></g></svg>

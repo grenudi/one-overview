@@ -1,0 +1,25 @@
+# The web of everything we make
+
+![Our groups, and how the things in them are tied](pictures/groups.svg)
+
+Each arrow says what it means, and how many times. Closer: a page for each group below, [everything in one picture](pictures/everything.svg), and [a page to zoom and click](web.html) (save it and open it in a browser).
+
+**[Linux on phones](group-phones.md)**. Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [device-template](thing-device-template.md), [google-walleye-lab](thing-google-walleye-lab.md), [linux](thing-linux.md), [linux-phone-docs](thing-linux-phone-docs.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [surya-lab](thing-surya-lab.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md).
+
+**[Linux on the desk](group-desk.md)**. Programs and Arch packages for a daily Linux machine, made for anybody. [kmscon](thing-kmscon.md), [lem-arch](thing-lem-arch.md), [low-latency-arch](thing-low-latency-arch.md), [snapall](thing-snapall.md).
+
+**[Editing Rust](group-rust.md)**. One Rust editor for people and agents, and an editor core that works on the program's tree. [rust-analyzer](thing-rust-analyzer.md), [rust-ide-one](thing-rust-ide-one.md), [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md), [zed](thing-zed.md).
+
+**[How agents work](group-agents.md)**. The ways, roles and hooks our AI agents follow, and the principles our code is held to. [agent-access-oco](thing-agent-access-oco.md), [ideal-agent](thing-ideal-agent.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [lab-agent](thing-lab-agent.md), [land](thing-land.md), [one-overview](thing-one-overview.md), [software-engineering-canon](thing-software-engineering-canon.md).
+
+**[Git and packages](group-git.md)**. Forks and pins kept in step, and packages built, signed and served. [arch-repository](thing-arch-repository.md), [conveyor](thing-conveyor.md), [rhizoid](thing-rhizoid.md), [rhizoid-log](thing-rhizoid-log.md).
+
+**[Data and knowledge](group-data.md)**. A database made of text files, and the way a project's knowledge is kept in it. [ideal-knowledge-base](thing-ideal-knowledge-base.md), [ikb](thing-ikb.md), [tad](thing-tad.md), [tad-dbgate](thing-tad-dbgate.md).
+
+**[Foundations](group-base.md)**. Small libraries that many of our programs are built with. [argenv](thing-argenv.md), [schema-from-types](thing-schema-from-types.md).
+
+**[Research and ideas](group-research.md)**. Questions worked on for their own sake, and ideas with no program yet. [essence-oco](thing-essence-oco.md), [kernel-names-spelled-out](thing-kernel-names-spelled-out.md), [logik-one](thing-logik-one.md), [mnemonic-vocabulary-oco](thing-mnemonic-vocabulary-oco.md), [one-research](thing-one-research.md), [rhizome](thing-rhizome.md).
+
+**[Work for other projects](group-others.md)**. What we found, wrote and sent to projects that are not ours. [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md), [osctrl](thing-osctrl.md).
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

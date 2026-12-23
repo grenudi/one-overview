@@ -1,0 +1,14 @@
+# lpoco-host
+
+lpoco host: the lab host prepared from the lab's and each device's declarations - udev access for gadget serials, modules, the host's tools at their pins
+
+Home: [lpoco-host](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/host). In: [Linux on phones](group-phones.md).
+
+![lpoco-host with all its ties](pictures/thing-lpoco-host.svg)
+
+- lpoco-host is built with [argenv](thing-argenv.md)
+- lpoco-host is built with [lpoco-manifest](thing-lpoco-manifest.md)
+- [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-host
+- lpoco-host runs [land](thing-land.md)
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

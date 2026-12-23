@@ -21,6 +21,7 @@ WITH
     SELECT
       a."group" AS up,
       b."group" AS down,
+      u.kind = 'follows' AS keeps_records,
       count(*) AS n
     FROM
       uses u
@@ -162,14 +163,18 @@ SELECT
       string_agg(
         '  '
         || up
-        || ' -->|'
+        || CASE
+          WHEN keeps_records THEN ' -.->|records '
+          ELSE ' -->|'
+        END
         || n
         || '| '
         || down,
         chr(10)
         ORDER BY
           up,
-          down
+          down,
+          keeps_records
       )
     FROM
       across
@@ -180,7 +185,7 @@ SELECT
 UNION ALL
 SELECT
   3,
-  'An arrow says that things in one group use things in the other: are built with them, run them or follow them. The number counts how many times. A box names up to three of its things, those with the most ties; all of them are below, and each group''s page draws them.'
+  'A plain arrow says that things in one group are built with things in the other, or run them. A dotted one says only that they keep their records the way ideal-knowledge-base lays down. The number counts how many times. A box names up to three of its things, those with the most ties; all of them are below, and each group''s page draws them. [The same as a web](docs/web/README.md), where every link says what it means.'
   || chr(10)
 UNION ALL
 SELECT

@@ -1,0 +1,12 @@
+# schema-from-types
+
+A data file's JSON Schema generated from the Rust types that write it, held fresh by one test, named on the file's first line at the producer's tag
+
+Home: [schema-from-types](https://github.com/grenudi/schema-from-types). In: [Data and knowledge](group-data.md), [Foundations](group-base.md).
+
+![schema-from-types with all its ties](pictures/thing-schema-from-types.svg)
+
+- [rhizoid](thing-rhizoid.md) is built with schema-from-types
+- [tad](thing-tad.md) is built with schema-from-types
+
+Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

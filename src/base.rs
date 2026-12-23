@@ -7,21 +7,11 @@ use jiff::civil::Date;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-#[serde(rename_all = "kebab-case")]
-pub enum Standing {
-    Active,
-    Paused,
-    Idea,
-    Retiring,
-}
-
 #[derive(Deserialize, Clone, Debug)]
 pub struct Thing {
     pub id: String,
     pub repo: String,
     pub path: Option<String>,
-    pub standing: Standing,
     pub line: Option<String>,
 }
 

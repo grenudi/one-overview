@@ -1,4 +1,5 @@
-# The checks every change passes, declared once in the Makefile (land-check); land runs the same.
+# The checks every change passes, declared once in the Makefile (land-check); land runs the same. Racket is its minimal
+# build (36 MB to fetch) with the two packages the web's pages and tests use.
 name: tad
 on:
   push:
@@ -11,4 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: Bogdanp/setup-racket@bc44014285a059d4943211af178ad2383f2c2a1f # v1.16
+        with:
+          version: "9.3"
+          distribution: minimal
+          packages: at-exp-lib, rackunit-lib
       - run: make land-check

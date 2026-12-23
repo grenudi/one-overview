@@ -1,11 +1,11 @@
 //! The check, on a small world made here: it is quiet when the overview is whole, and names each thing it misses.
 
-use overview::base::{Account, Base, Relation, Resting, Seen, Standing, Thing};
+use overview::base::{Account, Base, Relation, Resting, Seen, Thing};
 use overview::github::{Home, Repository, World};
 use overview::{findings, homes};
 
 fn thing(id: &str, repo: &str, path: Option<&str>) -> Thing {
-    Thing { id: id.into(), repo: repo.into(), path: path.map(Into::into), standing: Standing::Active, line: None }
+    Thing { id: id.into(), repo: repo.into(), path: path.map(Into::into), line: None }
 }
 
 fn repository(name: &str) -> Repository {
@@ -147,8 +147,20 @@ fn a_changed_line_or_relation_asks_for_a_new_reading() {
 }
 
 #[test]
-fn an_archived_home_is_not_active() {
+fn an_archived_home_is_named() {
     let mut world = world();
     world.repositories.get_mut("us/notes").unwrap().archived = true;
-    assert_eq!(missed(&whole_base(), &world), ["notes: active here, but us/notes is archived"]);
+    assert_eq!(missed(&whole_base(), &world), ["notes: on a page, but its home us/notes is archived"]);
+}
+
+#[test]
+fn a_renamed_home_is_named_under_both_its_names() {
+    let mut world = world();
+    world.repositories.remove("us/notes");
+    let home = world.homes.remove("us/notes").unwrap();
+    world.repositories.insert("us/journal".into(), repository("us/journal"));
+    world.homes.insert("us/journal".into(), home);
+    let found = missed(&whole_base(), &world);
+    assert!(found.iter().any(|finding| finding.starts_with("us/journal: on no page")), "{found:?}");
+    assert!(found.iter().any(|finding| finding.starts_with("notes: its home us/notes is not")), "{found:?}");
 }

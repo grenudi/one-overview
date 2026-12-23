@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use crate::base::{Base, Seen, Standing};
+use crate::base::{Base, Seen};
 use crate::github::World;
 
 pub fn all(base: &Base, world: &World, now: &Seen) -> Vec<String> {
@@ -20,7 +20,10 @@ fn gone(base: &Base, world: &World) -> Vec<String> {
     let mut lines = Vec::new();
     for thing in &base.things {
         let Some(home) = world.homes.get(&thing.repo) else {
-            lines.push(format!("{}: its home {} is not a public repository of the accounts now", thing.id, thing.repo));
+            lines.push(format!(
+                "{}: its home {} is not a public repository of the accounts now: renamed, moved or gone",
+                thing.id, thing.repo
+            ));
             continue;
         };
         if let Some(path) = &thing.path {
@@ -36,11 +39,9 @@ fn gone(base: &Base, world: &World) -> Vec<String> {
 }
 
 fn archived(base: &Base, world: &World) -> Vec<String> {
-    let active = base.things.iter().filter(|thing| thing.standing == Standing::Active);
-    active
-        .filter(|thing| world.repositories.get(&thing.repo).is_some_and(|repository| repository.archived))
-        .map(|thing| format!("{}: active here, but {} is archived", thing.id, thing.repo))
-        .collect()
+    let is_archived = |repo: &str| world.repositories.get(repo).is_some_and(|repository| repository.archived);
+    let ended = base.things.iter().filter(|thing| is_archived(&thing.repo));
+    ended.map(|thing| format!("{}: on a page, but its home {} is archived", thing.id, thing.repo)).collect()
 }
 
 fn without_a_line(now: &Seen) -> Vec<String> {
