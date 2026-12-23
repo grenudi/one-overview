@@ -1117,3 +1117,148 @@ to = ["relation_kinds"]
 [[rules.references]]
 field = "seen_relations.kind"
 to = ["relation_kinds"]
+
+# A flow: how something gets from a wish to something observed. read_from: what its steps were read from, and when.
+[tables.flows]
+key = ["id"]
+
+[[tables.flows.fields]]
+name = "id"
+type = "string"
+required = true
+
+[[tables.flows.fields]]
+name = "seq"
+type = "integer"
+required = true
+
+[[tables.flows.fields]]
+name = "title"
+type = "string"
+required = true
+
+[[tables.flows.fields]]
+name = "line"
+type = "string"
+required = true
+
+[[tables.flows.fields]]
+name = "read_from"
+type = "string"
+required = true
+
+# A step of a flow, with its nature: one of idealkb's seven kinds. note: what is worth saying of it, such as that nobody says
+# who does it.
+[tables.flow_steps]
+key = ["flow", "id"]
+
+[[tables.flow_steps.fields]]
+name = "flow"
+type = "string"
+required = true
+
+[[tables.flow_steps.fields]]
+name = "id"
+type = "string"
+required = true
+
+[[tables.flow_steps.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.flow_steps.fields]]
+name = "nature"
+type = "string"
+required = true
+
+[[tables.flow_steps.fields]]
+name = "note"
+type = "string"
+
+# What one step does to the next.
+[tables.flow_ties]
+key = ["flow", "from", "kind", "to"]
+
+[[tables.flow_ties.fields]]
+name = "flow"
+type = "string"
+required = true
+
+[[tables.flow_ties.fields]]
+name = "from"
+type = "string"
+required = true
+
+[[tables.flow_ties.fields]]
+name = "kind"
+type = "string"
+required = true
+
+[[tables.flow_ties.fields]]
+name = "to"
+type = "string"
+required = true
+
+# What a tie between two steps can be: what it says along its arrow, and what it means.
+[tables.flow_kinds]
+key = ["id"]
+
+[[tables.flow_kinds.fields]]
+name = "id"
+type = "string"
+required = true
+
+[[tables.flow_kinds.fields]]
+name = "says"
+type = "string"
+required = true
+
+[[tables.flow_kinds.fields]]
+name = "means"
+type = "string"
+required = true
+
+[[tables.flow_kinds.fields]]
+name = "seq"
+type = "integer"
+required = true
+
+# The seven kinds as the columns of a flow, from who acts and what is wished to what was observed.
+[tables.flow_columns]
+key = ["nature"]
+
+[[tables.flow_columns.fields]]
+name = "nature"
+type = "string"
+required = true
+
+[[tables.flow_columns.fields]]
+name = "seq"
+type = "integer"
+required = true
+
+[[tables.flow_columns.fields]]
+name = "title"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "flow_steps.flow"
+to = ["flows"]
+
+[[rules.references]]
+field = "flow_ties.flow"
+to = ["flows"]
+
+[[rules.references]]
+field = "flow_ties.kind"
+to = ["flow_kinds"]
+
+[[rules.references]]
+field = "flow_steps.nature"
+to = ["kinds"]
+
+[[rules.references]]
+field = "flow_columns.nature"
+to = ["kinds"]

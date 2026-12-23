@@ -1,0 +1,21 @@
+{"flow":"release","id":"who","name":"who makes the release?","nature":"actor","note":"the conveyor does not say"}
+{"flow":"release","id":"recipe","name":"the PKGBUILD","nature":"intent","note":null}
+{"flow":"release","id":"build","name":"build, in a clean Arch","nature":"thing-that-runs","note":null}
+{"flow":"release","id":"packages","name":"the packages, unsigned","nature":"thing-at-rest","note":null}
+{"flow":"release","id":"sums","name":"their sha256 list","nature":"evidence","note":null}
+{"flow":"release","id":"project-release","name":"the project's release","nature":"place","note":null}
+{"flow":"release","id":"schedule","name":"every six hours","nature":"intent","note":null}
+{"flow":"release","id":"take","name":"take and check","nature":"thing-that-runs","note":null}
+{"flow":"release","id":"sign","name":"sign","nature":"thing-that-runs","note":null}
+{"flow":"release","id":"signatures","name":"the signatures","nature":"evidence","note":null}
+{"flow":"release","id":"publish","name":"publish, if all verify","nature":"thing-that-runs","note":null}
+{"flow":"release","id":"served","name":"[grenudi], as served","nature":"place","note":null}
+{"flow":"release","id":"install","name":"install, as a user would","nature":"thing-that-runs","note":null}
+{"flow":"release","id":"installed","name":"the version installed","nature":"evidence","note":null}
+{"flow":"phone-run","id":"keeper","name":"the lab's keeper","nature":"actor","note":null}
+{"flow":"phone-run","id":"question","name":"does the modem stay up?","nature":"intent","note":null}
+{"flow":"phone-run","id":"image","name":"the image, by its sha256","nature":"thing-at-rest","note":null}
+{"flow":"phone-run","id":"run","name":"the run, 27 steps","nature":"thing-that-runs","note":null}
+{"flow":"phone-run","id":"phone","name":"the Pixel 2","nature":"place","note":null}
+{"flow":"phone-run","id":"lines","name":"the phone's own log lines","nature":"thing-that-arrives","note":null}
+{"flow":"phone-run","id":"found","name":"up past 120 s, 61 services","nature":"evidence","note":null}
