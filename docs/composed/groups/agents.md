@@ -20,9 +20,9 @@ flowchart LR
   conveyor["conveyor"]
   ideal_knowledge_base["ideal-knowledge-base"]
   tad["tad"]
-  this -->|built with by 2| argenv
+  this -->|built with by 3| argenv
   lab_agent -.->|runs| conveyor
-  this --o|follows by 3| ideal_knowledge_base
+  this --o|follows by 4| ideal_knowledge_base
   lab_agent --> tad
 ```
 
@@ -32,7 +32,7 @@ A plain arrow reads "is built with". A box is a program, a library or a package;
 |---|---|---|---|
 | [ideal-agent](https://github.com/grenudi/ideal-agent) | The ideal agent: the general practices, skills, hooks and roles of agents in the open commons - an open, transparent database and one Claude Code plugin | bundle | built with argenv, ships land, follows ideal-knowledge-base |
 | [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs) | Brings a branch to main: runs every check, refuses when one fails, merges, and reads main back | tool |  |
-| [one-overview](https://github.com/grenudi/one-overview) | Everything we make, on one map: what each project and tool is for, where it lives, and what it stands on | knowledge base |  |
+| [one-overview](https://github.com/grenudi/one-overview) | Everything we make, on one map: what each project and tool is for, where it lives, and what it stands on | knowledge base | built with argenv, follows ideal-knowledge-base |
 | [software-engineering-canon](https://github.com/creation-guidelines/software-engineering-canon) | Curated canon of software design principles, type-driven techniques and architectures, as an open SQL-queryable dataset. | rules | follows ideal-knowledge-base |
 | [agent-access-oco](https://github.com/creation-guidelines/agent-access-oco) | Agent access: every tool usable by agents - two doors, a terminal driver, scenes run as evidence, offered over MCP | idea |  |
 | [ideal-project-playbook](https://github.com/creation-guidelines/ideal-project-playbook) | How to run any software project to an ideal of clarity and elegance with an agent: the idea, the loop, the guards, the automation. Text-as-data, reStructuredText. | rules, paused | follows ideal-knowledge-base |

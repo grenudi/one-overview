@@ -46,6 +46,8 @@
 {"from":"lpoco-manifest","kind":"built-with","to":"argenv","read_from":"linux-phone-oco/lab-tools: manifest/Cargo.toml","observed":"2026-12-23"}
 {"from":"lpoco-manifest","kind":"built-with","to":"osfact","read_from":"linux-phone-oco/lab-tools: manifest/Cargo.toml","observed":"2026-12-23"}
 {"from":"lpoco-tone","kind":"built-with","to":"argenv","read_from":"linux-phone-oco/lab-tools: tone/Cargo.toml","observed":"2026-12-23"}
+{"from":"one-overview","kind":"built-with","to":"argenv","read_from":"grenudi/one-overview: Cargo.toml","observed":"2026-12-23"}
+{"from":"one-overview","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/one-overview: idealkb.toml","observed":"2026-12-23"}
 {"from":"one-research","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/one-research: idealkb.toml","observed":"2026-12-23"}
 {"from":"osfact","kind":"built-with","to":"argenv","read_from":"linux-phone-oco/lab-tools: osfact/Cargo.toml","observed":"2026-12-23"}
 {"from":"rhizoid","kind":"built-with","to":"argenv","read_from":"git-rhizoid/rhizoid: crates/rhizoid-cli/Cargo.toml","observed":"2026-12-23"}

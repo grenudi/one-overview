@@ -9,14 +9,14 @@ flowchart LR
   phones["<b>Linux on phones</b><br/>lpoco-manifest, osfact, lpoco-lab"]
   desk["<b>Linux on the desk</b><br/>low-latency-arch, lem-arch, snapall"]
   rust["<b>Editing Rust</b><br/>rust-ide-one, rust-analyzer, zed"]
-  agents["<b>How agents work</b><br/>land, ideal-agent, software-engineering-canon"]
+  agents["<b>How agents work</b><br/>land, ideal-agent, one-overview"]
   git["<b>Git and packages</b><br/>conveyor, rhizoid, arch-repository"]
   data["<b>Data and knowledge</b><br/>ideal-knowledge-base, tad, ikb"]
   base["<b>Foundations</b><br/>argenv, schema-from-types"]
   research["<b>Research and ideas</b><br/>one-research, kernel-names-spelled-out, logik-one"]
   others["<b>Work for other projects</b><br/>contributing-jmpsec-osctrl, contributing-kunzisoft-keepassdx, osctrl"]
-  agents -->|2| base
-  agents -->|4| data
+  agents -->|3| base
+  agents -->|5| data
   agents -->|1| git
   data -->|3| base
   data -->|2| git
