@@ -12,6 +12,7 @@ Home: [osfact](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/osfact). I
 - [lpoco-layer](thing-lpoco-layer.md) is built with osfact
 - [lpoco-manifest](thing-lpoco-manifest.md) is built with osfact
 - osfact is built with [argenv](thing-argenv.md)
+- [surya-lab](thing-surya-lab.md) is built with osfact
 
 [What the links mean](README.md#what-the-links-mean).
 

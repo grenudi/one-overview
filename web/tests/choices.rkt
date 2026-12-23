@@ -20,7 +20,12 @@
   (for ([v (in-list views)])
     (check-not-false (member (view-layout v) (map choice-id layouts)))
     (check-not-false (member (view-router v) (map choice-id routers))))
-  (check-equal? (remove-duplicates (map (lambda (v) (view-layout v)) views)) '("web" "web-high" "layers" "columns")))
+  (check-equal? (remove-duplicates (map (lambda (v) (view-layout v)) views)) '("web" "web-high" "layers" "columns" "flat")))
+
+(test-case "the flat layout comes with its own way of running links, and no other layout has it"
+  (check-equal? (filter (lambda (p) (equal? (first p) "flat")) (pairs views)) '(("flat" "upright")))
+  (check-equal? (filter (lambda (p) (equal? (second p) "upright")) (pairs views)) '(("flat" "upright")))
+  (check-equal? (map view-unfit (filter (lambda (v) (equal? (view-layout v) "flat")) views)) '(())))
 
 (test-case "what does not apply is not offered: columns for a web without groups"
   (check-false (member "columns" (map first (pairs (views-of line-of-three words))))))

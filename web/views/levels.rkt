@@ -4,7 +4,8 @@
 (provide (contract-out
           [as-clusters (-> web? web?)]
           [around-cluster (-> web? string? web?)]
-          [around-thing (-> web? string? web?)]))
+          [around-thing (-> web? string? web?)]
+          [among (-> web? (non-empty-listof string?) web?)]))
 
 ;; Every cluster as one thing, and between two of them one relation, with every kind of tie their own things have, counted.
 (define (as-clusters w)
@@ -34,11 +35,19 @@
 ;; One thing with all its relations.
 (define (around-thing w id) (touching w (set (thing-id (web-thing w id)))))
 
+;; Some things and what ties them to each other, and nothing else.
+(define (among w ids)
+  (define core (list->set ids))
+  (shown-of w core (filter (lambda (r) (and (set-member? core (relation-from r)) (set-member? core (relation-to r)))) (web-relations w))))
+
 (define (touching w core)
   (define relations
     (filter (lambda (r) (or (set-member? core (relation-from r)) (set-member? core (relation-to r)))) (web-relations w)))
   (define shown
     (for/fold ([all core]) ([r (in-list relations)]) (set-add (set-add all (relation-from r)) (relation-to r))))
+  (shown-of w shown relations))
+
+(define (shown-of w shown relations)
   (define (kept ids) (filter (lambda (id) (set-member? shown id)) ids))
   (make-web
    (web-kinds w)

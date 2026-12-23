@@ -23,7 +23,7 @@ pages: $(TOOLS)/tad $(TOOLS)/ikb
 # the web of relations: its layers hold, and docs/web/ is what the rows write
 web: $(TOOLS)/tad
 	raco make web/main.rkt web/tests/*.rkt
-	raco test -q web/tests
+	raco test -q -j 4 web/tests
 	tad engine >/dev/null
 	racket web/main.rkt check
 

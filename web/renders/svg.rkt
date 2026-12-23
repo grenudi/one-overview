@@ -5,7 +5,7 @@
          "../model/web.rkt" "../layout/geometry.rkt" "../layout/placed.rkt" "../layout/path.rkt" "../layout/scene.rkt")
 (provide (contract-out
           [sizes (-> web? #:say-links? boolean? measure?)]
-          [scene->svg (->* (scene? #:name string? #:clusters (listof string?)) (#:key? boolean?) string?)]
+          [scene->svg (->* (scene? #:name string? #:clusters (listof string?)) (#:key? boolean? #:against (listof relation?) #:unfit (listof relation?)) string?)]
           [scene->places (-> scene? jsexpr?)]))
 
 ;; How large this renderer writes: 13 px letters in the boxes, 14 bold for a cluster's name, 11 on the links.
@@ -37,6 +37,8 @@ svg{font:13px system-ui,sans-serif}
 .noted path,.noted rect{stroke-dasharray:4 3}
 .noted text{opacity:.65}
 .link path{fill:none;stroke-width:1.5;opacity:.8}
+.against path{stroke:#cf222e;stroke-width:3.5;opacity:1}
+.unfit path{stroke:#d4a000;stroke-width:5;opacity:.6}
 .says{font-size:11px;fill:#424a53;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .name{font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .legend{font-size:12px;fill:#424a53}
@@ -52,15 +54,18 @@ CSS
 ;; key?: whether to say below the picture what each kind of link looks like.
 ;; name: tells this picture's arrowheads from another's on the same page. clusters: all there are, in order, so that a
 ;; colour means the same in every picture made of one web, as a kind's does by its place among the web's kinds.
-(define (scene->svg s #:name name #:clusters clusters #:key? [key? #t])
+;; against: the relations some judgement has a finding on. unfit: those that could not be drawn without crossing others.
+(define (scene->svg s #:name name #:clusters clusters #:key? [key? #t] #:against [against '()] #:unfit [unfit '()])
   (define w (scene-web s))
   (define kinds (map kind-id (web-kinds w)))
   (define shown (remove-duplicates (map kinds-of (web-relations w))))
   (define in-order (append (filter (lambda (k) (member (list k) shown)) kinds) (if (ormap (lambda (ks) (pair? (cdr ks))) shown) '(several) '())))
   (define-values (left top right bottom) (edges-of s))
+  (define marks (filter (lambda (m) (pair? (mark-relations m))) (list (mark "against" "against a principle of ours, or worth a look" against) (mark "unfit" "cannot be drawn without crossing: a weak sign" unfit))))
+  (define (marked r) (apply string-append (for/list ([m (in-list marks)] #:when (member r (mark-relations m))) (string-append " " (mark-class m)))))
   (define legend-top (+ bottom 18))
   (define width (- right left))
-  (define height (if key? (+ (- legend-top top) (* 20 (length in-order)) 4) (- bottom top)))
+  (define height (if key? (+ (- legend-top top) (* 20 (+ (length in-order) (length marks))) 4) (- bottom top)))
   (define (colour-of id) (nth-of cluster-colours clusters id))
   (define (cluster-colour b) (colour-of (cluster-id (bubble-cluster b))))
   (define own-colour (for*/hash ([c (in-list (web-clusters w))] [id (in-list (cluster-own c))]) (values id (colour-of (cluster-id c)))))
@@ -74,12 +79,17 @@ CSS
          (style () ,style)
          (defs () ,@(map (lambda (k) (arrow-head (kind-look k))) in-order))
          ,@(map (lambda (b) (bubble-shape b (cluster-colour b))) (scene-bubbles s))
-         ,@(for/list ([r (in-list (scene-routes s))] [i (in-naturals)]) (link w r i (relation-look (route-relation r))))
+         ,@(for/list ([r (in-list (scene-routes s))] [i (in-naturals)]) (link w r i (relation-look (route-relation r)) (marked (route-relation r))))
          ,@(map (lambda (t) (node t (hash-ref (scene-boxes s) (thing-id t)) (hash-ref own-colour (thing-id t) "#57606a"))) (web-things w))
          ,@(map (lambda (b) (bubble-name-text b (cluster-colour b))) (scene-bubbles s))
          ,@(for/list ([k (in-list (if key? in-order '()))] [i (in-naturals)])
              (define says (if (eq? k 'several) "in more ways than one" (kind-says (web-kind w k))))
-             (legend-line (kind-look k) says (+ left 14) (+ legend-top (* 20 i)))))))
+             (legend-line (kind-look k) says (+ left 14) (+ legend-top (* 20 i))))
+         ,@(for/list ([m (in-list (if key? marks '()))] [i (in-naturals (length in-order))])
+             (legend-line (look "" "#57606a" "none") (mark-says m) (+ left 14) (+ legend-top (* 20 i)) (string-append " " (mark-class m)))))))
+
+;; What sets some links apart from the rest: how, what that says, and which.
+(struct mark (class says relations))
 
 (define (kinds-of r) (map tie-kind (relation-ties r)))
 
@@ -138,10 +148,10 @@ CSS
     [("cluster") (rect 10)]
     [else (rect 3)]))
 
-(define (link w r nth how)
+(define (link w r nth how marked)
   (define one (route-relation r))
   (define lines (words-of w one))
-  `(g ((class "link") (data-link ,(number->string nth)) (data-kind ,(string-join (kinds-of one) " ")) (data-from ,(relation-from one)) (data-to ,(relation-to one)))
+  `(g ((class ,(string-append "link" marked)) (data-link ,(number->string nth)) (data-kind ,(string-join (kinds-of one) " ")) (data-from ,(relation-from one)) (data-to ,(relation-to one)))
       (title () ,(string-join (list (relation-from one) (string-join lines ", ") (relation-to one)) " "))
       ,(line (path-d (route-path r)) how)
       ,@(if (route-words r)
@@ -161,11 +171,11 @@ CSS
   `(path ((d ,d) (stroke ,(look-colour how)) (stroke-dasharray ,(look-dashes how)) (marker-end ,(format "url(#~a)" (look-arrow how))))))
 
 (define (arrow-head how)
-  `(marker ((id ,(look-arrow how)) (viewBox "0 0 8 8") (refX "7") (refY "4") (markerWidth "7") (markerHeight "7") (orient "auto"))
+  `(marker ((id ,(look-arrow how)) (viewBox "0 0 8 8") (refX "7") (refY "4") (markerUnits "userSpaceOnUse") (markerWidth "10.5") (markerHeight "10.5") (orient "auto"))
            (path ((d "M0 0L8 4L0 8Z") (fill ,(look-colour how)) (stroke "none")))))
 
-(define (legend-line how says x y)
-  `(g ((class "link key"))
+(define (legend-line how says x y [marked ""])
+  `(g ((class ,(string-append "link key" marked)))
       ,(line (string-append "M" (numbers x y) "L" (numbers (+ x 44) y)) how)
       (text ((class "legend") (x ,(number (+ x 54))) (y ,(number (+ y 4)))) ,says)))
 

@@ -3,6 +3,7 @@
 //! packages a repository serves), and GitHub's own description, website and fork parent. Pure: texts in, rows out.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
 
 use anyhow::{Context, Result};
 use serde_norway::Value as Yaml;
@@ -104,7 +105,22 @@ fn relations(owners: &Owners, world: &World) -> Result<Vec<SeenRelation>> {
             }
         }
     }
+    for relation in owners.things.iter().filter_map(|thing| crate_it_is_part_of(thing, owners, world)) {
+        found.entry((relation.from.clone(), relation.kind, relation.to.clone())).or_insert(relation);
+    }
     Ok(found.into_values().collect())
+}
+
+/// A thing that is one Rust file has no manifest of its own: it is compiled as part of the crate around it, and cannot be
+/// had without it.
+fn crate_it_is_part_of(thing: &Thing, owners: &Owners, world: &World) -> Option<SeenRelation> {
+    let file = thing.path.as_ref().filter(|path| path.ends_with(".rs"))?;
+    let home = world.homes.get(&thing.repo)?;
+    let manifests = Path::new(file).ancestors().skip(1).map(|dir| dir.join("Cargo.toml"));
+    let manifest = manifests.filter_map(|path| path.to_str().map(str::to_owned)).find(|path| home.texts.contains_key(path))?;
+    let whole = owners.of_file(&thing.repo, &manifest).filter(|whole| *whole != thing.id)?;
+    let read_from = format!("{}: {file} is part of {manifest}", thing.repo);
+    Some(SeenRelation { from: thing.id.clone(), kind: Relation::BuiltWith, to: whole.to_owned(), read_from })
 }
 
 /// The relations one file states, by the format its name says it has.

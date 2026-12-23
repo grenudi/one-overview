@@ -24,3 +24,8 @@
   (check-equal? (length (web-relations w)) 3))
 
 (check-exn #rx"no cluster of that name" (lambda () (around-cluster small "glue")))
+
+(test-case "some things among themselves: only the relations between them"
+  (define few (among small '("saw" "words" "notes")))
+  (check-equal? (map thing-id (web-things few)) '("saw" "words" "notes"))
+  (check-equal? (web-relations few) (list (one "saw" "built-with" "words"))))

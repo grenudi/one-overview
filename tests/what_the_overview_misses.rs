@@ -118,6 +118,17 @@ fn a_base_whose_pin_names_no_source_follows_idealkb() {
 }
 
 #[test]
+fn a_thing_that_is_one_file_of_a_crate_is_built_with_that_crate() {
+    let mut world = world();
+    world.homes.insert("us/words".into(), home(&[("Cargo.toml", "[package]\nname = 'words'\n"), ("src/spell.rs", "")]));
+    let base = base_of(vec![thing("words", "us/words", None), thing("spell", "us/words", Some("src/spell.rs"))]);
+    let read = homes::seen(&base, &world).unwrap().relations;
+    let ties: Vec<_> = read.iter().map(|row| (row.from.as_str(), row.kind, row.to.as_str())).collect();
+    assert_eq!(ties, [("spell", Relation::BuiltWith, "words")]);
+    assert_eq!(read[0].read_from, "us/words: src/spell.rs is part of Cargo.toml");
+}
+
+#[test]
 fn a_part_takes_its_line_from_its_own_manifest() {
     let base = whole_base();
     let line = |id: &str| base.seen.things.iter().find(|seen| seen.thing == id).unwrap().line.clone();

@@ -24,11 +24,15 @@ Each arrow says how things in one group use things in the other, and how many ti
 
 **[Work for other projects](group-others.md)**. What we found, wrote and sent to projects that are not ours. [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md), [osctrl](thing-osctrl.md).
 
+## What our principles say of it
+
+[What the principles of our canon find in these ties](judgements.md), with the reasons.
+
 ## What the links mean
 
 | A link says | It means |
 | --- | --- |
-| is built with | Its code is compiled with the other: a dependency in its Cargo.toml. |
+| is built with | Its code is compiled with the other: a dependency in its Cargo.toml, or the crate it is a part of. |
 | builds | It makes the other from its source, for its own use. |
 | runs | It starts the other's program while it works. |
 | calls the workflows of | Its releases are made and served by the other's GitHub workflows. |

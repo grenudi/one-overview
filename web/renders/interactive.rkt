@@ -8,7 +8,7 @@
 (provide (contract-out
           [struct level ([id string?] [title string?] [group string?] [note string?] [labelled? boolean?]
                          [web web?] [picture string?] [views (non-empty-listof hash?)])]
-          [interactive-page (-> string? (non-empty-listof level?) string?)]))
+          [interactive-page (-> string? (non-empty-listof level?) #:findings (listof hash?) string?)]))
 
 ;; group: the heading it stands under among the levels. note: what is said above its picture, or nothing.
 ;; labelled?: whether its links speak before anything is chosen. web: what a click on its picture tells of.
@@ -18,7 +18,8 @@
 (define-runtime-path script-file "interactive.js")
 (define-runtime-path style-file "interactive.css")
 
-(define (interactive-page title levels)
+;; findings: what the page tells of a link between two things besides what it is: from, to, principle, says, settles, stands.
+(define (interactive-page title levels #:findings findings)
   (define webs (remove-duplicates (map level-web levels)))
   (string-append
    "<!DOCTYPE html>\n"
@@ -46,7 +47,7 @@
                        (div ((id "stage"))
                             ,@(map level-shown levels))
                        (aside ((id "about") (hidden "hidden"))))
-                 (script ((id "data") (type "application/json")) ,(raw (data->json levels webs)))
+                 (script ((id "data") (type "application/json")) ,(raw (data->json levels webs findings)))
                  (script () ,(raw (file->string script-file))))))))
 
 (define (option value text means) `(option ((value ,value) (title ,means)) ,text))
@@ -66,11 +67,11 @@
 (define (raw text) (cdata #f #f text))
 
 ;; No "<" stands in the data, so that nothing in it can begin or end a script or a comment.
-(define (data->json levels webs)
+(define (data->json levels webs findings)
   (define title-of (for/hash ([l (in-list layouts)]) (values (choice-id l) (choice-title l))))
   (define text
     (jsexpr->string
-     (hasheq 'webs (map web->jsexpr webs)
+     (hasheq 'webs (map web->jsexpr webs) 'findings findings
              'levels (for/list ([l (in-list levels)])
                        (hasheq 'id (level-id l) 'web (index-of webs (level-web l)) 'note (level-note l) 'labelled (level-labelled? l)
                                'views (for/list ([v (in-list (level-views l))])

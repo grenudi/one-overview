@@ -6,11 +6,13 @@
 
 (define may-use
   (hash "model" '("model")
-        "sources" '("model")
+        "graph" '("graph")
+        "judgements" '("model" "graph" "judgements")
+        "sources" '("model" "judgements")
         "views" '("model")
-        "layout" '("model" "layout")
+        "layout" '("model" "graph" "layout")
         "renders" '("model" "layout")
-        "documents" '("model" "views" "layout" "renders" "documents")))
+        "documents" '("model" "judgements" "views" "layout" "renders" "documents")))
 
 ;; Libraries that reach files, programs or the network, and who may use them: the page to click reads its own style and
 ;; script, which lie beside it.

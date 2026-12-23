@@ -26,7 +26,7 @@ whether it is active, and the few ties no file states, each with its reason. The
 
 | Tie | Read from | Typed here |
 |---|---|---|
-| is built with | `Cargo.toml` | - |
+| is built with | `Cargo.toml`; for a thing that is one Rust file, the crate around it | - |
 | builds | - | a phone's lab and its kernel |
 | runs | - | a program that starts another |
 | calls the workflows of | the workflows | - |
@@ -40,17 +40,26 @@ it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each
 | Folder | What it does | May use |
 |---|---|---|
 | `model` | things, relations, clusters; refuses a web that is not whole | nothing of ours |
-| `sources` | asks tad, by named queries: the web and the flows | model |
+| `graph` | what is true of any links: whether they can be drawn flat, the fewest that stand in the way, circles | nothing of ours |
+| `judgements` | a principle of the canon asked of the web, a module each: what it found, how sure, what would settle it | model, graph |
+| `sources` | asks tad, by named queries: the web, the flows, and what the judgements need to be told | model, judgements |
 | `views` | what is shown at a level of detail | model |
-| `layout` | where everything stands and how the links run: each layout and each way of arrows a module; which pairs may be shown. A drawing in which a circle holds a stranger is refused | model |
+| `layout` | where everything stands and how the links run: each layout and each way of arrows a module; which pairs may be shown. A drawing in which a circle holds a stranger is refused | model, graph |
 | `renders` | one module for each output: SVG, Markdown, the page to click | model, layout |
 | `documents` | the pages, put together from pieces | all but sources |
 
-**To choose.** On the page to click, a visitor picks what is shown, the layout (a web, layers, columns), how the arrows run
+**To choose.** On the page to click, a visitor picks what is shown, the layout (a web, layers, columns, flat), how the arrows run
 (curved, straight, in lanes) and when links speak. A pair is offered only where its picture says nothing untrue: no thing in a
 circle it does not lie in, no link over a third thing; the rest is greyed. The page opens with the one that can be read in the
 window and has the fewest links crossing. Racket works out every place before; the page's script only moves parts to them,
 gliding from one layout into the next. The address after `#` names what is shown, so a link shows the same picture.
+
+**What it says of the design.** [The findings](docs/web/judgements.md) are principles of our canon, asked of the ties: a tool that needs a
+bundle, things that need each other in a circle, one thing needed by two routes. They are red in every picture, with their reasons.
+How each stands is a row (`ikb help known-finding`): right as it is, or to change and where that is tracked. A row whose finding is
+gone fails `make web`. Which sorts are tools and which ties are needs are rows too, so another web can be asked the same.
+The layout "flat" lets no links cross and marks in yellow the fewest that cannot do else. That is a weak sign and no finding:
+three programs on the same three libraries cannot be drawn flat, and are right to share (`tad q row --id crossings-and-design`).
 
 **Flows.** The page also shows two flows, marked as such: a package's way to its user and a phone's run, each from a wish to
 something observed, the seven natures as its groups. Their steps are rows (`tad q flows`), typed from what each names.
