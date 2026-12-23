@@ -49,7 +49,8 @@ it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each
 **To choose.** On the page to click, a visitor picks what is shown, the layout (a web, layers, columns), how the arrows run
 (curved, straight, in lanes) and when links speak. A pair is offered only where its picture says nothing untrue: no thing in a
 circle it does not lie in, no link over a third thing; the rest is greyed. The page opens with the one that can be read in the
-window and has the fewest links crossing. Racket works out every place before; the page's script only moves parts to them.
+window and has the fewest links crossing. Racket works out every place before; the page's script only moves parts to them,
+gliding from one layout into the next. The address after `#` names what is shown, so a link shows the same picture.
 
 **Flows.** The page also shows two flows, marked as such: a package's way to its user and a phone's run, each from a wish to
 something observed, the seven natures as its groups. Their steps are rows (`tad q flows`), typed from what each names.

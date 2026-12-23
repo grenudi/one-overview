@@ -3,9 +3,12 @@ const stage = document.getElementById("stage"), about = document.getElementById(
 const selects = Object.fromEntries(["level", "layout", "router", "labels"].map(id => [id, document.getElementById(id)]));
 const make = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text });
 
-// what is shown, and what the reader has chosen himself; what he has not, the page picks
+// what is shown, and what the reader has chosen; what he has not, the page picks. layout is the title a reader picks.
 const chosen = { layout: null, router: null, labels: null };
-let level = data.levels[0], view;
+// the view an address names: it holds for the level it was opened on, until the reader chooses another
+let named = null;
+const off = new Set(); // the kinds of link switched off
+let level = data.levels[0], view, told = null;
 const web = () => data.webs[level.web];
 const svg = () => document.querySelector(`#level-${CSS.escape(level.id)} svg`);
 
@@ -20,11 +23,33 @@ function best(views) {
 }
 function pick() {
   let views = level.views;
-  for (const key of ["layout", "router"]) {
-    const narrowed = views.filter(v => v[key] === chosen[key]);
+  const wanted = named || chosen;
+  for (const [choice, of] of [["variant", "layout"], ["layout", "title"], ["router", "router"]]) {
+    const narrowed = views.filter(v => v[of] === wanted[choice]);
     if (narrowed.length) views = narrowed;
   }
   return best(views);
+}
+
+// --- the address: it always names what is shown, so that a link shows the same picture ---
+function writeAddress() {
+  const address = new URLSearchParams({ show: level.id, layout: view.layout, arrows: view.router });
+  if (chosen.labels) address.set("labels", chosen.labels); // else the level's own, which every window gets
+  if (off.size) address.set("hide", [...off].join(","));
+  if (told) address.set("thing", told);
+  if (location.hash !== "#" + address) history.replaceState(null, "", "#" + address); // browsers limit how often
+}
+function readAddress() {
+  const address = new URLSearchParams(location.hash.slice(1));
+  const there = data.levels.find(l => l.id === address.get("show")) || data.levels[0];
+  const found = there.views.find(v => v.layout === address.get("layout"));
+  const asNamed = found && { variant: found.layout, layout: found.title, router: address.get("arrows") };
+  chosen.labels = ["always", "pointed"].includes(address.get("labels")) ? address.get("labels") : null;
+  off.clear();
+  for (const kind of (address.get("hide") || "").split(",")) if (kind) off.add(kind);
+  show(there.id, asNamed);
+  const thing = address.get("thing");
+  if (thing && svg().querySelector(`[data-thing="${CSS.escape(thing)}"]`)) tell(thing);
 }
 
 // --- moving the parts of the picture to where the view has them ---
@@ -47,48 +72,108 @@ function arrange(picture, places) {
     link.querySelector("path").setAttribute("d", there.d);
     if (words) moveTo(words, there.words);
   }
-  picture.classList.toggle("nocircles", !Object.keys(places.circles).length);
+}
+
+// --- gliding there: things, names and words move, links and circles bend from the old shape into the new ---
+const takes = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600; // ms
+const points = 48; // along a link or a circle's edge while it bends
+let gliding = 0;
+const between = (from, to, share) => from.map((v, i) => v + (to[i] - v) * share);
+const spotOf = part => { const m = part.transform.baseVal.consolidate().matrix; return [m.e, m.f]; };
+function walked(path) {
+  const long = path.getTotalLength();
+  return Array.from({ length: points + 1 }, (_, i) => { const p = path.getPointAtLength(long * i / points); return [p.x, p.y]; });
+}
+function move(part, to) {
+  if (!to) return () => {};
+  const from = spotOf(part);
+  return share => moveTo(part, between(from, to, share));
+}
+function bend(path, to) {
+  const from = walked(path);
+  path.setAttribute("d", to);
+  const there = walked(path), closed = to.endsWith("Z") ? "Z" : "";
+  return share => path.setAttribute("d", "M" + from.map((p, i) => between(p, there[i], share).join(" ")).join("L") + closed);
+}
+function glide(picture, places) {
+  if (!takes) return arrange(picture, places);
+  const moves = [];
+  const from = box(picture);
+  moves.push(share => look(picture, between(from, places.box, share)));
+  for (const node of picture.querySelectorAll(".thing")) moves.push(move(node, places.things[node.dataset.thing]));
+  for (const circle of picture.querySelectorAll(".cluster")) {
+    const there = places.circles[circle.dataset.cluster];
+    if (there && circle.style.display !== "none") moves.push(bend(circle.querySelector("path"), there.d));
+    else circle.style.display = "none"; // one that comes or goes does not bend: it is there at the end, or not
+  }
+  for (const name of picture.querySelectorAll("[data-name]")) {
+    const there = places.circles[name.dataset.name];
+    if (there && name.style.display !== "none") moves.push(move(name, there.name));
+    else name.style.display = "none";
+  }
+  for (const link of picture.querySelectorAll(".link")) {
+    const there = places.links[link.dataset.link], words = link.querySelector(".words");
+    if (!link.classList.contains("off")) moves.push(bend(link.querySelector("path"), there.d)); // one not shown has no length to walk
+    if (words) moves.push(move(words, there.words));
+  }
+  let began;
+  const step = now => {
+    began ??= now;
+    const share = Math.min(1, (now - began) / takes), eased = share * share * (3 - 2 * share);
+    if (share === 1) return arrange(picture, places);
+    for (const one of moves) one(eased);
+    gliding = requestAnimationFrame(step);
+  };
+  step(performance.now());
 }
 
 function offer() {
-  const layouts = new Set(level.views.map(v => v.layout));
-  const routers = new Set(level.views.filter(v => v.layout === view.layout).map(v => v.router));
+  const layouts = new Set(level.views.map(v => v.title));
+  const routers = new Set(level.views.filter(v => v.title === view.title).map(v => v.router));
   for (const o of selects.layout.options) o.disabled = !layouts.has(o.value);
   for (const o of selects.router.options) o.disabled = !routers.has(o.value);
-  selects.layout.value = view.layout;
+  selects.layout.value = view.title;
   selects.router.value = view.router;
   selects.labels.value = labels();
 }
 const labels = () => chosen.labels || (level.labelled ? "always" : "pointed");
 
-function draw() {
+// smoothly: gliding from where the parts are now; else at once, as for another picture
+function draw(smoothly) {
+  const picture = svg();
+  cancelAnimationFrame(gliding);
   view = pick();
-  arrange(svg(), view.places);
-  svg().classList.toggle("quiet", labels() === "pointed");
+  picture.classList.toggle("nocircles", !Object.keys(view.places.circles).length);
+  picture.classList.toggle("quiet", labels() === "pointed");
+  smoothly ? glide(picture, view.places) : arrange(picture, view.places);
   offer();
+  writeAddress();
 }
 
-function show(id) {
+function show(id, as = null) {
+  named = as;
   level = data.levels.find(l => l.id === id);
   selects.level.value = id;
   for (const l of document.querySelectorAll(".level")) l.classList.toggle("shown", l.id === "level-" + id);
   note.textContent = level.note;
   note.hidden = !level.note;
-  forget();
+  unmark();
   listKinds();
-  draw();
+  draw(false);
 }
 
 selects.level.addEventListener("change", () => show(selects.level.value));
 for (const key of ["layout", "router", "labels"]) {
   selects[key].addEventListener("change", () => {
-    if (key === "router") chosen.layout = view.layout; // the arrows offered are those of the layout on screen
+    if (key === "router") chosen.layout = view.title; // the arrows offered are those of the layout on screen
+    if (key !== "labels") named = null;
     chosen[key] = selects[key].value;
-    draw();
+    draw(true);
   });
 }
-document.getElementById("whole").addEventListener("click", () => { forget(); draw(); });
-addEventListener("resize", draw);
+document.getElementById("whole").addEventListener("click", () => { forget(); draw(false); });
+addEventListener("resize", () => draw(false));
+addEventListener("hashchange", readAddress);
 
 // --- zoom and drag, through the picture's viewBox ---
 const box = picture => picture.getAttribute("viewBox").split(/\s+/).map(Number);
@@ -123,7 +208,6 @@ stage.addEventListener("pointermove", e => {
 });
 
 // --- the kinds of link, to switch off and on ---
-const off = new Set();
 const hideOff = () => {
   for (const link of svg().querySelectorAll(".link")) link.classList.toggle("off", link.dataset.kind.split(" ").every(k => off.has(k)));
 };
@@ -132,7 +216,7 @@ function listKinds() {
   list.replaceChildren();
   for (const { id: kind, says, means } of web().kinds) {
     const label = Object.assign(make("label"), { title: means }), tick = Object.assign(make("input"), { type: "checkbox", checked: !off.has(kind) });
-    tick.addEventListener("change", () => { tick.checked ? off.delete(kind) : off.add(kind); hideOff(); });
+    tick.addEventListener("change", () => { tick.checked ? off.delete(kind) : off.add(kind); hideOff(); writeAddress(); });
     label.append(tick, " " + says);
     list.append(label);
   }
@@ -141,15 +225,18 @@ function listKinds() {
 
 // --- what a thing is, and its links ---
 const linksOf = (picture, id) => [...picture.querySelectorAll(".link")].filter(l => l.dataset.from === id || l.dataset.to === id);
-let told = null;
 function nearTo(id) {
   for (const link of svg().querySelectorAll(".link")) link.classList.remove("near");
   if (id) for (const link of linksOf(svg(), id)) link.classList.add("near");
 }
-function forget() {
+function unmark() {
   told = null;
   about.hidden = true;
   for (const part of document.querySelectorAll(".dim, .near")) part.classList.remove("dim", "near");
+}
+function forget() {
+  unmark();
+  writeAddress();
 }
 function tell(id) {
   const ofGroups = level.id === "groups", cluster = ofGroups && web().clusters.find(c => c.id === id);
@@ -177,6 +264,7 @@ function tell(id) {
     open.addEventListener("click", () => show("group-" + id));
     about.append(make("h2", cluster.title), make("p", cluster.line), open, list(cluster.members.map(m => [m, "", ""]), null, nameOf));
   }
+  writeAddress();
 }
 function list(rows, self, nameOf) {
   const ul = make("ul");
@@ -210,4 +298,4 @@ stage.addEventListener("pointerout", e => {
   if (e.pointerType === "mouse" && e.target.closest(".thing")) nearTo(told);
 });
 
-show(level.id);
+readAddress();

@@ -67,7 +67,8 @@
   (for ([title (in-list '("layers" "columns" "curved" "straight" "in lanes" "always" "of what you point at"))])
     (check-equal? (count-of (string-append ">" title "</option>") page) 1 title))
   (define data (string->jsexpr (second (regexp-match #rx"application/json\">(.*?)</script>" page))))
-  (check-equal? (hash-ref (first (hash-ref (first (hash-ref data 'levels)) 'views)) 'layout) "a web"))
+  (define view (first (hash-ref (first (hash-ref data 'levels)) 'views)))
+  (check-equal? (map (lambda (field) (hash-ref view field)) '(layout title)) '("web" "a web")))
 
 (test-case "one link of several ties says each, on its own line, and can be found by each"
   (define both (drawn (make-web kinds things (list (relation "saw" "plane" (list (tie "built-with" 3) (tie "runs" 1)))) '())))
