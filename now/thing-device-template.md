@@ -2,14 +2,14 @@
 
 Nothing is in progress.
 
-1 waits on something, and whether on the author is not known.
+Waits on nothing from the author.
 
-Next: The template's README describes a lab as walleye's is now: osfact, parts, a kernel list (3 ready).
+Next: template-drift's classified check runs in the template's CI; the labs' checks are graph-drift's (docs, daily) (1 ready).
 
-Landed: 5 in the last day, 6 in the last week. The latest, on 2026-12-24: ideal-knowledge-base 0.45.4.
+Landed: 5 in the last day, 8 in the last week. The latest, on 2026-12-24: ideal-knowledge-base 0.47.1.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 07:12 UTC from linux-phone-oco/device-template at 2151f19; linux-phone-oco/docs at 66df1a4; its commits. Older than a day, it is old.
+Read on 2026-12-24 at 14:22 UTC from linux-phone-oco/device-template at c3d40bc; linux-phone-oco/docs at f85d139; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-device-template.md).

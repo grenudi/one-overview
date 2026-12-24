@@ -1,15 +1,15 @@
 # google-walleye-lab now
 
-In progress: proven/6 is proven/5 plus the modem: topic/walleye-modem and topic/htc-radio-smem, parts/modem.toml, a boot-time service that sets it online (and 6 more).
+In progress: proven/6 is proven/5 plus the modem: topic/walleye-modem and topic/htc-radio-smem, parts/modem.toml, a boot-time service that sets it online (and 7 more).
 
 52 wait on something, and whether on the author is not known.
 
-Next: walleye's unpinned host packs can name an image with a lease whose root sum is not declared (59 ready).
+Next: walleye's unpinned host packs can name an image with a lease whose root sum is not declared (60 ready).
 
-Landed: 141 in the last day, 246 in the last week. The latest, on 2026-12-24: the unread images are out, the two still read named.
+Landed: 113 in the last day, 265 in the last week. The latest, on 2026-12-24: go 2 for the Debian root's hour.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 07:12 UTC from linux-phone-oco/google-walleye-lab at 279686e; its commits. Older than a day, it is old.
+Read on 2026-12-24 at 14:22 UTC from linux-phone-oco/google-walleye-lab at 15492c2; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-google-walleye-lab.md).
