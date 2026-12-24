@@ -29,7 +29,7 @@ WITH
       JOIN things_made b ON b.id = u."to"
     WHERE
       a."group" <> b."group"
-      AND u.kind <> 'ships'
+      AND u.kind NOT IN ('ships', 'knows', 'released-with')
     GROUP BY ALL
   ),
   ranked AS (

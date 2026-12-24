@@ -8,7 +8,9 @@ Home: [one-overview](https://github.com/grenudi/one-overview). In: [How agents w
 
 ![one-overview with all its ties](pictures/thing-one-overview.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows one-overview
 - one-overview is built with [argenv](thing-argenv.md)
+- one-overview runs [tad](thing-tad.md)
 - one-overview keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).

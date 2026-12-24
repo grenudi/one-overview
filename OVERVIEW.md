@@ -4,36 +4,40 @@
 
 **[Open it to zoom and click](https://grenudi.github.io/one-overview/)**
 
-51 things in 9 groups, as their homes described them on 2026-12-23.
+58 things in 9 groups, as their homes described them on 2026-12-24.
 
 ```mermaid
 flowchart LR
-  phones["<b>Linux on phones</b><br/>osfact, lpoco-manifest, lpoco-lab"]
+  phones["<b>Linux on phones</b><br/>osfact, lpoco, lpoco-manifest"]
   desk["<b>Linux on the desk</b><br/>low-latency-arch, lem-arch, snapall"]
   rust["<b>Editing Rust</b><br/>rust-ide-one, rust-analyzer, zed"]
-  agents["<b>How agents work</b><br/>land, ideal-agent, one-overview"]
-  git["<b>Git and packages</b><br/>conveyor, rhizoid, arch-repository"]
-  data["<b>Data and knowledge</b><br/>ideal-knowledge-base, tad, ikb"]
+  agents["<b>How agents work</b><br/>land, ideal-agent, software-engineering-canon"]
+  git["<b>Git and packages</b><br/>conveyor, rhizoid, rhizoid-log"]
+  data["<b>Data and knowledge</b><br/>tad, ideal-knowledge-base, ikb"]
   base["<b>Foundations</b><br/>argenv, schema-from-types"]
   research["<b>Research and ideas</b><br/>one-research, kernel-names-spelled-out, logik-one"]
   others["<b>Work for other projects</b><br/>contributing-jmpsec-osctrl, contributing-kunzisoft-keepassdx, osctrl"]
-  agents -->|3| base
-  agents -->|1| data
+  agents -->|4| base
+  agents -->|5| data
   agents -.->|records 4| data
   agents -->|1| git
   data -->|3| base
-  data -->|2| git
+  data -->|3| git
   desk -->|2| base
   desk -->|2| git
   git -->|3| base
+  git -->|1| data
+  others -->|2| data
   others -.->|records 2| data
-  phones -->|3| agents
-  phones -->|12| base
-  phones -->|1| data
+  phones -->|4| agents
+  phones -->|16| base
+  phones -->|5| data
   phones -.->|records 4| data
   phones -->|1| git
+  research -->|2| data
   research -.->|records 2| data
   rust -->|1| base
+  rust -->|2| data
   rust -.->|records 2| data
   rust -->|1| git
 ```
@@ -44,7 +48,7 @@ A plain arrow says that things in one group are built with things in the other, 
 
 Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it.
 
-[device-template](https://github.com/linux-phone-oco/device-template), [google-walleye-lab](https://github.com/linux-phone-oco/google-walleye-lab), [linux](https://github.com/grenudi/linux), [linux-phone-docs](https://github.com/linux-phone-oco/docs), [lpoco](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/lpoco), [lpoco-attended](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/attended), [lpoco-bringup](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/bringup), [lpoco-ffs-acm](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/ffs-acm), [lpoco-health](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/health), [lpoco-host](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/host), [lpoco-lab](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/devlab), [lpoco-layer](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/layer), [lpoco-manifest](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/manifest), [lpoco-tone](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/tone), [osfact](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/osfact), [surya-lab](https://github.com/linux-phone-oco/surya-lab), [sxmo-deviceprofiles](https://github.com/linux-phone-oco/sxmo-deviceprofiles)
+[device-template](https://github.com/linux-phone-oco/device-template), [google-walleye-lab](https://github.com/linux-phone-oco/google-walleye-lab), [image-install](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/image-install), [image-set](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/image-set), [linux](https://github.com/grenudi/linux), [linux-phone-docs](https://github.com/linux-phone-oco/docs), [lpoco](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/lpoco), [lpoco-attended](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/attended), [lpoco-bringup](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/bringup), [lpoco-ffs-acm](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/ffs-acm), [lpoco-health](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/health), [lpoco-host](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/host), [lpoco-lab](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/devlab), [lpoco-layer](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/layer), [lpoco-lease-petter](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/lease-petter), [lpoco-manifest](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/manifest), [lpoco-root-finder](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/root-finder), [lpoco-tone](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/tone), [osfact](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/osfact), [surya-lab](https://github.com/linux-phone-oco/surya-lab), [text-tidy](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/text-tidy), [sxmo-deviceprofiles](https://github.com/linux-phone-oco/sxmo-deviceprofiles)
 
 ## [Linux on the desk](docs/web/group-desk.md)
 
@@ -62,7 +66,7 @@ One Rust editor for people and agents, and an editor core that works on the prog
 
 The ways, roles and hooks our AI agents follow, and the principles our code is held to.
 
-[ideal-agent](https://github.com/grenudi/ideal-agent), [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs), [one-overview](https://github.com/grenudi/one-overview), [software-engineering-canon](https://github.com/creation-guidelines/software-engineering-canon), [agent-access-oco](https://github.com/creation-guidelines/agent-access-oco), [ideal-project-playbook](https://github.com/creation-guidelines/ideal-project-playbook), [lab-agent](https://github.com/creation-guidelines/lab-agent)
+[idea-pins](https://github.com/grenudi/ideal-agent/tree/HEAD/crates/idea-pins), [ideal-agent](https://github.com/grenudi/ideal-agent), [land](https://github.com/grenudi/ideal-agent/tree/HEAD/crates/land), [one-overview](https://github.com/grenudi/one-overview), [shell-reader](https://github.com/grenudi/ideal-agent/tree/HEAD/crates/shell-reader), [software-engineering-canon](https://github.com/creation-guidelines/software-engineering-canon), [agent-access-oco](https://github.com/creation-guidelines/agent-access-oco), [ideal-project-playbook](https://github.com/creation-guidelines/ideal-project-playbook), [lab-agent](https://github.com/creation-guidelines/lab-agent)
 
 ## [Git and packages](docs/web/group-git.md)
 

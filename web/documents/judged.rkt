@@ -5,7 +5,7 @@
          "../model/web.rkt" "../judgements/judgement.rkt" "../renders/markdown.rkt" "pieces.rkt")
 (provide (contract-out
           [page-of-findings (-> web? roles? (listof judgement?) (listof finding?) #:picture (or/c string? #f)
-                                #:flatness (listof (list/c string? exact-nonnegative-integer? exact-nonnegative-integer?))
+                                #:flatness (listof (list/c string? exact-nonnegative-integer? exact-nonnegative-integer? exact-nonnegative-integer?))
                                 #:way-home string? string?)]
           [finding->jsexpr (-> finding? (listof hash?))]
           [against (-> (listof finding?) (listof relation?))]
@@ -29,10 +29,10 @@ Principles of our canon, asked of the ties between our things. A finding is a qu
 
 ## What cannot be drawn flat
 
-The layout "flat" draws a web so that no two links cross. Where that cannot be, the links between the fewest pairs of things that stand in the way are laid over the rest and marked in yellow. Fewer would not do; which pairs they are is often one choice among several.
+The layout "flat" draws a web so that no two links cross. Where that cannot be, the links between the fewest pairs of things that stand in the way are laid over the rest and marked in yellow. Fewer would not do; which pairs they are is often one choice among several. Where a picture is too thick for that, few are left out instead of the fewest, and the table says how many surely must be.
 
 @(md-table '("Picture" "Links" "Cannot be drawn without crossing")
-           (for/list ([row (in-list flatness)]) (list (md-text (first row)) (number->string (second row)) (number->string (third row)))))
+           (for/list ([row (in-list flatness)]) (list (md-text (first row)) (number->string (second row)) (how-many-cross (third row) (fourth row)))))
 
 **This is a weak sign, and no finding.** Three programs that each stand on the same three libraries cannot be drawn flat, and that is good sharing. So a yellow link asks for a look at how much is shared there, and says nothing against anybody. How this was tested on our own things: `tad q row --id crossings-and-design`.
 
@@ -42,6 +42,9 @@ A finding that is right as it is, or that is being changed, is said with its rea
 
 @foot[way-home]
 })
+
+(define (how-many-cross left-out at-least)
+  (if (= left-out at-least) (number->string left-out) (format "~a or fewer, at least ~a" left-out at-least)))
 
 (define (section w r j found)
   @string-append{## @(judgement-title j)

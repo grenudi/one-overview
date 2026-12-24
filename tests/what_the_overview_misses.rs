@@ -128,6 +128,88 @@ fn a_thing_that_is_one_file_of_a_crate_is_built_with_that_crate() {
     assert_eq!(read[0].read_from, "us/words: src/spell.rs is part of Cargo.toml");
 }
 
+/// What one of `world`'s things is tied to, once its home holds these files.
+fn ties_with(id: &str, repo: &str, files: &[(&str, &str)]) -> Vec<(Relation, String)> {
+    let mut world = world();
+    world.homes.insert(repo.into(), home(files));
+    ties_of(id, &world)
+}
+
+fn ties_of(id: &str, world: &World) -> Vec<(Relation, String)> {
+    let read = homes::seen(&whole_base(), world).unwrap().relations;
+    read.into_iter().filter(|row| row.from == id).map(|row| (row.kind, row.to)).collect()
+}
+
+const INSTALLS_SAW: &str =
+    "version=\"${SAW_VERSION:-1.2.0}\"\nbase=\"https://github.com/us/tools/releases/download/saw-v$version\"\n";
+
+#[test]
+fn a_program_that_a_script_installs_at_a_pinned_release_is_run() {
+    let commented = format!("# not https://github.com/us/tools/releases/download/plane-v$version\n{INSTALLS_SAW}");
+    let files = [
+        ("bin/install-saw.sh", commented.as_str()),
+        ("scripts/install-words.sh", "base=\"${WORDS_BASE:-https://github.com/us/words/releases/download}/v$version\"\n"),
+        ("bin/install-lathe.sh", "base=\"https://github.com/them/lathe/releases/download/lathe-v$version\"\n"),
+    ];
+    assert_eq!(ties_with("notes", "us/notes", &files), [(Relation::Runs, "saw".into()), (Relation::Runs, "words".into())]);
+}
+
+#[test]
+fn a_program_that_a_makefile_has_cargo_build_from_its_repository_is_run() {
+    let makefile = "SAW := saw-v1.2.0\n# cargo install --git https://github.com/us/tools --tag old plane\nbin/saw:\n\
+                    \tcargo install --locked -q --git https://github.com/us/tools --tag $(SAW) --root bin saw\n\
+                    \tcargo install --git https://github.com/them/lathe lathe\n";
+    assert_eq!(ties_with("notes", "us/notes", &[("Makefile", makefile)]), [(Relation::Runs, "saw".into())]);
+}
+
+#[test]
+fn an_installer_that_a_source_lays_in_its_bases_is_shipped_by_the_source() {
+    let mut world = world();
+    let generic = "# what a base takes\nqueries/next.sql\nbin/install-saw.sh\n";
+    world.homes.insert("us/words".into(), home(&[("generic", generic), ("bin/install-saw.sh", INSTALLS_SAW)]));
+    let pin = "source = 'us/words'\nversion = '1'\n";
+    world.homes.insert("us/notes".into(), home(&[("idealkb.toml", pin), ("old/bin/install-saw.sh", INSTALLS_SAW)]));
+    assert_eq!(ties_of("words", &world), [(Relation::Ships, "saw".into())]);
+    assert_eq!(ties_of("notes", &world), [(Relation::Follows, "words".into())]);
+}
+
+#[test]
+fn a_phones_base_follows_the_source_of_its_device_layer() {
+    let files = [("devicebase.toml", "source = 'us/words'\nversion = '1'\n")];
+    assert_eq!(ties_with("notes", "us/notes", &files), [(Relation::Follows, "words".into())]);
+}
+
+#[test]
+fn a_source_knows_the_consumers_on_its_list_and_one_that_is_on_no_page_is_not_named() {
+    let files = [("consumers", "# who uses it\n\nus/notes\nus/elsewhere\n")];
+    assert_eq!(ties_with("words", "us/words", &files), [(Relation::Knows, "notes".into())]);
+}
+
+#[test]
+fn programs_of_one_version_group_are_released_with_the_one_it_is_named_for() {
+    let mut world = world();
+    let release = "[[package]]\nname = 'saw'\nversion_group = 'saw'\n\
+                   [[package]]\nname = 'plane'\nversion_group = 'saw'\n[[package]]\nname = 'words'\n";
+    world.homes.get_mut("us/tools").unwrap().texts.insert("release-plz.toml".into(), release.into());
+    let read = homes::seen(&whole_base(), &world).unwrap().relations;
+    let together: Vec<_> = read.iter().filter(|row| row.kind == Relation::ReleasedWith).collect();
+    assert_eq!(together.len(), 1, "{together:?}");
+    assert_eq!((together[0].from.as_str(), together[0].to.as_str()), ("plane", "saw"));
+    assert_eq!(together[0].read_from, "us/tools: release-plz.toml");
+}
+
+#[test]
+fn a_crate_of_a_home_that_is_no_thing_here_is_named() {
+    let mut base = whole_base();
+    base.things.retain(|thing| thing.id != "tools");
+    let mut world = world();
+    let tools = world.homes.get_mut("us/tools").unwrap();
+    tools.texts.insert("Cargo.toml".into(), "[workspace]\nmembers = ['saw', 'plane', 'lathe']\n".into());
+    tools.texts.insert("lathe/Cargo.toml".into(), "[package]\nname = 'lathe'\n".into());
+    base.seen = homes::seen(&base, &world).unwrap();
+    assert_eq!(missed(&base, &world), ["us/tools: lathe is on no page. Place it with `ikb place --path lathe`"]);
+}
+
 #[test]
 fn a_part_takes_its_line_from_its_own_manifest() {
     let base = whole_base();

@@ -8,6 +8,7 @@ Home: [contributing-jmpsec-osctrl](https://github.com/grenudi/contributing-jmpse
 
 ![contributing-jmpsec-osctrl with all its ties](pictures/thing-contributing-jmpsec-osctrl.svg)
 
+- contributing-jmpsec-osctrl runs [tad](thing-tad.md)
 - contributing-jmpsec-osctrl keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).

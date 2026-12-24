@@ -24,7 +24,6 @@
 {"id":"zed","group":"rust","sort":"fork","repo":"grenudi/zed","path":null,"standing":"active","line":null}
 {"id":"rust-analyzer","group":"rust","sort":"fork","repo":"grenudi/rust-analyzer","path":null,"standing":"active","line":null}
 {"id":"ideal-agent","group":"agents","sort":"bundle","repo":"grenudi/ideal-agent","path":null,"standing":"active","line":null}
-{"id":"land","group":"agents","sort":"tool","repo":"grenudi/ideal-agent","path":"src/land.rs","standing":"active","line":"Brings a branch to main: runs every check, refuses when one fails, merges, and reads main back"}
 {"id":"software-engineering-canon","group":"agents","sort":"rules","repo":"creation-guidelines/software-engineering-canon","path":null,"standing":"active","line":null}
 {"id":"ideal-project-playbook","group":"agents","sort":"rules","repo":"creation-guidelines/ideal-project-playbook","path":null,"standing":"paused","line":null}
 {"id":"agent-access-oco","group":"agents","sort":"idea","repo":"creation-guidelines/agent-access-oco","path":null,"standing":"idea","line":null}
@@ -49,3 +48,11 @@
 {"id":"osctrl","group":"others","sort":"fork","repo":"grenudi/osctrl","path":null,"standing":"active","line":null}
 {"id":"contributing-jmpsec-osctrl","group":"others","sort":"base","repo":"grenudi/contributing-jmpsec-osctrl","path":null,"standing":"active","line":null}
 {"id":"contributing-kunzisoft-keepassdx","group":"others","sort":"base","repo":"grenudi/contributing-kunzisoft-keepassdx","path":null,"standing":"active","line":null}
+{"id":"land","group":"agents","sort":"tool","repo":"grenudi/ideal-agent","path":"crates/land","standing":"active","line":null}
+{"id":"shell-reader","group":"agents","sort":"library","repo":"grenudi/ideal-agent","path":"crates/shell-reader","standing":"active","line":null}
+{"id":"idea-pins","group":"agents","sort":"library","repo":"grenudi/ideal-agent","path":"crates/idea-pins","standing":"active","line":null}
+{"id":"image-install","group":"phones","sort":"tool","repo":"linux-phone-oco/lab-tools","path":"image-install","standing":"active","line":null}
+{"id":"image-set","group":"phones","sort":"library","repo":"linux-phone-oco/lab-tools","path":"image-set","standing":"active","line":null}
+{"id":"lpoco-lease-petter","group":"phones","sort":"tool","repo":"linux-phone-oco/lab-tools","path":"lease-petter","standing":"active","line":null}
+{"id":"lpoco-root-finder","group":"phones","sort":"tool","repo":"linux-phone-oco/lab-tools","path":"root-finder","standing":"active","line":null}
+{"id":"text-tidy","group":"phones","sort":"tool","repo":"linux-phone-oco/lab-tools","path":"text-tidy","standing":"active","line":null}

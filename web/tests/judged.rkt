@@ -5,7 +5,7 @@
 
 (define reading (roles '("tool") '("box of tools") '("built-with" "runs")))
 (define w (make-web kinds (list (a-thing "saw") (struct-copy thing (a-thing "box") [sort "box of tools"])) (list (one "saw" "runs" "box")) '()))
-(define (page knowns) (define f (judged judgements w reading knowns)) (page-of-findings w reading judgements f #:picture "pictures/judgements.svg" #:flatness '(("everything" 12 2)) #:way-home "../../"))
+(define (page knowns) (define f (judged judgements w reading knowns)) (page-of-findings w reading judgements f #:picture "pictures/judgements.svg" #:flatness '(("everything" 12 2 2) ("a thick one" 90 20 4)) #:way-home "../../"))
 (define (said stands) (list (known "tool-on-bundle" "saw" "box" stands "It is only a name." "us/tools, item box" "2026-01-02")))
 
 (for ([j (in-list judgements)])
@@ -15,6 +15,7 @@
 (check-true (string-contains? (page '()) "New: nobody has said"))
 (check-true (string-contains? (page '()) "found nothing"))
 (check-true (string-contains? (page '()) "| everything | 12 | 2 |"))
+(check-true (string-contains? (page '()) "| a thick one | 90 | 20 or fewer, at least 4 |"))
 (check-true (string-contains? (page (said "to-change")) "To change, said on 2026-01-02: It is only a name. Tracked at us/tools, item box."))
 (check-true (string-contains? (page (said "right")) "Right as it is"))
 

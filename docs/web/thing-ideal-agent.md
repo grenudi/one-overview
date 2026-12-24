@@ -8,10 +8,15 @@ Home: [ideal-agent](https://github.com/grenudi/ideal-agent). In: [How agents wor
 
 ![ideal-agent with all its ties](pictures/thing-ideal-agent.svg)
 
+- [device-template](thing-device-template.md) runs ideal-agent
 - ideal-agent is built with [argenv](thing-argenv.md)
+- ideal-agent is built with [idea-pins](thing-idea-pins.md)
+- ideal-agent is built with [land](thing-land.md)
+- ideal-agent is built with [shell-reader](thing-shell-reader.md)
+- ideal-agent runs [tad](thing-tad.md)
 - ideal-agent ships [land](thing-land.md)
 - ideal-agent keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
-- [land](thing-land.md) is built with ideal-agent
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows ideal-agent
 - [lpoco-lab](thing-lpoco-lab.md) is built with ideal-agent
 
 [What the links mean](README.md#what-the-links-mean).

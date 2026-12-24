@@ -47,9 +47,12 @@ pub struct SeenResting {
 #[serde(rename_all = "kebab-case")]
 pub enum Relation {
     BuiltWith,
+    Runs,
     CallsWorkflows,
     Ships,
     Follows,
+    ReleasedWith,
+    Knows,
 }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]

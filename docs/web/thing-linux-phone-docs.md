@@ -8,8 +8,18 @@ Home: [linux-phone-docs](https://github.com/linux-phone-oco/docs). In: [Linux on
 
 ![linux-phone-docs with all its ties](pictures/thing-linux-phone-docs.svg)
 
+- [device-template](thing-device-template.md) keeps its records by linux-phone-docs
+- [google-walleye-lab](thing-google-walleye-lab.md) keeps its records by linux-phone-docs
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows linux-phone-docs
 - linux-phone-docs runs [rhizoid](thing-rhizoid.md)
+- linux-phone-docs runs [tad](thing-tad.md)
+- linux-phone-docs runs [text-tidy](thing-text-tidy.md)
 - linux-phone-docs keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+- linux-phone-docs knows [device-template](thing-device-template.md)
+- linux-phone-docs knows [google-walleye-lab](thing-google-walleye-lab.md)
+- linux-phone-docs knows [surya-lab](thing-surya-lab.md)
+- [surya-lab](thing-surya-lab.md) keeps its records by linux-phone-docs
+- [tad](thing-tad.md) knows linux-phone-docs
 
 [What the links mean](README.md#what-the-links-mean).
 

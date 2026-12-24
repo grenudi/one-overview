@@ -8,9 +8,11 @@ Home: [lpoco-layer](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/layer
 
 ![lpoco-layer with all its ties](pictures/thing-lpoco-layer.svg)
 
+- [google-walleye-lab](thing-google-walleye-lab.md) runs lpoco-layer
 - lpoco-layer is built with [argenv](thing-argenv.md)
 - lpoco-layer is built with [lpoco-manifest](thing-lpoco-manifest.md)
 - lpoco-layer is built with [osfact](thing-osfact.md)
+- lpoco-layer is released with [lpoco](thing-lpoco.md)
 
 [What the links mean](README.md#what-the-links-mean).
 

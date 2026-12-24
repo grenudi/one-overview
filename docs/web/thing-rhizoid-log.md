@@ -8,6 +8,9 @@ Home: [rhizoid-log](https://github.com/git-rhizoid/git-rhizoid.github.io). In: [
 
 ![rhizoid-log with all its ties](pictures/thing-rhizoid-log.svg)
 
-It has no ties to our other things.
+- rhizoid-log runs [tad](thing-tad.md)
+- [tad](thing-tad.md) knows rhizoid-log
+
+[What the links mean](README.md#what-the-links-mean).
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

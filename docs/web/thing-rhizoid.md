@@ -8,9 +8,12 @@ Home: [rhizoid](https://github.com/git-rhizoid/rhizoid). In: [Git and packages](
 
 ![rhizoid with all its ties](pictures/thing-rhizoid.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) runs rhizoid
 - [linux-phone-docs](thing-linux-phone-docs.md) runs rhizoid
 - rhizoid is built with [argenv](thing-argenv.md)
 - rhizoid is built with [schema-from-types](thing-schema-from-types.md)
+- rhizoid knows [ikb](thing-ikb.md)
+- rhizoid knows [tad](thing-tad.md)
 
 [What the links mean](README.md#what-the-links-mean).
 

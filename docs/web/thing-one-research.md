@@ -8,6 +8,8 @@ Home: [one-research](https://github.com/grenudi/one-research). In: [Research and
 
 ![one-research with all its ties](pictures/thing-one-research.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows one-research
+- one-research runs [tad](thing-tad.md)
 - one-research keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).

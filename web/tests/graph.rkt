@@ -35,6 +35,15 @@
   (check-equal? (length (unfit petersen)) 2)
   (check-equal? (unfit (each-to-each '("library") (for/list ([i (in-range 30)]) (format "p~a" i)))) '()))
 
+(test-case "a web too thick for the fewest: what is left is flat, and the fewest lies between the two numbers"
+  (define-values (few sure) (nearly-unfit petersen))
+  (check-equal? (list (length few) sure) (list 2 2))
+  ; ten all tied: a flat drawing of ten nodes has at most 3 * 10 - 6 links, so 45 - 24 have to go
+  (define ten (all-tied (for/list ([i (in-range 10)]) (format "n~a" i))))
+  (define-values (out at-least) (nearly-unfit ten))
+  (check-true (flat? (remove* out ten)))
+  (check-true (<= 1 at-least 21 (length out)) (format "~a ~a" at-least (length out))))
+
 (test-case "a knot is not flat, and is without any one of its links"
   (define k (knot (append petersen (all-tied '("o0" "x" "y")))))
   (check-false (flat? k))

@@ -151,7 +151,9 @@ function draw(smoothly) {
   picture.classList.toggle("nocircles", !Object.keys(view.places.circles).length);
   picture.classList.toggle("quiet", labels() === "pointed");
   for (const link of picture.querySelectorAll(".link")) link.classList.toggle("unfit", view.unfit.includes(+link.dataset.link));
-  const crossing = view.unfit.length && `${view.unfit.length} of ${view.places.links.length} links, in yellow, cannot be drawn without crossing others. A weak sign: things that rightly share the same foundations do this too.`;
+  const [crossed, sure] = [view.unfit.length, view.atLeast];
+  const cannot = crossed === sure ? "cannot be drawn without crossing others" : `cross others here; at least ${sure} must, and this picture is too thick to find the fewest`;
+  const crossing = crossed && `${crossed} of ${view.places.links.length} links, in yellow, ${cannot}. A weak sign: things that rightly share the same foundations do this too.`;
   said = [level.note, crossing].filter(Boolean).join(" ");
   smoothly ? glide(picture, view.places) : arrange(picture, view.places);
   offer();

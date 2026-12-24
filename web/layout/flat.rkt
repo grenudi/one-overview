@@ -7,12 +7,13 @@
          "geometry.rkt" "placed.rkt" "path.rkt" "lanes.rkt")
 (provide (contract-out
           [struct (laid placed) ([web web?] [boxes (hash/c string? box-at?)] [circles (listof cluster?)]
-                                 [runs (listof run?)] [unfit (listof relation?)])]
+                                 [runs (listof run?)] [unfit (listof relation?)] [at-least exact-nonnegative-integer?])]
           [flat (-> web? size-of/c laid?)]
           [as-laid (-> placed? (or/c #f (listof run?)))]))
 
-;; A layout that comes with its own runs. unfit: the relations that cross others because they cannot do else.
-(struct laid placed (runs unfit) #:transparent)
+;; A layout that comes with its own runs. unfit: the relations that cross others because they cannot do else. at-least: how many
+;; surely cannot; it is less than were left out where the web is too thick to find the fewest.
+(struct laid placed (runs unfit at-least) #:transparent)
 (define (as-laid p) (and (laid? p) (laid-runs p)))
 
 (define apart 24)       ; between two links that stand side by side, and beside a thing
@@ -26,7 +27,7 @@
   (define relations (web-relations w))
   (define (link-of r) (link (relation-from r) (relation-to r)))
   (define links (remove-duplicates (map link-of relations)))
-  (define left-out (unfit links))
+  (define-values (left-out at-least) (nearly-unfit links))
   (define fitting (remove* left-out links))
   (define side-by-side (for/fold ([n (hash)]) ([r (in-list relations)]) (hash-update n (link-of r) add1 0)))
   (define-values (bar-of x-of)
@@ -53,7 +54,8 @@
       (values (hash-set runs r (upright-run r x p)) (hash-update seen l add1 0))))
   (define over
     (for/hash ([one (in-list (lanes (placed (make-web (web-kinds w) (web-things w) crossing '()) boxes '())))]) (values (run-relation one) one)))
-  (laid w boxes '() (for/list ([r (in-list relations)]) (or (hash-ref runs r #f) (hash-ref over r))) crossing))
+  (laid w boxes '() (for/list ([r (in-list relations)]) (or (hash-ref runs r #f) (hash-ref over r))) crossing
+        (if (= at-least (length left-out)) (length crossing) at-least)))
 
 ;; Of the things the links tie, the one most relations lead to, those left out of the drawing too.
 (define (most-used links relations)

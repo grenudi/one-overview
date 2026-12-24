@@ -4,11 +4,13 @@ use std::collections::BTreeSet;
 
 use crate::base::{Base, Seen};
 use crate::github::World;
+use crate::homes;
 
 /// silent_sites: the sites named in `now` that gave no page.
 pub fn all(base: &Base, world: &World, now: &Seen, silent_sites: &BTreeSet<String>) -> Vec<String> {
     [
         unplaced(base, world),
+        unplaced_parts(base, world),
         gone(base, world),
         archived(base, world),
         without_a_line(now),
@@ -31,6 +33,14 @@ fn unplaced(base: &Base, world: &World) -> Vec<String> {
     let known: BTreeSet<&String> = things.chain(base.resting.iter().map(|row| &row.repo)).collect();
     let missing = world.repositories.keys().filter(|repo| !known.contains(repo));
     missing.map(|repo| format!("{repo}: on no page. Place it with `ikb place`, or say why it rests with `ikb rest`")).collect()
+}
+
+fn unplaced_parts(base: &Base, world: &World) -> Vec<String> {
+    let parts = homes::parts_on_no_page(base, world);
+    parts
+        .iter()
+        .map(|(repo, folder)| format!("{repo}: {folder} is on no page. Place it with `ikb place --path {folder}`"))
+        .collect()
 }
 
 fn gone(base: &Base, world: &World) -> Vec<String> {

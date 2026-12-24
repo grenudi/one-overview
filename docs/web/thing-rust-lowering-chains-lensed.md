@@ -9,6 +9,7 @@ Home: [rust-lowering-chains-lensed](https://github.com/grenudi/rust-lowering-cha
 ![rust-lowering-chains-lensed with all its ties](pictures/thing-rust-lowering-chains-lensed.svg)
 
 - rust-lowering-chains-lensed is built with [rust-analyzer](thing-rust-analyzer.md)
+- rust-lowering-chains-lensed runs [tad](thing-tad.md)
 - rust-lowering-chains-lensed keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).

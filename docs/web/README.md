@@ -8,13 +8,13 @@
 
 Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, and [everything in one picture](pictures/everything.svg).
 
-**[Linux on phones](group-phones.md)**. Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [device-template](thing-device-template.md), [google-walleye-lab](thing-google-walleye-lab.md), [linux](thing-linux.md), [linux-phone-docs](thing-linux-phone-docs.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [surya-lab](thing-surya-lab.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md).
+**[Linux on phones](group-phones.md)**. Mainline Linux brought to phones, one part of the hardware at a time, and the tools that do it. [device-template](thing-device-template.md), [google-walleye-lab](thing-google-walleye-lab.md), [image-install](thing-image-install.md), [image-set](thing-image-set.md), [linux](thing-linux.md), [linux-phone-docs](thing-linux-phone-docs.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-lease-petter](thing-lpoco-lease-petter.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-root-finder](thing-lpoco-root-finder.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [surya-lab](thing-surya-lab.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md), [text-tidy](thing-text-tidy.md).
 
 **[Linux on the desk](group-desk.md)**. Programs and Arch packages for a daily Linux machine, made for anybody. [kmscon](thing-kmscon.md), [lem-arch](thing-lem-arch.md), [low-latency-arch](thing-low-latency-arch.md), [snapall](thing-snapall.md).
 
 **[Editing Rust](group-rust.md)**. One Rust editor for people and agents, and an editor core that works on the program's tree. [rust-analyzer](thing-rust-analyzer.md), [rust-ide-one](thing-rust-ide-one.md), [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md), [zed](thing-zed.md).
 
-**[How agents work](group-agents.md)**. The ways, roles and hooks our AI agents follow, and the principles our code is held to. [agent-access-oco](thing-agent-access-oco.md), [ideal-agent](thing-ideal-agent.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [lab-agent](thing-lab-agent.md), [land](thing-land.md), [one-overview](thing-one-overview.md), [software-engineering-canon](thing-software-engineering-canon.md).
+**[How agents work](group-agents.md)**. The ways, roles and hooks our AI agents follow, and the principles our code is held to. [agent-access-oco](thing-agent-access-oco.md), [idea-pins](thing-idea-pins.md), [ideal-agent](thing-ideal-agent.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [lab-agent](thing-lab-agent.md), [land](thing-land.md), [one-overview](thing-one-overview.md), [shell-reader](thing-shell-reader.md), [software-engineering-canon](thing-software-engineering-canon.md).
 
 **[Git and packages](group-git.md)**. Forks and pins kept in step, and packages built, signed and served. [arch-repository](thing-arch-repository.md), [conveyor](thing-conveyor.md), [rhizoid](thing-rhizoid.md), [rhizoid-log](thing-rhizoid-log.md).
 
@@ -40,5 +40,7 @@ Each arrow says how things in one group use things in the other, and how many ti
 | calls the workflows of | Its releases are made and served by the other's GitHub workflows. |
 | ships | It carries the other to whoever uses it: in its package, its release, its repository or its image. |
 | keeps its records by | It holds a knowledge base laid out by the other, at a pinned release. |
+| is released with | They get one version, that of the whole group: a change in either gives both a new release. |
+| knows | It names the other in its code or in a list it keeps, though it does not need it: a change there can surprise it. |
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

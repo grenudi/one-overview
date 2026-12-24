@@ -11,6 +11,7 @@ Home: [lpoco-tone](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/tone).
 - [lpoco-health](thing-lpoco-health.md) is built with lpoco-tone
 - [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-tone
 - lpoco-tone is built with [argenv](thing-argenv.md)
+- lpoco-tone is released with [lpoco](thing-lpoco.md)
 
 [What the links mean](README.md#what-the-links-mean).
 

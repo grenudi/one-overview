@@ -11,6 +11,11 @@ Home: [lpoco-health](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/heal
 - [google-walleye-lab](thing-google-walleye-lab.md) ships lpoco-health
 - lpoco-health is built with [argenv](thing-argenv.md)
 - lpoco-health is built with [lpoco-tone](thing-lpoco-tone.md)
+- lpoco-health runs [lpoco-host](thing-lpoco-host.md)
+- lpoco-health is released with [lpoco](thing-lpoco.md)
+- [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-health
+- [lpoco-manifest](thing-lpoco-manifest.md) knows lpoco-health
+- [surya-lab](thing-surya-lab.md) ships lpoco-health
 
 [What the links mean](README.md#what-the-links-mean).
 

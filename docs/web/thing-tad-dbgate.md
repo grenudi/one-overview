@@ -8,6 +8,8 @@ Home: [tad-dbgate](https://github.com/grenudi/tad-dbgate). In: [Data and knowled
 
 ![tad-dbgate with all its ties](pictures/thing-tad-dbgate.svg)
 
+- [tad](thing-tad.md) knows tad-dbgate
+- tad-dbgate runs [tad](thing-tad.md)
 - tad-dbgate keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).
