@@ -1099,6 +1099,88 @@ name = "need"
 type = "boolean"
 required = true
 
+# ---- where each place stands now: written by `overview now`, never by hand and never committed on main ----------------
+# The scheduled job (.github/workflows/now.yml) writes these rows to the branch `now`, with what is drawn from them.
+# A place is a thing on the overview. read_at: the moment its rows were read; read_from: the bases and commits read.
+[tables.now_places]
+key = ["thing"]
+
+[[tables.now_places.fields]]
+name = "thing"
+type = "string"
+required = true
+
+[[tables.now_places.fields]]
+name = "read_at"
+type = "string"
+required = true
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+
+[[tables.now_places.fields]]
+name = "read_from"
+type = "string"
+required = true
+
+# whether what is said of its work is all there is: it is a whole repository whose base answered
+[[tables.now_places.fields]]
+name = "whole_home"
+type = "boolean"
+required = true
+
+# why nothing is known of its work, when nothing is
+[[tables.now_places.fields]]
+name = "unknown"
+type = "string"
+
+# commits on the default branch in the last day and week; nothing where they say nothing of the thing (a fork)
+[[tables.now_places.fields]]
+name = "landed_day"
+type = "integer"
+
+[[tables.now_places.fields]]
+name = "landed_week"
+type = "integer"
+
+# One thing said of a place: how many, and the words of one of them when they may be shown on a public page (src/public.rs).
+# doing: items in progress. waits: items waiting on the author, day since when the oldest does; hands, money, post and
+# direction: the same by kind of wait. unnamed: items that wait with no kind of wait named, so perhaps on the author.
+# elsewhere: items waiting on something else. next: items that may be taken now. landed: the latest commit of the week,
+# with its day. A what that has no row is not known, or there is none of it.
+[tables.now_facts]
+key = ["thing", "what"]
+
+[[tables.now_facts.fields]]
+name = "thing"
+type = "string"
+required = true
+
+[[tables.now_facts.fields]]
+name = "what"
+type = "string"
+required = true
+enum = ["doing", "waits", "hands", "money", "post", "direction", "unnamed", "elsewhere", "next", "landed"]
+
+[[tables.now_facts.fields]]
+name = "count"
+type = "integer"
+required = true
+
+[[tables.now_facts.fields]]
+name = "says"
+type = "string"
+
+[[tables.now_facts.fields]]
+name = "day"
+type = "date"
+
+[[rules.references]]
+field = "now_places.thing"
+to = ["things_made"]
+
+[[rules.references]]
+field = "now_facts.thing"
+to = ["things_made"]
+
 # A thing that lies in a second group too, and why: the overlapping circles of the drawing.
 [tables.also_in]
 key = ["thing", "group"]

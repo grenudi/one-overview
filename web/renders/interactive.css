@@ -22,6 +22,31 @@ main{flex:1;display:flex;min-height:0}
 .finding{border-left:4px solid #cf222e;padding-left:.6rem}
 .off{display:none}
 .dim{opacity:.12!important}
+button[aria-pressed=true]{font-weight:700;outline:2px solid var(--ink)}
+.now .link{opacity:.18}
+.now .words{display:none}
+.now .link.near{opacity:1}
+.now .link.near .words{display:inline}
+:root{--today:#aceebb;--today-edge:#1a7f37;--week:#dafbe1;--quiet:#fff;--edge:#8c959f;--waits:#bc4c00}
+@media (prefers-color-scheme:dark){:root{--today:#1f6f37;--today-edge:#3fb950;--week:#14321f;--quiet:#161b22;--edge:#6e7681;--waits:#f0a14b}}
+.now .thing.move-today path,.now .thing.move-today rect{fill:var(--today);stroke:var(--today-edge);stroke-width:1.8}
+.now .thing.move-week path,.now .thing.move-week rect{fill:var(--week);stroke:var(--today-edge);stroke-width:1.3}
+.now .thing.move-quiet path,.now .thing.move-quiet rect{fill:var(--quiet);stroke:var(--edge);stroke-width:1.3}
+.now .thing.move-unknown path,.now .thing.move-unknown rect{fill:var(--quiet);stroke:var(--edge);stroke-width:1.3;stroke-dasharray:4 3}
+.now .thing.waits path,.now .thing.waits rect{stroke:var(--waits);stroke-width:3.5}
+.badge{font-size:11px;font-weight:600;text-anchor:middle;fill:var(--waits);stroke:var(--page);stroke-width:3px;paint-order:stroke}
+.thing text.badge{fill:var(--waits)}
+.stale .thing path,.stale .thing rect{filter:grayscale(1)}
+.now #note span{white-space:nowrap}
+.key{display:inline-block;width:1.1em;height:.8em;margin:0 .3em 0 .9em;border:1px solid var(--edge);vertical-align:baseline}
+.key.today{background:var(--today);border-color:var(--today-edge)}
+.key.week{background:var(--week);border-color:var(--today-edge)}
+.key.quiet{background:var(--quiet)}
+.key.unknown{background:var(--quiet);border-style:dashed}
+.key.waits{background:var(--quiet);border:2px solid var(--waits)}
+aside h3{font-size:1rem;margin:.9rem 0 .3rem}
+aside p{margin:.35rem 0}
+.from{opacity:.7;font-size:.85em;overflow-wrap:anywhere}
 aside{width:20rem;overflow:auto;padding:.8rem;border-left:1px solid var(--line)}
 aside h2{font-size:1.1rem;margin:0 0 .3rem}
 aside ul{padding-left:1.1rem}
@@ -34,4 +59,5 @@ header{font-size:13px;gap:.3rem .8rem;padding:.4rem .5rem}
 #choices label{justify-content:space-between}
 #choices select{flex:1;min-width:0}
 .hint{display:none}
+.now aside{max-height:55%}
 }

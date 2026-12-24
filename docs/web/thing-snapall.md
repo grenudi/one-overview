@@ -4,6 +4,8 @@ Safety net for Linux: snapshot your whole system in one command or a friendly te
 
 Home: [snapall](https://github.com/grenudi/snapall). In: [Linux on the desk](group-desk.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-snapall.md): what it is doing, what it waits on and what comes next.
+
 ![snapall with all its ties](pictures/thing-snapall.svg)
 
 - snapall is built with [argenv](thing-argenv.md)

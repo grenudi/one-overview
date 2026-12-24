@@ -4,6 +4,8 @@ tad: an open, transparent, easily accessible database - text files in git, table
 
 Home: [tad](https://github.com/creation-guidelines/tad-engine). In: [Data and knowledge](group-data.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-tad.md): what it is doing, what it waits on and what comes next.
+
 ![tad with all its ties](pictures/thing-tad.svg)
 
 - [ideal-knowledge-base](thing-ideal-knowledge-base.md) runs tad

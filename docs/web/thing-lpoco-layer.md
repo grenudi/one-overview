@@ -4,6 +4,8 @@ lpoco layer: a phone's device layer, declared once in device.toml \[layer\], pac
 
 Home: [lpoco-layer](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/layer). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-layer.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-layer with all its ties](pictures/thing-lpoco-layer.svg)
 
 - lpoco-layer is built with [argenv](thing-argenv.md)

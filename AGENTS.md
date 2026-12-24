@@ -10,6 +10,7 @@ One map of everything we make. This is a tad base with a small Rust program; how
 |---|---|
 | what a thing is, where it lives, what it uses and what uses it | `tad q what --name NAME`; its owner is the **Owner** line of its home's own AGENTS.md |
 | the whole, one group, or one thing with all its ties | OVERVIEW.md; docs/web/README.md, docs/web/group-GROUP.md, docs/web/thing-NAME.md |
+| where each place stands now: in progress, waiting and on whom, next | `make now`, then `tad q now-places` and `tad q now-facts`; the last scheduled reading is on the branch `now` (DESIGN.md, "Now") |
 
 ## When you make something new, or end something
 In the same piece of work as the new thing, on a branch here:

@@ -4,6 +4,8 @@ Everything we make, on one map: what each project and tool is for, where it live
 
 Home: [one-overview](https://github.com/grenudi/one-overview). In: [How agents work](group-agents.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-one-overview.md): what it is doing, what it waits on and what comes next.
+
 ![one-overview with all its ties](pictures/thing-one-overview.svg)
 
 - one-overview is built with [argenv](thing-argenv.md)

@@ -27,6 +27,11 @@
   (check-true (string-contains? (page "thing-plane.md") "- [saw](thing-saw.md) runs plane"))
   (check-true (string-contains? (page "thing-plan.md") "no ties")))
 
+(test-case "every page of a place leads to how it stands now, read from the map's branch now"
+  (check-true (string-contains? (page "thing-saw.md") "(https://github.com/us/notes/blob/now/now/thing-saw.md)"))
+  (check-true (string-contains? (page "README.md") "(https://github.com/us/notes/blob/now/now/README.md)"))
+  (check-true (string-contains? (page "../index.html") "https://raw.githubusercontent.com/us/notes/now/now.json")))
+
 (test-case "a missing fact stops the build"
   (define silent (make-web '() (list (thing "saw" "saw" "" "tool" "place" "" "https://github.com/us/saw" "")) '() '()))
   (check-exn #rx"says no line.*saw" (lambda () (things-table silent '("saw"))))

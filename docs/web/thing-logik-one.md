@@ -4,6 +4,8 @@ Hegel's Wissenschaft der Logik as Rust: each notion a type, each relation a func
 
 Home: [logik-one](https://github.com/grenudi/logik-one). In: [Research and ideas](group-research.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-logik-one.md): what it is doing, what it waits on and what comes next.
+
 ![logik-one with all its ties](pictures/thing-logik-one.svg)
 
 - logik-one keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)

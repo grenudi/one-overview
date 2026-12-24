@@ -4,6 +4,8 @@ lpoco host: the lab host prepared from the lab's and each device's declarations 
 
 Home: [lpoco-host](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/host). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-host.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-host with all its ties](pictures/thing-lpoco-host.svg)
 
 - lpoco-host is built with [argenv](thing-argenv.md)

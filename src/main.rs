@@ -2,6 +2,7 @@
 //!
 //!   overview gather   reads every thing's line and relations from its home and writes data/seen_*.json
 //!   overview check    says what the overview misses, and fails when it misses anything
+//!   overview now      asks each base what its place is doing and writes data/now_*.json
 
 use std::path::Path;
 use std::process::ExitCode;
@@ -9,7 +10,7 @@ use std::process::ExitCode;
 use anyhow::Result;
 use argenv_resolve::{InputResolveExt, OnProblems, contract};
 
-use overview::{base::Base, contract::Command, findings, github, homes, sites};
+use overview::{base::Base, bases, contract::Command, findings, github, homes, now, sites};
 
 contract! {
     COMMAND: Command = Command::INPUT;
@@ -21,6 +22,7 @@ fn main() -> ExitCode {
     let done = match command {
         Command::Gather => gather(Path::new(".")),
         Command::Check => check(Path::new(".")),
+        Command::Now => read_now(Path::new(".")),
     };
     done.unwrap_or_else(|problem| {
         eprintln!("overview: {problem:#}");
@@ -47,4 +49,17 @@ fn check(root: &Path) -> Result<ExitCode> {
     }
     println!("{} public repositories read, {} findings", world.repositories.len(), missed.len());
     Ok(if missed.is_empty() { ExitCode::SUCCESS } else { ExitCode::FAILURE })
+}
+
+fn read_now(root: &Path) -> Result<ExitCode> {
+    let base = Base::read(root)?;
+    let public = github::public(&base.accounts)?;
+    let at = jiff::Timestamp::from_second(jiff::Timestamp::now().as_second())?;
+    let scratch = std::env::temp_dir().join(format!("overview-now-{}", std::process::id()));
+    let answers = bases::answers(&github::own_homes(&base.things, &public), &scratch)?;
+    let landed = github::landed(&base.things, &public, at - jiff::SignedDuration::from_hours(24 * 7))?;
+    let state = now::state(&base.things, &answers, &landed, at);
+    state.write(root)?;
+    println!("{} places read, {} bases asked, {} facts", state.places.len(), answers.len(), state.facts.len());
+    Ok(ExitCode::SUCCESS)
 }

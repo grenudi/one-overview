@@ -4,6 +4,8 @@ The ideal agent: the general practices, skills, hooks and roles of agents in the
 
 Home: [ideal-agent](https://github.com/grenudi/ideal-agent). In: [How agents work](group-agents.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-ideal-agent.md): what it is doing, what it waits on and what comes next.
+
 ![ideal-agent with all its ties](pictures/thing-ideal-agent.svg)
 
 - ideal-agent is built with [argenv](thing-argenv.md)

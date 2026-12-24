@@ -4,6 +4,8 @@ Sound and games first on a loaded CPU: PipeWire and Steam games at the top cgrou
 
 Home: [low-latency-arch](https://github.com/grenudi/low-latency-arch). In: [Linux on the desk](group-desk.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-low-latency-arch.md): what it is doing, what it waits on and what comes next.
+
 ![low-latency-arch with all its ties](pictures/thing-low-latency-arch.svg)
 
 - [arch-repository](thing-arch-repository.md) ships low-latency-arch

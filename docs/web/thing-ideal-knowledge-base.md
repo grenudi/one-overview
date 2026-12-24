@@ -4,6 +4,8 @@ The ideal knowledge base: how a base is organised so an agent answers by one que
 
 Home: [ideal-knowledge-base](https://github.com/grenudi/ideal-knowledge-base). In: [Data and knowledge](group-data.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-ideal-knowledge-base.md): what it is doing, what it waits on and what comes next.
+
 ![ideal-knowledge-base with all its ties](pictures/thing-ideal-knowledge-base.svg)
 
 - [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md) keeps its records by ideal-knowledge-base

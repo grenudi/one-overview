@@ -4,7 +4,7 @@
 TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-tad.sh bin/install-ikb.sh | sha256sum | cut -c1-16)
 export PATH := $(TOOLS):$(PATH)
 
-.PHONY: land-check code data web web-pages gather missed pages
+.PHONY: land-check code data web web-pages gather missed pages now
 land-check: code data web
 
 code:
@@ -39,6 +39,17 @@ gather: $(TOOLS)/tad $(TOOLS)/ikb
 # what the overview misses: fails when a public repository is on no page, a home is gone, or a home says something else
 missed:
 	cargo run --locked --quiet -- check
+
+# where each place stands now, read from each base and from GitHub: the rows (data/now_*.json, checked) and what is drawn
+# from them, into NOW. The scheduled job puts NOW on the branch `now`, where the pages read it.
+NOW := target/now
+now: $(TOOLS)/tad
+	tad engine >/dev/null
+	rm -rf $(NOW)
+	cargo run --locked --quiet -- now
+	tad check && tad canon
+	racket web/main.rkt now $(NOW)
+	mkdir -p $(NOW)/data && cp data/now_places.json data/now_facts.json $(NOW)/data/
 
 $(TOOLS)/tad:
 	TAD_DEST=$(TOOLS) sh bin/install-tad.sh

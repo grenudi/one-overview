@@ -4,6 +4,8 @@ Record into a knowledge base by domain commands read from its own records/\*.sql
 
 Home: [ikb](https://github.com/grenudi/ideal-knowledge-base/tree/HEAD/ikb). In: [How agents work](group-agents.md), [Data and knowledge](group-data.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-ikb.md): what it is doing, what it waits on and what comes next.
+
 ![ikb with all its ties](pictures/thing-ikb.svg)
 
 - ikb is built with [argenv](thing-argenv.md)

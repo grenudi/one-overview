@@ -4,6 +4,8 @@ lpoco manifest: device.toml declared once - the types every lpoco program reads,
 
 Home: [lpoco-manifest](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/manifest). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-manifest.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-manifest with all its ties](pictures/thing-lpoco-manifest.svg)
 
 - [lpoco-attended](thing-lpoco-attended.md) is built with lpoco-manifest

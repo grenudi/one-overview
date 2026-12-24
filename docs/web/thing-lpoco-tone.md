@@ -4,6 +4,8 @@ Make a test tone, and find it in a recording - so a device's speaker can test it
 
 Home: [lpoco-tone](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/tone). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-tone.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-tone with all its ties](pictures/thing-lpoco-tone.svg)
 
 - [lpoco-health](thing-lpoco-health.md) is built with lpoco-tone

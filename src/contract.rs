@@ -7,10 +7,11 @@ use argenv_resolve::{Arg, FromRaw, Input, Type};
 pub enum Command {
     Gather,
     Check,
+    Now,
 }
 
 impl Command {
-    pub const TOKENS: &'static [&'static str] = &["gather", "check"];
+    pub const TOKENS: &'static [&'static str] = &["gather", "check", "now"];
 
     pub const INPUT: Input<Command> = Input {
         key: "command",
@@ -18,7 +19,7 @@ impl Command {
         allowed: Self::TOKENS,
         required: true,
         arg: Some(Arg::positional(0)),
-        summary: "What to do, in the overview's folder: gather writes what the homes say into data/seen_*.json; check changes nothing and fails when a public repository is on no page, a home is gone, or a home now says something else.",
+        summary: "What to do, in the overview's folder: gather writes what the homes say into data/seen_*.json; check changes nothing and fails when a public repository is on no page, a home is gone, or a home now says something else; now asks each base what its place is doing and writes data/now_*.json (needs tad on PATH).",
         ..Input::EMPTY
     };
 }
@@ -28,6 +29,7 @@ impl FromRaw for Command {
         match raw.trim() {
             "gather" => Some(Command::Gather),
             "check" => Some(Command::Check),
+            "now" => Some(Command::Now),
             _ => None,
         }
     }

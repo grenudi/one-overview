@@ -1,0 +1,61 @@
+# Every three hours: where each place stands, read from each base and from GitHub, screened for a public page, and put on
+# the branch `now`, where the pages read it (DESIGN.md, "Now"). main is never touched: gathered data has a branch of its
+# own. The job that reads can write nothing; the one that writes runs nothing that was read. What a run costs: a few
+# minutes of a public repository's free time. A run that fails leaves the branch as it was, and the page says how old it is.
+name: now
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: now
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: Bogdanp/setup-racket@bc44014285a059d4943211af178ad2383f2c2a1f # v1.16
+        with:
+          version: "9.3"
+          distribution: minimal
+          packages: at-exp-lib, rackunit-lib
+      - run: make now
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: now
+          path: target/now
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: read
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: now
+          path: read
+      - name: put it on the branch now, after what was there
+        env:
+          HOME_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          set -eu
+          if git ls-remote --exit-code --heads "$HOME_URL" now >/dev/null; then
+            git clone --quiet --depth 1 --branch now "$HOME_URL" branch
+          else
+            git init --quiet --initial-branch now branch
+          fi
+          cd branch
+          git rm --quiet -r --ignore-unmatch .
+          cp -r ../read/now ../read/data ../read/now.json .
+          git add --all
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --allow-empty --message "now: where each place stood, $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet "$HOME_URL" HEAD:now

@@ -4,6 +4,8 @@ One composed Rust IDE for people and agents: Zed (through our rhizcut), rust-ana
 
 Home: [rust-ide-one](https://github.com/grenudi/rust-ide-one). In: [Editing Rust](group-rust.md), [How agents work](group-agents.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-rust-ide-one.md): what it is doing, what it waits on and what comes next.
+
 ![rust-ide-one with all its ties](pictures/thing-rust-ide-one.svg)
 
 - [arch-repository](thing-arch-repository.md) ships rust-ide-one

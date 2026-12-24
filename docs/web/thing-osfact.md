@@ -4,6 +4,8 @@ osfact (os-factory): a device's installable image and its install command, from 
 
 Home: [osfact](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/osfact). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-osfact.md): what it is doing, what it waits on and what comes next.
+
 ![osfact with all its ties](pictures/thing-osfact.svg)
 
 - [google-walleye-lab](thing-google-walleye-lab.md) runs osfact
