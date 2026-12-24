@@ -9,6 +9,7 @@ Home: [shell-reader](https://github.com/grenudi/ideal-agent/tree/HEAD/crates/she
 ![shell-reader with all its ties](pictures/thing-shell-reader.svg)
 
 - [ideal-agent](thing-ideal-agent.md) is built with shell-reader
+- [ikb](thing-ikb.md) is built with shell-reader
 
 [What the links mean](README.md#what-the-links-mean).
 

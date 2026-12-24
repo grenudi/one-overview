@@ -17,6 +17,7 @@ Home: [linux-phone-docs](https://github.com/linux-phone-oco/docs). In: [Linux on
 - linux-phone-docs keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 - linux-phone-docs knows [device-template](thing-device-template.md)
 - linux-phone-docs knows [google-walleye-lab](thing-google-walleye-lab.md)
+- linux-phone-docs knows [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 - linux-phone-docs knows [surya-lab](thing-surya-lab.md)
 - [surya-lab](thing-surya-lab.md) keeps its records by linux-phone-docs
 - [tad](thing-tad.md) knows linux-phone-docs

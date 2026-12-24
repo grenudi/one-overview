@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use overview::base::{Account, Base, Relation, Resting, Seen, Thing};
 use overview::github::{Home, Repository, World, says_something};
-use overview::{findings, homes};
+use overview::{findings, graphs, homes};
 
 #[test]
 fn a_crate_of_research_of_a_test_or_of_the_repositorys_own_checks_is_not_read() {
@@ -35,7 +35,7 @@ fn home(files: &[(&str, &str)]) -> Home {
     Home {
         files: files.iter().map(|(path, _)| (*path).to_owned()).collect(),
         texts: files.iter().map(|(path, text)| ((*path).to_owned(), (*text).to_owned())).collect(),
-        fork_of: None,
+        ..Home::default()
     }
 }
 
@@ -193,6 +193,32 @@ fn a_phones_base_follows_the_source_of_its_device_layer() {
 fn a_source_knows_the_consumers_on_its_list_and_one_that_is_on_no_page_is_not_named() {
     let files = [("consumers", "# who uses it\n\nus/notes\nus/elsewhere\n")];
     assert_eq!(ties_with("words", "us/words", &files), [(Relation::Knows, "notes".into())]);
+}
+
+/// As rhizoid 0.8.1 prints a graph: a tool at a key, one in a Cargo.toml, one at a line, one of a follower on no page, a fork.
+const EDGES: &str = r#"{"$schema": "https://example.org/edges.schema.json", "rhizoid": "0.8.1", "edges": [
+  {"kind": "tool", "name": "saw", "source": "us/tools", "followers": ["us/notes", "us/elsewhere"], "moved_by": "a job",
+   "pin": {"file": "bench.toml", "key": "tools.saw"}},
+  {"kind": "tool", "name": "plane", "source": "us/tools", "followers": ["us/notes"], "pin": {"file": "Cargo.toml", "key": "a.b"}},
+  {"kind": "tool", "name": "plane", "source": "us/tools", "followers": ["us/editor"], "pin": {"file": "x.toml", "line": "v={version}"}},
+  {"kind": "fork", "name": "us/editor", "source": "them/editor", "followers": ["us/editor"], "pin": null}]}"#;
+
+#[test]
+fn a_graph_says_who_runs_a_tool_it_pins_and_whom_its_home_reaches_into() {
+    let mut world = world();
+    world.homes.get_mut("us/words").unwrap().edges = graphs::parse(EDGES).unwrap();
+    let ours = "us/notes".to_owned();
+    assert_eq!(ties_of("notes", &world), [(Relation::Runs, "saw".into()), (Relation::Follows, "words".into())]);
+    assert_eq!(ties_of("words", &world), [(Relation::Knows, "editor".into()), (Relation::Knows, "notes".into())]);
+    assert!(ties_of("editor", &world).is_empty());
+    let read = homes::seen(&whole_base(), &world).unwrap().relations;
+    let runs = read.iter().find(|row| row.kind == Relation::Runs).unwrap();
+    assert_eq!(runs.read_from, format!("us/words: rhizoid.graph.toml, its pin in {ours}: bench.toml"));
+}
+
+#[test]
+fn an_answer_that_is_no_graphs_edges_is_refused() {
+    assert!(graphs::parse("{\"readable\": \"yes\"}").is_err());
 }
 
 #[test]

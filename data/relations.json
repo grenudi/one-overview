@@ -21,9 +21,6 @@
 {"from":"lpoco-health","kind":"runs","to":"lpoco-host","why":"its build asks lpoco host which targets to build for, health/build.sh"}
 {"from":"lpoco-manifest","kind":"knows","to":"lpoco-health","why":"it writes the lines of the settings file that the health suite reads"}
 {"from":"device-template","kind":"runs","to":"lpoco-lab","why":"bin/check-device-toml.sh has two releases of it read device.toml"}
-{"from":"surya-lab","kind":"runs","to":"lpoco-bringup","why":"its packer makes the small image with the release device.toml names"}
-{"from":"surya-lab","kind":"runs","to":"image-install","why":"its procedures start a root with the release device.toml names"}
-{"from":"surya-lab","kind":"runs","to":"osfact","why":"its packer makes the root with the release device.toml names"}
 {"from":"surya-lab","kind":"ships","to":"lpoco-health","why":"its image carries the package to the phone"}
 {"from":"surya-lab","kind":"ships","to":"lpoco-lease-petter","why":"its small image carries it to the phone"}
 {"from":"google-walleye-lab","kind":"runs","to":"lpoco-layer","why":"its packer makes the device layer with the release device.toml names"}

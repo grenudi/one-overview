@@ -8,7 +8,7 @@ Principles of our canon, asked of the ties between our things. A finding is a qu
 
 A bundle may depend on tools, never a tool on a bundle. A library is a tool here: it does one job and can be used alone. From the canon: [a-tool-needs-no-bundle](https://github.com/creation-guidelines/software-engineering-canon/blob/main/docs/principles.md).
 
-Looked at 57 ties, found 1. How sure: against the principle as it is written. The principle says it in these words. A knowledge base kept beside a tool is no need of the tool, and is not counted.
+Looked at 58 ties, found 1. How sure: against the principle as it is written. The principle says it in these words. A knowledge base kept beside a tool is no need of the tool, and is not counted.
 
 - **lpoco-lab is built with ideal-agent, a bundle: whoever wants the tool takes all of the bundle with it.** What would settle it: Take the bundle away: does the tool still build, run and pass its tests? If not, what it takes from the bundle wants a home of its own. *To change, said on 2026-12-23: Two functions of the shell reader are taken at the price of the whole bundle; the reader becomes a small crate that both stand on. Tracked at grenudi/ideal-agent, item shell-reader-own-crate.*
 
@@ -16,13 +16,13 @@ Looked at 57 ties, found 1. How sure: against the principle as it is written. Th
 
 Dependencies point downward. In a circle there is no down: none of its things can be built, understood or released first. From the canon: [every-layer-is-a-top](https://github.com/creation-guidelines/software-engineering-canon/blob/main/docs/practices.md).
 
-Looked at 113 ties, found nothing. How sure: worth a look. The practice forbids it. How much harm it does is disputed: programs in circles failed twice as often in one large study, and in another circles harmed least of six signs.
+Looked at 114 ties, found nothing. How sure: worth a look. The practice forbids it. How much harm it does is disputed: programs in circles failed twice as often in one large study, and in another circles harmed least of six signs.
 
 ## One thing needed by two routes
 
 Every piece of knowledge has one authoritative home. A thing that is built into another and also started by it is there twice, at two versions. From the canon: [dry](https://github.com/creation-guidelines/software-engineering-canon/blob/main/docs/principles.md).
 
-Looked at 113 ties, found 3. How sure: worth a look. The principle does not speak of versions; this is our reading of it. Two routes to one and the same release would do no harm.
+Looked at 114 ties, found 3. How sure: worth a look. The principle does not speak of versions; this is our reading of it. Two routes to one and the same release would do no harm.
 
 - **google-walleye-lab needs osfact in two ways: it is built with it and it runs it.** What would settle it: Are both the same release? If they can differ, one route is enough. *New: nobody has said how it stands.*
 
@@ -37,13 +37,13 @@ The layout "flat" draws a web so that no two links cross. Where that cannot be, 
 | Picture | Links | Cannot be drawn without crossing |
 | --- | --- | --- |
 | the groups | 24 | 1 |
-| everything | 175 | 43 or fewer, at least 7 |
-| Linux on phones | 101 | 28 or fewer, at least 6 |
+| everything | 177 | 43 or fewer, at least 7 |
+| Linux on phones | 102 | 28 or fewer, at least 6 |
 | Linux on the desk | 8 | 0 |
 | Editing Rust | 10 | 0 |
-| How agents work | 43 | 3 |
+| How agents work | 44 | 4 |
 | Git and packages | 26 | 0 |
-| Data and knowledge | 67 | 0 |
+| Data and knowledge | 69 | 0 |
 | Foundations | 29 | 0 |
 | Research and ideas | 5 | 0 |
 | Work for other projects | 6 | 0 |

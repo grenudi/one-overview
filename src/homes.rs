@@ -11,6 +11,7 @@ use toml::{Table, Value as Toml};
 
 use crate::base::{Base, Relation, Seen, SeenRelation, SeenResting, SeenThing, Thing};
 use crate::github::{Home, World, installs};
+use crate::graphs::GRAPH;
 
 /// What an idealkb.toml follows when it names no source: the older pin files, whose format has only this one.
 const IDEALKB: &str = "grenudi/ideal-knowledge-base";
@@ -110,7 +111,7 @@ fn relations(owners: &Owners, world: &World) -> Result<Vec<SeenRelation>> {
         }
     }
     let parts = owners.things.iter().filter_map(|thing| crate_it_is_part_of(thing, owners, world));
-    for relation in parts.chain(names.released_together()?) {
+    for relation in parts.chain(names.released_together()?).chain(names.graphed()) {
         found.entry((relation.from.clone(), relation.kind, relation.to.clone())).or_insert(relation);
     }
     Ok(found.into_values().collect())
@@ -239,6 +240,32 @@ impl Names<'_> {
             }
         }
         Ok(found)
+    }
+
+    /// What the repository graphs state of our tools: the graph's home knows each follower whose pin it speaks of, and a
+    /// follower that holds a program's version at a key of a file of its own runs that program. A key of a Cargo.toml says
+    /// that it is built with it, which is read there; a pin that is a line stands in a script or names a schema.
+    fn graphed(&self) -> Vec<SeenRelation> {
+        let mut found = Vec::new();
+        for (repo, home) in &self.world.homes {
+            for edge in home.edges.iter().filter(|edge| edge.kind == "tool") {
+                let release = edge.source.as_deref().map(|source| (source, Some(edge.name.as_str())));
+                let program = release.and_then(|release| self.of_release(release).or_else(|| self.whole(release.0)));
+                let version_at = edge.pin.as_ref().filter(|pin| pin.key.is_some() && !pin.file.ends_with("Cargo.toml"));
+                for follower in &edge.followers {
+                    let Some(user) = self.whole(follower) else { continue };
+                    if let (Some(program), Some(pin)) = (&program, version_at) {
+                        let read_from = format!("{repo}: {GRAPH}, its pin in {follower}: {}", pin.file);
+                        found.push(SeenRelation { from: user.clone(), kind: Relation::Runs, to: program.clone(), read_from });
+                    }
+                    if let Some(from) = self.whole(repo) {
+                        found.push(SeenRelation { from, kind: Relation::Knows, to: user, read_from: format!("{repo}: {GRAPH}") });
+                    }
+                }
+            }
+        }
+        found.retain(|relation| relation.from != relation.to);
+        found
     }
 }
 
