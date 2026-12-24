@@ -1,7 +1,10 @@
 #lang racket/base
 ;; Reads the web and the flows from a tad base, by its named queries. The only module that knows there is a database.
-(require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt" "../model/flow.rkt" "../judgements/judgement.rkt")
+(require json racket/contract/base racket/list racket/port racket/system "../model/web.rkt" "../model/flow.rkt" "../model/now.rkt"
+         "../judgements/judgement.rkt")
 (provide (contract-out [read-web (-> path-string? web?)]
+                       [read-now (-> path-string? (listof place?))]
+                       [rows->now (-> (listof hash?) (listof hash?) (listof place?))]
                        [read-flows (-> path-string? (listof flow?))]
                        [read-roles (-> path-string? roles?)]
                        [read-known (-> path-string? (listof known?))]
@@ -9,6 +12,18 @@
 
 (define (read-web base)
   (rows->web (ask base "web-kinds") (ask base "web-things") (ask base "web-relations") (ask base "web-clusters")))
+
+;; Where each place stood when it was last read, as `overview now` wrote it.
+(define (read-now base) (rows->now (ask base "now-places") (ask base "now-facts")))
+
+(define (rows->now places facts)
+  (define by-thing (group-by (lambda (row) (field row 'thing)) facts))
+  (for/list ([row (in-list places)])
+    (define mine (or (findf (lambda (rows) (equal? (field (first rows) 'thing) (field row 'thing))) by-thing) '()))
+    (apply place
+           (append (map (lambda (name) (field row name)) '(thing read_at read_from whole_home unknown landed_day landed_week))
+                   (list (for/hash ([f (in-list mine)])
+                           (values (field f 'what) (fact (field f 'count) (field f 'says) (field f 'day)))))))))
 
 (define (read-flows base)
   (define kinds (ask base "flow-kinds"))

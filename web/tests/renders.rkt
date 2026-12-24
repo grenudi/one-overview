@@ -53,7 +53,7 @@
 
 (test-case "the page to click stands alone, and no line can break out of its data"
   (define line "<!--<script></script><b>")
-  (define page (interactive-page "T" (list (a-level (web-of line) line)) #:findings '()))
+  (define page (interactive-page "T" (list (a-level (web-of line) line)) #:findings (list) #:now "https://us.example/now.json"))
   (check-equal? (count-of "</script>" page) 2)
   (check-equal? (count-of "<!--" page) 0)
   (check-false (regexp-match? #rx"(src|href)=\"[^\"#]" page))
@@ -62,7 +62,7 @@
   (check-equal? (hash-ref (first (hash-ref data 'levels)) 'note) line))
 
 (test-case "the choices of the page: each layout by its title once, each way of arrows, and when links speak"
-  (define page (interactive-page "T" (list (a-level small "")) #:findings '()))
+  (define page (interactive-page "T" (list (a-level small "")) #:findings (list) #:now "https://us.example/now.json"))
   (check-equal? (count-of ">a web</option>" page) 1)
   (for ([title (in-list '("layers" "columns" "curved" "straight" "in lanes" "always" "of what you point at"))])
     (check-equal? (count-of (string-append ">" title "</option>") page) 1 title))

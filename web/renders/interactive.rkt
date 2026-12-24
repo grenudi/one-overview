@@ -1,14 +1,15 @@
 #lang racket/base
 ;; One web page that holds everything it needs: a picture of each level, to zoom and drag; how it is laid out, how its
 ;; arrows run and when its links speak, to choose; the kinds of link, to switch off and on; and what a thing is, with its
-;; links and the way to its home, when it is clicked. No other file, no network. Every place in it is worked out before:
-;; its script only moves parts to them.
+;; links and the way to its home, when it is clicked. Every place in it is worked out before: its script only moves parts
+;; to them. One thing it asks of the network: where each place stands now, which changes too often to be written into it.
+;; Without an answer the page works all the same and says that now is not known.
 (require json racket/contract/base racket/runtime-path racket/file racket/list racket/string xml
          "../model/web.rkt" "../layout/choices.rkt")
 (provide (contract-out
           [struct level ([id string?] [title string?] [group string?] [note string?] [labelled? boolean?]
                          [web web?] [picture string?] [views (non-empty-listof hash?)])]
-          [interactive-page (-> string? (non-empty-listof level?) #:findings (listof hash?) string?)]))
+          [interactive-page (-> string? (non-empty-listof level?) #:findings (listof hash?) #:now string? string?)]))
 
 ;; group: the heading it stands under among the levels. note: what is said above its picture, or nothing.
 ;; labelled?: whether its links speak before anything is chosen. web: what a click on its picture tells of.
@@ -19,7 +20,8 @@
 (define-runtime-path style-file "interactive.css")
 
 ;; findings: what the page tells of a link between two things besides what it is: from, to, principle, says, settles, stands.
-(define (interactive-page title levels #:findings findings)
+;; now: the address of the data of where each place stands (renders/now.rkt), read by the page when it opens.
+(define (interactive-page title levels #:findings findings #:now now)
   (define webs (remove-duplicates (map level-web levels)))
   (string-append
    "<!DOCTYPE html>\n"
@@ -40,6 +42,7 @@
                               ,(choosing "labels" "Labels" (list (option "always" "always" "Every link says what it means.")
                                                                  (option "pointed" "of what you point at" "A link speaks when its thing is pointed at."))))
                          (div ((id "kinds")))
+                         (button ((id "now") (aria-pressed "false") (title "Where each place stands: what moves, and what waits and on whom.")) "Now")
                          (button ((id "whole")) "Fit")
                          (span ((class "hint")) "Drag, zoom, or click a thing. A greyed choice would mislead here, or has nothing to show."))
                  (p ((id "note")))
@@ -47,7 +50,7 @@
                        (div ((id "stage"))
                             ,@(map level-shown levels))
                        (aside ((id "about") (hidden "hidden"))))
-                 (script ((id "data") (type "application/json")) ,(raw (data->json levels webs findings)))
+                 (script ((id "data") (type "application/json")) ,(raw (data->json levels webs findings now)))
                  (script () ,(raw (file->string script-file))))))))
 
 (define (option value text means) `(option ((value ,value) (title ,means)) ,text))
@@ -67,11 +70,11 @@
 (define (raw text) (cdata #f #f text))
 
 ;; No "<" stands in the data, so that nothing in it can begin or end a script or a comment.
-(define (data->json levels webs findings)
+(define (data->json levels webs findings now)
   (define title-of (for/hash ([l (in-list layouts)]) (values (choice-id l) (choice-title l))))
   (define text
     (jsexpr->string
-     (hasheq 'webs (map web->jsexpr webs) 'findings findings
+     (hasheq 'webs (map web->jsexpr webs) 'findings findings 'now now
              'levels (for/list ([l (in-list levels)])
                        (hasheq 'id (level-id l) 'web (index-of webs (level-web l)) 'note (level-note l) 'labelled (level-labelled? l)
                                'views (for/list ([v (in-list (level-views l))])

@@ -7,9 +7,11 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use anyhow::{Context, Result, bail};
+use jiff::Timestamp;
 use serde::Deserialize;
 
-use crate::base::Base;
+use crate::base::{Account, Base, Thing};
+use crate::now::{Landed, Landing};
 
 /// How many repositories are read at once.
 const READERS: usize = 8;
@@ -41,13 +43,52 @@ pub struct World {
     pub homes: BTreeMap<String, Home>,
 }
 
-pub fn read_world(base: &Base) -> Result<World> {
+/// Every public repository of the accounts, by full name.
+pub fn public(accounts: &[Account]) -> Result<BTreeMap<String, Repository>> {
     let mut repositories = BTreeMap::new();
-    for account in &base.accounts {
+    for account in accounts {
         for repository in public_repositories(&account.id)? {
             repositories.insert(repository.full_name.clone(), repository);
         }
     }
+    Ok(repositories)
+}
+
+/// The repositories that may hold a base of ours: each public home of a thing that is not a fork, once.
+pub fn own_homes(things: &[Thing], public: &BTreeMap<String, Repository>) -> Vec<String> {
+    let homes = things.iter().filter(|thing| public.get(&thing.repo).is_some_and(|repository| !repository.fork));
+    homes.map(|thing| thing.repo.clone()).collect::<BTreeSet<_>>().into_iter().collect()
+}
+
+/// What landed in each thing's home since a moment, the latest first. A thing whose home is not among the public
+/// repositories has no entry.
+pub fn landed(things: &[Thing], public: &BTreeMap<String, Repository>, since: Timestamp) -> Result<BTreeMap<String, Landed>> {
+    let listed: Vec<(&Thing, &Repository)> = things.iter().filter_map(|thing| Some((thing, public.get(&thing.repo)?))).collect();
+    let read = in_parallel(&listed, |(thing, repository)| {
+        let landed = if repository.fork {
+            Landed::Fork
+        } else {
+            Landed::Since(commits(&repository.full_name, thing.path.as_deref(), since).with_context(|| thing.id.clone())?)
+        };
+        Ok((thing.id.clone(), landed))
+    })?;
+    Ok(read.into_iter().collect())
+}
+
+/// The commits of a repository's default branch since a moment, of one path in it when given.
+fn commits(repo: &str, path: Option<&str>, since: Timestamp) -> Result<Vec<Landing>> {
+    let of_path = path.map(|path| format!("&path={path}")).unwrap_or_default();
+    let lines = gh(&[
+        "--paginate",
+        &format!("repos/{repo}/commits?since={since}&per_page=100{of_path}"),
+        "--jq",
+        r#".[]|{at:.commit.committer.date,subject:(.commit.message|split("\n")[0])}"#,
+    ])?;
+    lines.lines().map(serde_json::from_str).collect::<Result<_, _>>().with_context(|| repo.to_owned())
+}
+
+pub fn read_world(base: &Base) -> Result<World> {
+    let repositories = public(&base.accounts)?;
     let drawn: BTreeSet<&str> = base.things.iter().map(|thing| thing.repo.as_str()).collect();
     let resting = base.resting.iter().map(|row| row.repo.as_str());
     let wanted: BTreeSet<&str> = drawn.iter().copied().chain(resting).collect();

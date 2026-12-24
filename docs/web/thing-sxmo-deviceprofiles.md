@@ -4,6 +4,8 @@ Sxmo device profiles for Linux phones - tested here, then sent upstream to sxmo-
 
 Home: [sxmo-deviceprofiles](https://github.com/linux-phone-oco/sxmo-deviceprofiles). In: [Linux on phones](group-phones.md), [Work for other projects](group-others.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-sxmo-deviceprofiles.md): what it is doing, what it waits on and what comes next.
+
 ![sxmo-deviceprofiles with all its ties](pictures/thing-sxmo-deviceprofiles.svg)
 
 It has no ties to our other things.

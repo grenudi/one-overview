@@ -4,6 +4,8 @@ A pull-based agent for a lab machine: runs the scripts it finds in a git reposit
 
 Home: [lab-agent](https://github.com/creation-guidelines/lab-agent). In: [How agents work](group-agents.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lab-agent.md): what it is doing, what it waits on and what comes next.
+
 ![lab-agent with all its ties](pictures/thing-lab-agent.svg)
 
 - lab-agent is built with [argenv](thing-argenv.md)

@@ -7,6 +7,8 @@ use jiff::civil::Date;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
+use crate::now::State;
+
 #[derive(Deserialize, Clone, Debug)]
 pub struct Thing {
     pub id: String,
@@ -90,9 +92,16 @@ impl Base {
 
 impl Seen {
     pub fn write(&self, root: &Path, observed: Date) -> Result<()> {
-        write_rows(root, "seen_things", &self.things, observed)?;
-        write_rows(root, "seen_resting", &self.resting, observed)?;
-        write_rows(root, "seen_relations", &self.relations, observed)
+        write_observed(root, "seen_things", &self.things, observed)?;
+        write_observed(root, "seen_resting", &self.resting, observed)?;
+        write_observed(root, "seen_relations", &self.relations, observed)
+    }
+}
+
+impl State {
+    pub fn write(&self, root: &Path) -> Result<()> {
+        write_rows(root, "now_places", &self.places)?;
+        write_rows(root, "now_facts", &self.facts)
     }
 }
 
@@ -117,9 +126,13 @@ fn rows<Row: DeserializeOwned>(root: &Path, table: &str) -> Result<Vec<Row>> {
         .collect()
 }
 
-fn write_rows<Row: Serialize>(root: &Path, table: &str, rows: &[Row], observed: Date) -> Result<()> {
-    let lines: Vec<String> =
-        rows.iter().map(|row| serde_json::to_string(&Observed { row, observed })).collect::<Result<_, _>>()?;
+fn write_observed<Row: Serialize>(root: &Path, table: &str, rows: &[Row], observed: Date) -> Result<()> {
+    let rows: Vec<Observed<Row>> = rows.iter().map(|row| Observed { row, observed }).collect();
+    write_rows(root, table, &rows)
+}
+
+fn write_rows<Row: Serialize>(root: &Path, table: &str, rows: &[Row]) -> Result<()> {
+    let lines: Vec<String> = rows.iter().map(serde_json::to_string).collect::<Result<_, _>>()?;
     let file = root.join("data").join(format!("{table}.json"));
     std::fs::write(&file, lines.join("\n") + "\n").with_context(|| format!("{}", file.display()))
 }

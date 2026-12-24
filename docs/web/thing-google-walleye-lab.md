@@ -4,6 +4,8 @@ The bring-up lab for the Google Pixel 2 (walleye, MSM8998): mainline Linux, fast
 
 Home: [google-walleye-lab](https://github.com/linux-phone-oco/google-walleye-lab). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-google-walleye-lab.md): what it is doing, what it waits on and what comes next.
+
 ![google-walleye-lab with all its ties](pictures/thing-google-walleye-lab.svg)
 
 - google-walleye-lab is built with [argenv](thing-argenv.md)

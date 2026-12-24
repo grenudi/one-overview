@@ -4,6 +4,8 @@ Core of the project made in rust to define, produce, test, the model
 
 Home: [argenv](https://github.com/argenv-opencommons/argenv). In: [Foundations](group-base.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-argenv.md): what it is doing, what it waits on and what comes next.
+
 ![argenv with all its ties](pictures/thing-argenv.svg)
 
 - [conveyor](thing-conveyor.md) is built with argenv

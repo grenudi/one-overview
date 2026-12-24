@@ -4,6 +4,8 @@ lpoco bringup: the host side of bringing a phone up - boot images made, read and
 
 Home: [lpoco-bringup](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/bringup). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-bringup.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-bringup with all its ties](pictures/thing-lpoco-bringup.svg)
 
 - [google-walleye-lab](thing-google-walleye-lab.md) runs lpoco-bringup

@@ -4,6 +4,8 @@ One packaging conveyor every project calls, not copies: signed Arch and Alpine r
 
 Home: [conveyor](https://github.com/linux-package-distribution-oco/conveyor). In: [Git and packages](group-git.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-conveyor.md): what it is doing, what it waits on and what comes next.
+
 ![conveyor with all its ties](pictures/thing-conveyor.svg)
 
 - [arch-repository](thing-arch-repository.md) calls the workflows of conveyor

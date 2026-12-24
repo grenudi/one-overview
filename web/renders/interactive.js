@@ -5,6 +5,8 @@ const make = (tag, text) => Object.assign(document.createElement(tag), text === 
 
 // what is shown, and what the reader has chosen; what he has not, the page picks. layout is the title a reader picks.
 const chosen = { layout: null, router: null, labels: null };
+// where each place stands: whether it is shown, and what was read, fetched once as it changes by the hour
+const now = { on: false, data: null, problem: null };
 // the view an address names: it holds for the level it was opened on, until the reader chooses another
 let named = null;
 const off = new Set(); // the kinds of link switched off
@@ -37,6 +39,7 @@ function writeAddress() {
   const address = new URLSearchParams({ show: level.id, layout: view.layout, arrows: view.router });
   if (chosen.labels) address.set("labels", chosen.labels); // else the level's own, which every window gets
   if (off.size) address.set("hide", [...off].join(","));
+  if (now.on) address.set("now", "1");
   if (told) address.set("thing", told);
   if (location.hash !== "#" + address) history.replaceState(null, "", "#" + address); // browsers limit how often
 }
@@ -48,6 +51,7 @@ function readAddress() {
   chosen.labels = ["always", "pointed"].includes(address.get("labels")) ? address.get("labels") : null;
   off.clear();
   for (const kind of (address.get("hide") || "").split(",")) if (kind) off.add(kind);
+  now.on = address.get("now") === "1";
   show(there.id, asNamed);
   const thing = address.get("thing");
   if (thing && svg().querySelector(`[data-thing="${CSS.escape(thing)}"]`)) tell(thing);
@@ -148,11 +152,106 @@ function draw(smoothly) {
   picture.classList.toggle("quiet", labels() === "pointed");
   for (const link of picture.querySelectorAll(".link")) link.classList.toggle("unfit", view.unfit.includes(+link.dataset.link));
   const crossing = view.unfit.length && `${view.unfit.length} of ${view.places.links.length} links, in yellow, cannot be drawn without crossing others. A weak sign: things that rightly share the same foundations do this too.`;
-  note.textContent = [level.note, crossing].filter(Boolean).join(" ");
-  note.hidden = !note.textContent;
+  said = [level.note, crossing].filter(Boolean).join(" ");
   smoothly ? glide(picture, view.places) : arrange(picture, view.places);
   offer();
+  paint();
   writeAddress();
+}
+
+// --- now: each place marked by how it moves and what it waits for, with how old that is ---
+let said = ""; // what the level and its view say above the picture
+const groupsShown = () => level.id === "groups";
+const flowShown = () => level.id.startsWith("flow-");
+const stateOf = id => now.data && (groupsShown() ? now.data.groups : now.data.places)[id];
+const hoursOld = () => (Date.now() - Date.parse(now.data.readAt)) / 36e5;
+const old = () => hoursOld() > 24;
+const readAgo = () => `${old() ? "Old: read" : "Read"} ${age()}`;
+function age() {
+  const hours = hoursOld();
+  if (hours < 1) return "less than an hour ago";
+  return hours < 48 ? `${Math.floor(hours)} h ago` : `${Math.floor(hours / 24)} days ago`;
+}
+const onWhat = waits => waits.map(w => `${w.kind} ${w.count}`).join(", ");
+
+function legend() {
+  if (now.problem) return ["Now is not known: what was read could not be fetched."];
+  if (!now.data) return ["Reading where each place stands..."];
+  const keys = [["today", "moved in the last day"], ["week", "moved in the last week"], ["quiet", "quiet for a week"],
+    ["unknown", "not known"], ["waits", "waits on the author"]].map(([key, says]) => {
+    const one = make("span");
+    one.append(Object.assign(make("i"), { className: "key " + key }), says);
+    return one;
+  });
+  const read = make(old() ? "strong" : "span", `${readAgo()}.`);
+  return flowShown() ? [read, " A flow's steps are not places."] : [read, ...keys];
+}
+
+function paint() {
+  const picture = svg();
+  document.body.classList.toggle("now", now.on);
+  document.body.classList.toggle("stale", now.on && !!now.data && old());
+  document.getElementById("now").setAttribute("aria-pressed", now.on);
+  for (const badge of picture.querySelectorAll(".badge")) badge.remove();
+  for (const node of picture.querySelectorAll(".thing")) {
+    node.classList.remove("move-today", "move-week", "move-quiet", "move-unknown", "waits");
+    if (!now.on || !now.data || flowShown()) continue;
+    const state = stateOf(node.dataset.thing);
+    node.classList.add("move-" + (state ? state.move : "unknown"));
+    if (!state || !state.waits.length) continue;
+    node.classList.add("waits");
+    const shape = node.querySelector("path, rect").getBBox();
+    const badge = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    badge.setAttribute("class", "badge");
+    badge.setAttribute("y", shape.y - 9);
+    badge.textContent = "waits: " + onWhat(state.waits);
+    node.append(badge);
+  }
+  note.replaceChildren(said, ...(now.on ? [said ? " " : "", ...legend()] : []));
+  note.hidden = !said && !now.on;
+  if (!told) rest();
+}
+
+// with nothing clicked: in now, who waits, and of what moves the most: the picture shows the rest
+const shownMoving = 8;
+function rest() {
+  about.replaceChildren();
+  about.hidden = !now.on || !now.data;
+  if (about.hidden) return;
+  const places = now.data.places;
+  const rows = (ids, after, none = "None.") => {
+    const ul = make("ul");
+    for (const id of ids) {
+      const li = make("li"), place = places[id], b = make("button", place.name);
+      b.addEventListener("click", () => go(id));
+      li.append(b, ": " + after(place));
+      ul.append(li);
+    }
+    return ids.length ? ul : make("p", none);
+  };
+  const of = move => Object.values(places).filter(p => p.move === move).length;
+  about.append(make("h2", "Now"), make("p", `${readAgo()}.`),
+    make("h3", "Waiting on the author"), rows(now.data.waiting, p => onWhat(p.waits), "No place is known to."),
+    ...(now.data.unnamed.length ? [make("p", "Something waits there and its base does not say on whom:"), rows(now.data.unnamed, p => p.unnamed)] : []),
+    ...(now.data.unasked.length ? [make("p", `Of ${now.data.unasked.length} places it is not known whether they wait on the author.`)] : []),
+    make("h3", "Moved in the last day"), rows(now.data.moving.slice(0, shownMoving), p => `${p.day} landed`),
+    ...(now.data.moving.length > shownMoving ? [make("p", `And ${now.data.moving.length - shownMoving} more, green in the picture.`)] : []),
+    make("p", `Moved earlier in the week: ${of("week")}. Quiet: ${of("quiet")}. Not known: ${of("unknown")}.`),
+    make("p", "How close each place is to its purpose is not known."));
+}
+
+// to a place from a list: in the picture shown, else in the one that holds everything
+function go(id) {
+  if (!svg().querySelector(`[data-thing="${CSS.escape(id)}"]`)) show("everything");
+  tell(id);
+}
+
+function nowOf(id) {
+  const place = now.data && now.data.places[id];
+  if (!place) return [];
+  const read = make("p", `${readAgo()} from ${place.from}.`);
+  read.className = "from";
+  return [make("h3", "Now"), ...place.says.map(s => make("p", s)), read];
 }
 
 function show(id, as = null) {
@@ -239,6 +338,7 @@ function unmark() {
 }
 function forget() {
   unmark();
+  rest();
   writeAddress();
 }
 function tell(id) {
@@ -261,6 +361,7 @@ function tell(id) {
     about.append(make("h2", thing.name), make("p", thing.line), make("p", thing.sort + (thing.note ? ", " + thing.note : "")));
     if (thing.home) about.append(Object.assign(make("a", "Its home"), { href: thing.home }));
     if (thing.site) about.append(" ", Object.assign(make("a", "Its site"), { href: thing.site }));
+    about.append(...nowOf(id));
     if (web() === data.webs[data.levels.find(l => l.id === "everything").web])
       for (const f of data.findings.filter(f => f.from === id || f.to === id))
         about.append(Object.assign(make("p", `${f.says} (${f.principle}) What would settle it: ${f.settles} ${f.stands}`), { className: "finding" }));
@@ -268,7 +369,9 @@ function tell(id) {
   } else if (cluster) {
     const open = make("button", "Show this group");
     open.addEventListener("click", () => show("group-" + id));
-    about.append(make("h2", cluster.title), make("p", cluster.line), open, list(cluster.members.map(m => [m, "", ""]), null, nameOf));
+    const state = now.on && stateOf(id);
+    const waits = state && state.waits.length ? [make("p", `Waits on the author: ${onWhat(state.waits)}.`)] : [];
+    about.append(make("h2", cluster.title), make("p", cluster.line), ...waits, open, list(cluster.members.map(m => [m, "", ""]), null, nameOf));
   }
   writeAddress();
 }
@@ -304,4 +407,16 @@ stage.addEventListener("pointerout", e => {
   if (e.pointerType === "mouse" && e.target.closest(".thing")) nearTo(told);
 });
 
+document.getElementById("now").addEventListener("click", () => {
+  now.on = !now.on;
+  paint();
+  if (told) tell(told);
+  writeAddress();
+});
+
 readAddress();
+fetch(data.now, { cache: "no-cache" })
+  .then(answer => answer.ok ? answer.json() : Promise.reject(new Error(answer.status)))
+  .then(read => { now.data = read; })
+  .catch(problem => { now.problem = problem; })
+  .finally(() => { paint(); if (told) tell(told); });

@@ -4,6 +4,8 @@ The device lab for Linux phones: reach a phone, try a kernel, test - for any dev
 
 Home: [lpoco-lab](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/devlab). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-lab.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-lab with all its ties](pictures/thing-lpoco-lab.svg)
 
 - [google-walleye-lab](thing-google-walleye-lab.md) runs lpoco-lab

@@ -2,6 +2,8 @@
 
 **[Open it to zoom and click, and to choose how it is laid out](https://grenudi.github.io/one-overview/)**
 
+[What each place is doing now, and what waits and on whom](https://github.com/grenudi/one-overview/blob/now/now/README.md), read every few hours; in the page to click it is the button Now.
+
 ![Our groups, and how the things in them are tied](pictures/groups.svg)
 
 Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, and [everything in one picture](pictures/everything.svg).

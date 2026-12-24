@@ -4,6 +4,8 @@ lpoco attended: a lane's attended procedure as a plain list of named steps that 
 
 Home: [lpoco-attended](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/attended). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-attended.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-attended with all its ties](pictures/thing-lpoco-attended.svg)
 
 - [google-walleye-lab](thing-google-walleye-lab.md) is built with lpoco-attended

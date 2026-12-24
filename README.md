@@ -2,12 +2,13 @@
 what: one map of everything we make - what each project and tool is for, where it lives, what it uses
 kept by: the owner of one-overview (another session sends it the change)
 records in: this repository's tad base (data/, through ikb)
-branches: ROLE/WHAT, one change each, deleted when it lands; main the only lasting one
+branches: ROLE/WHAT, one change each, deleted when it lands; main lasts, and `now`, which only the scheduled job writes
 ---
 
 # one-overview
 
 **[Open the map to zoom and click](https://grenudi.github.io/one-overview/)**, or [read it here](OVERVIEW.md).
+[What each place is doing now](https://github.com/grenudi/one-overview/blob/now/now/README.md), and what waits and on whom: read every few hours.
 
 Everything we make, on one map.
 
@@ -25,7 +26,8 @@ home. Nothing is explained here that a thing's own home explains. If you want on
 | `queries/`, `records/` | the questions that can be asked, and the ways to record |
 | `src/`, `tests/` | the program that reads the homes and says what the map misses |
 | `web/` | the Racket that draws the web, one folder for each concern |
-| `Makefile`, `.github/workflows/` | the checks of every change, and the daily one |
+| `Makefile`, `.github/workflows/` | the checks of every change, the daily one, and the reading of now |
+| the branch `now` | where each place stood when last read; only the scheduled job writes it |
 | `research/` | what the design rests on |
 
 The pages are written from the rows and never by hand. Licence: 0BSD.

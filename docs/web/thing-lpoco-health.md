@@ -4,6 +4,8 @@ The phone's health, measured on the phone: one suite that runs scheduled tests, 
 
 Home: [lpoco-health](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/health). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-lpoco-health.md): what it is doing, what it waits on and what comes next.
+
 ![lpoco-health with all its ties](pictures/thing-lpoco-health.svg)
 
 - [google-walleye-lab](thing-google-walleye-lab.md) ships lpoco-health

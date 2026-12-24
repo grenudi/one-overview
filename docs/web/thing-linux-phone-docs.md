@@ -4,6 +4,8 @@ The project's memory: which phone does what, how we know, why we decided, what i
 
 Home: [linux-phone-docs](https://github.com/linux-phone-oco/docs). In: [Linux on phones](group-phones.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-linux-phone-docs.md): what it is doing, what it waits on and what comes next.
+
 ![linux-phone-docs with all its ties](pictures/thing-linux-phone-docs.svg)
 
 - linux-phone-docs runs [rhizoid](thing-rhizoid.md)

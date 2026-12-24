@@ -4,6 +4,8 @@ Brings a branch to main: runs every check, refuses when one fails, merges, and r
 
 Home: [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs). In: [How agents work](group-agents.md), [Git and packages](group-git.md).
 
+[How it stands now](https://github.com/grenudi/one-overview/blob/now/now/thing-land.md): what it is doing, what it waits on and what comes next.
+
 ![land with all its ties](pictures/thing-land.svg)
 
 - [ideal-agent](thing-ideal-agent.md) ships land

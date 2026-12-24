@@ -3,7 +3,7 @@
 (require racket/contract/base racket/list racket/path racket/string
          "../model/web.rkt" "../model/flow.rkt" "../views/levels.rkt"
          "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt" "judged.rkt"
-         "../layout/side-by-side.rkt" "../judgements/judgement.rkt" "../judgements/all.rkt")
+         "../layout/side-by-side.rkt" "../judgements/judgement.rkt" "../judgements/all.rkt" "now.rkt")
 (provide (contract-out
           [pages (-> web? (listof flow?) roles? (listof finding?) #:of string? #:way-home string? (hash/c string? string?))]
           [broken-links (-> (hash/c string? string?) #:way-home string? (listof (cons/c string? string?)))]))
@@ -21,8 +21,8 @@
   (define findings-picture (and (pair? found) (picture-file "judgements")))
   (make-immutable-hash
    (append
-    (list (cons "README.md" (front-page w (site-of w us) way-home))
-          (cons (string-append served-from "index.html") (interactive-page title levels #:findings (append-map finding->jsexpr findings)))
+    (list (cons "README.md" (front-page w (site-of w us) (home-of w us) way-home))
+          (cons (string-append served-from "index.html") (interactive-page title levels #:findings (append-map finding->jsexpr findings) #:now (now-data (home-of w us))))
           (cons "judgements.md" (page-of-findings w r judgements findings #:picture findings-picture #:flatness (flatness levels) #:way-home way-home))
           (cons "web.html" (forward-page served-from))
           (cons (picture-file "groups") (picture-of-groups w))
@@ -31,7 +31,7 @@
     (for/list ([g (in-list groups)])
       (cons (picture-file (string-append "group-" (cluster-id g))) (picture-around-group w (cluster-id g))))
     (for/list ([g (in-list groups)]) (cons (group-page (cluster-id g)) (page-of-group w g way-home)))
-    (append* (side-by-side (lambda (t) (files-of-thing w t way-home)) (web-things w))))))
+    (append* (side-by-side (lambda (t) (files-of-thing w t (home-of w us) way-home)) (web-things w))))))
 
 ;; The pictures of the page to click: the groups, everything, each group with what it is tied to, and the flows.
 (define (levels-to-click w flows findings)
@@ -62,21 +62,27 @@
 
 (define (lowered words) (string-append (string-downcase (substring words 0 1)) (substring words 1)))
 
-(define (files-of-thing w t way-home)
+(define (files-of-thing w t home way-home)
   (define id (thing-id t))
-  (list (cons (thing-page id) (page-of-thing w t way-home))
+  (list (cons (thing-page id) (page-of-thing w t home way-home))
         (cons (picture-file (string-append "thing-" id)) (picture-around-thing w id))))
 
 (define served-from "../")
+;; The repository of the map itself on GitHub: the branch `now` with where each place stands is read from there.
+(define (home-of w id)
+  (or (thing-home (web-thing w id)) (raise-arguments-error 'pages "this map does not say where it lives" "name" id)))
+
 (define (site-of w id)
   (define site (thing-site (web-thing w id)))
   (when (string=? site "") (raise-arguments-error 'pages "this map does not say where it is served" "name" id))
   site)
 
-(define (front-page w site way-home)
+(define (front-page w site home way-home)
   @string-append{# @title
 
 **@md-link["Open it to zoom and click, and to choose how it is laid out" site]**
+
+@md-link["What each place is doing now, and what waits and on whom" (now-page home "README.md")], read every few hours; in the page to click it is the button Now.
 
 @md-image["Our groups, and how the things in them are tied" (picture-file "groups")]
 
@@ -112,7 +118,7 @@ Each arrow says how things in one group use things in the other, and how many ti
 @foot[way-home]
 })
 
-(define (page-of-thing w t way-home)
+(define (page-of-thing w t home way-home)
   (define id (thing-id t))
   (define ties (ties-in-words w id))
   (define groups (filter (lambda (g) (member id (cluster-members g))) (web-clusters w)))
@@ -121,6 +127,8 @@ Each arrow says how things in one group use things in the other, and how many ti
 @md-text[(thing-line t)]
 
 Home: @home-link[w id]. In: @(string-join (map (lambda (g) (md-link (cluster-title g) (group-page (cluster-id g)))) groups) ", ").
+
+@md-link["How it stands now" (now-page home (thing-page id))]: what it is doing, what it waits on and what comes next.
 
 @md-image[(string-append (thing-name t) " with all its ties") (picture-file (string-append "thing-" id))]
 

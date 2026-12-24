@@ -79,6 +79,43 @@ you, how do I ask you, where did you come from, who may change you, how do we kn
 is renamed, archived or gone, a site gives no page, or a home says something else than it did. It sees only the accounts listed, only public things,
 and only ties a file states. A tie typed here is checked by nobody but its reader.
 
+## Now
+
+The map says what each place is; "now" says how it lives: what is in progress there, what waits and on whom, what comes next
+and what landed lately. Nobody keeps any of it by hand. Every three hours `make now` (`.github/workflows/now.yml`) asks each
+home's base its own named queries - `next`, `ready`, `author-waits` - and GitHub the commits of the last week, keeps the answers
+as rows with the moment and what they were read from, and draws them: a data file for the page to click, a page for each place
+and one that says first who waits and what moves. They go to the branch `now`, never to main: what is gathered is no history of
+the work. The page to click asks that one file when it is opened; the button Now (or `#now=1`) marks each place by how it
+moved and rings the ones that wait on the author. It says how old the reading is, and older than a day looks old.
+
+```mermaid
+flowchart LR
+  bases[("each home's base")] -->|"next, ready, author-waits"| read["overview now"]
+  commits[("GitHub")] -->|"commits of a week"| read
+  read -->|"screened for a public page"| rows[("now_places, now_facts")]
+  rows -->|"racket web/main.rkt now"| branch[("the branch now")]
+  branch --> page["the page to click, and a page for each place"]
+```
+
+**Asking it.** `make now`, then `tad q now-places` and `tad q now-facts` (the last reading is also on the branch `now`, under
+`data/`). The rows are not kept on main.
+
+**What may be said.** The homes read are public and so are their bases, yet words written for a team are not all fit for a
+public page. `src/public.rs` is closed by default: words with an address, a path, a key, a long number, a session's name, a
+capitalised word it does not know, or an account the author keeps off the overview are not shown, only counted. It cannot
+tell a name written in small letters. A base that is silent is said to be silent: "not known" is never read as "nothing", and
+"nothing" is said of a part of a repository only as "nothing that names it".
+
+**Whose code runs.** A base's named query is SQL that tad runs, and tad lets it read files and the environment. Only our own
+public homes are read; the scheduled job's token can only read. Shutting a query in is tad's to give
+(`tad q row --id foreign-queries-shut-in`).
+
+**What it does not know.** How close a place is to its purpose: no base says it yet. A home without a base, a fork, and a base
+without one of the queries say less, and the page says so. A thing's work is what the bases call by its name (`about`, or a
+title that begins with it); the rest of a repository's work is the thing's that is the whole repository. The rows
+`how-it-stands` of the bases are not read: they are written per subject, and those named after a thing are weeks old.
+
 **The other maps.** [linux-phone-oco's MAP.md](https://github.com/linux-phone-oco/docs/blob/main/MAP.md) stays: it says where
 things are inside that project. Its [picture of tools and bundles](https://github.com/linux-phone-oco/docs/tree/main/research/tools-and-bundles-picture)
 stays as dated research, and the living picture is here. Its `rhizoid.graph.toml` stays the owner of which pin follows what.
