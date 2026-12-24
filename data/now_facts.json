@@ -1,0 +1,137 @@
+{"thing":"arch-repository","what":"landed","count":1,"says":"stop serving osctrl: osctrl serves its own [osctrl] repository now","day":"2026-12-22"}
+{"thing":"argenv","what":"doing","count":0,"says":null,"day":null}
+{"thing":"argenv","what":"unnamed","count":1,"says":"argenv's owner, through the Top","day":null}
+{"thing":"argenv","what":"next","count":2,"says":"argenv: each need a program declares says how it acts on its state - read or write, rate, how fresh, how long it may wait - so every actor on one state is seen ...","day":null}
+{"thing":"argenv","what":"landed","count":1,"says":"an argenv command given more than it takes exits 2","day":"2026-12-20"}
+{"thing":"contributing-jmpsec-osctrl","what":"doing","count":0,"says":null,"day":null}
+{"thing":"contributing-jmpsec-osctrl","what":"next","count":1,"says":null,"day":null}
+{"thing":"contributing-jmpsec-osctrl","what":"landed","count":1,"says":"lab-integrity-schedule moved here from linux-phone-oco/docs, osctrl's records home","day":"2026-12-23"}
+{"thing":"contributing-kunzisoft-keepassdx","what":"doing","count":0,"says":null,"day":null}
+{"thing":"contributing-kunzisoft-keepassdx","what":"unnamed","count":1,"says":"comment-watch's daily reports (07:00, read-only gh)","day":null}
+{"thing":"contributing-kunzisoft-keepassdx","what":"next","count":0,"says":null,"day":null}
+{"thing":"device-template","what":"doing","count":0,"says":null,"day":null}
+{"thing":"device-template","what":"unnamed","count":1,"says":"surya's layout steps S1 and S2 landed","day":null}
+{"thing":"device-template","what":"next","count":3,"says":"The template's README describes a lab as walleye's is now: osfact, parts, a kernel list","day":null}
+{"thing":"device-template","what":"landed","count":1,"says":"ideal-knowledge-base 0.45.4","day":"2026-12-24"}
+{"thing":"google-walleye-lab","what":"doing","count":7,"says":"proven/6 is proven/5 plus the modem: topic/walleye-modem and topic/htc-radio-smem, parts/modem.toml, a boot-time service that sets it online","day":null}
+{"thing":"google-walleye-lab","what":"unnamed","count":52,"says":"lab-tools item lab-built-programs-into-an-alpine-root (rank 3): osfact puts no lab-built program into an Alpine root, so walleye's rmtfs (fsg_oem), tqftpserv, ...","day":null}
+{"thing":"google-walleye-lab","what":"next","count":59,"says":"walleye's unpinned host packs can name an image with a lease whose root sum is not declared","day":null}
+{"thing":"google-walleye-lab","what":"landed","count":1,"says":"the unread images are out, the two still read named","day":"2026-12-24"}
+{"thing":"ideal-agent","what":"doing","count":3,"says":"Each producer publishes the schema of its format and its files name it","day":null}
+{"thing":"ideal-agent","what":"unnamed","count":16,"says":"each producer's owner, messages from the Top","day":null}
+{"thing":"ideal-agent","what":"next","count":19,"says":"orchestrate-agents and keep-a-shared-resource: the next step starts in the turn a report is read back; archiving after; a turn's end waited on with ...","day":null}
+{"thing":"ideal-agent","what":"landed","count":1,"says":"rebases once itself when main moves under the merge; land --version","day":"2026-12-24"}
+{"thing":"ideal-knowledge-base","what":"doing","count":1,"says":"a base may live in a folder: base = \"knowledge-base\" in the root idealkb.toml; tools find it from there","day":null}
+{"thing":"ideal-knowledge-base","what":"unnamed","count":2,"says":"the owner of grenudi/ideal-knowledge-base (a message from the Top; read-only here)","day":null}
+{"thing":"ideal-knowledge-base","what":"next","count":11,"says":"A thing's kind and its eleven answers as rows: ikb thing, ikb answer, a query for what is left unanswered","day":null}
+{"thing":"ideal-knowledge-base","what":"landed","count":1,"says":"a removal in generic names one path, and every path is checked","day":"2026-12-24"}
+{"thing":"ideal-project-playbook","what":"doing","count":0,"says":null,"day":null}
+{"thing":"ideal-project-playbook","what":"waits","count":0,"says":null,"day":null}
+{"thing":"ideal-project-playbook","what":"next","count":8,"says":"Port the guard kit to Go","day":null}
+{"thing":"ideal-project-playbook","what":"landed","count":1,"says":"ideal-knowledge-base 0.45.4","day":"2026-12-24"}
+{"thing":"ikb","what":"doing","count":0,"says":null,"day":null}
+{"thing":"ikb","what":"waits","count":0,"says":null,"day":null}
+{"thing":"ikb","what":"elsewhere","count":1,"says":"tad-engine","day":null}
+{"thing":"ikb","what":"next","count":11,"says":"Hardware as a generic idealkb part, if a second domain keeps lab hardware","day":null}
+{"thing":"ikb","what":"landed","count":1,"says":"a record that only updates refuses an empty value, naming how to clear a field","day":"2026-12-24"}
+{"thing":"kernel-names-spelled-out","what":"doing","count":0,"says":null,"day":null}
+{"thing":"kernel-names-spelled-out","what":"waits","count":0,"says":null,"day":null}
+{"thing":"kernel-names-spelled-out","what":"next","count":2,"says":"A reader measure where the names carry the meaning: questions on what the driver's own fields, parameters and locals hold, and a seeded defect to find, ten ...","day":null}
+{"thing":"lab-agent","what":"doing","count":1,"says":"lab-agent retires 6: root for devlab and setup without lab-agent","day":null}
+{"thing":"lab-agent","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lab-agent","what":"next","count":1,"says":"lab-agent retires 7: linux-phone-oco briefs and docs stop naming lab-agent guide and runs","day":null}
+{"thing":"land","what":"doing","count":1,"says":"land releases a release-plz repository on the lab machine: release-plz release-pr, the release PR landed like any change, then release-plz release","day":null}
+{"thing":"land","what":"unnamed","count":2,"says":null,"day":null}
+{"thing":"land","what":"next","count":3,"says":"Name how a change lands in a local-only repository (no remote)","day":null}
+{"thing":"land","what":"landed","count":1,"says":"rebases once itself when main moves under the merge; land --version","day":"2026-12-24"}
+{"thing":"linux-phone-docs","what":"doing","count":19,"says":"lpoco-root-finder: a static program an image runs before it enters a root says whether the partition of a name holds a root of ours, reading only","day":null}
+{"thing":"linux-phone-docs","what":"waits","count":1,"says":"until there are two or more labs (the author, 2026-11-24: turn-2026-11-24-image-cache-waits-two-labs)","day":"2026-11-23"}
+{"thing":"linux-phone-docs","what":"money","count":1,"says":null,"day":null}
+{"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
+{"thing":"linux-phone-docs","what":"next","count":95,"says":"A small arm64 program makes the boot image on the phone after a kernel install, by osfact's boot format, where the script cannot","day":null}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"item a-units-own-values-stand-in-a-private-file, the Top's word","day":"2026-12-24"}
+{"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
+{"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
+{"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
+{"thing":"lpoco","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco","what":"next","count":2,"says":"lpoco chip check: a library step that tells a chip is present and bound on any board, from its chips row (identify) and the board's device.toml","day":null}
+{"thing":"lpoco","what":"landed","count":1,"says":"osfact's device side moves to image-install; osfact makes images only","day":"2026-12-23"}
+{"thing":"lpoco-attended","what":"doing","count":0,"says":null,"day":null}
+{"thing":"lpoco-attended","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco-attended","what":"elsewhere","count":1,"says":"google-walleye-lab walleye-touch-composed-guided-run passing","day":null}
+{"thing":"lpoco-attended","what":"next","count":0,"says":null,"day":null}
+{"thing":"lpoco-attended","what":"landed","count":1,"says":"lpoco-manifest 0.71.2 -> 0.71.3","day":"2026-12-24"}
+{"thing":"lpoco-bringup","what":"doing","count":0,"says":null,"day":null}
+{"thing":"lpoco-bringup","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco-bringup","what":"elsewhere","count":1,"says":"grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check","day":null}
+{"thing":"lpoco-bringup","what":"next","count":2,"says":"lpoco bringup kernel assemble makes no new proven tag when the assembled tree equals the newest tag's (a known-good mark is not a new recipe)","day":null}
+{"thing":"lpoco-bringup","what":"landed","count":1,"says":"command output that is kept or passed on is never made text lossily","day":"2026-12-24"}
+{"thing":"lpoco-ffs-acm","what":"landed","count":1,"says":"restart2 released as a static aarch64 binary with its sha256","day":"2026-12-23"}
+{"thing":"lpoco-health","what":"doing","count":1,"says":"lpoco-health: the one health suite on the phone, with switches and run-time detection","day":null}
+{"thing":"lpoco-health","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco-health","what":"next","count":2,"says":"lpoco-health: each report says what its clock rests on - measured, with source and when, or the floor","day":null}
+{"thing":"lpoco-health","what":"landed","count":1,"says":"command output that is kept or passed on is never made text lossily","day":"2026-12-24"}
+{"thing":"lpoco-host","what":"doing","count":4,"says":"lpoco-lease-petter's fall-back is a choice: a plain restart (the default) or the bootloader","day":null}
+{"thing":"lpoco-host","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco-host","what":"elsewhere","count":2,"says":"folded into host-timers-replace-cron (its [pause] record); closes when that lands","day":null}
+{"thing":"lpoco-host","what":"next","count":14,"says":"devlab gather writes health reports to the lab machine's state and files its rows from there; lpoco host check reads them there","day":null}
+{"thing":"lpoco-host","what":"landed","count":1,"says":"command output that is kept or passed on is never made text lossily","day":"2026-12-24"}
+{"thing":"lpoco-lab","what":"doing","count":0,"says":null,"day":null}
+{"thing":"lpoco-lab","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco-lab","what":"next","count":3,"says":null,"day":null}
+{"thing":"lpoco-lab","what":"landed","count":1,"says":"command output that is kept or passed on is never made text lossily","day":"2026-12-24"}
+{"thing":"lpoco-layer","what":"doing","count":0,"says":null,"day":null}
+{"thing":"lpoco-layer","what":"waits","count":0,"says":null,"day":null}
+{"thing":"lpoco-layer","what":"next","count":1,"says":"lpoco layer packs DEVICE-health: the phone's own checks and health.env as a conffile, the timer enabled the family's way; suite put installs packages only","day":null}
+{"thing":"lpoco-layer","what":"landed","count":1,"says":"pack a device's boot image as its [boot] declares it, and say what a run leaves out","day":"2026-12-23"}
+{"thing":"lpoco-manifest","what":"landed","count":1,"says":"the init hands the phone over to a full root","day":"2026-12-23"}
+{"thing":"one-overview","what":"doing","count":4,"says":"The overview shows where each place stands now, read and drawn by itself","day":null}
+{"thing":"one-overview","what":"waits","count":1,"says":"the author, when he takes the talk up again","day":"2026-12-24"}
+{"thing":"one-overview","what":"direction","count":1,"says":null,"day":null}
+{"thing":"one-overview","what":"unnamed","count":2,"says":"a second base that wants it","day":null}
+{"thing":"one-overview","what":"elsewhere","count":2,"says":"a way for a base to say it","day":null}
+{"thing":"one-overview","what":"next","count":14,"says":"The map says that ideal-knowledge-base brings ikb to every base","day":null}
+{"thing":"one-overview","what":"landed","count":1,"says":"each place's now - what moves, what waits and on whom, read and drawn by itself","day":"2026-12-24"}
+{"thing":"one-research","what":"doing","count":2,"says":"Round 3 toward buttery smooth: under our real builds (docker, cargo), which universal setup keeps a game's worst frames closest to its own","day":null}
+{"thing":"one-research","what":"unnamed","count":21,"says":null,"day":null}
+{"thing":"one-research","what":"next","count":33,"says":"tad-engine and ikb: every change to a row is kept as a change row - which row, who made it (the session's name), when, and why in the writer's words - so the ...","day":null}
+{"thing":"one-research","what":"landed","count":1,"says":"ideal-knowledge-base 0.45.4","day":"2026-12-24"}
+{"thing":"osfact","what":"doing","count":3,"says":"osfact: a part's [[file]] names the program that reads it (reads_by, a neutral package), and check refuses a file whose reader the distribution does not install","day":null}
+{"thing":"osfact","what":"waits","count":1,"says":"a second user outside linux-phone-oco, a device that is not a phone, or the author's word","day":"2026-11-27"}
+{"thing":"osfact","what":"direction","count":1,"says":null,"day":null}
+{"thing":"osfact","what":"elsewhere","count":5,"says":null,"day":null}
+{"thing":"osfact","what":"next","count":12,"says":"osfact: a part places a symbolic link in the root, as its ramdisk already can","day":null}
+{"thing":"osfact","what":"landed","count":1,"says":"command output that is kept or passed on is never made text lossily","day":"2026-12-24"}
+{"thing":"rhizoid","what":"doing","count":0,"says":null,"day":null}
+{"thing":"rhizoid","what":"waits","count":0,"says":null,"day":null}
+{"thing":"rhizoid","what":"elsewhere","count":1,"says":"rhizoid's lane (git-rhizoid/rhizoid, the rhizoid coordinator): assemble is rhizoid's, not a lab-tools builder's","day":null}
+{"thing":"rhizoid","what":"next","count":1,"says":"rhizoid status reads idealkb.toml own and why: declared own files are not moved by hand; docs declares its own","day":null}
+{"thing":"rhizoid","what":"landed","count":1,"says":"a pin failing the same way again is held, not a failed round","day":"2026-12-24"}
+{"thing":"rhizoid-log","what":"landed","count":1,"says":"follows-idealkb-0454 done in rhizoid v0.5.5; remove-line escape filed","day":"2026-12-24"}
+{"thing":"rust-analyzer","what":"doing","count":0,"says":null,"day":null}
+{"thing":"rust-analyzer","what":"unnamed","count":2,"says":"rust-ide-one's item bridge-misses-edits-outside-workspace (grenudi/rust-ide-one#54): the bridge for this crate does not see an edit on disk to a file outside ...","day":null}
+{"thing":"rust-analyzer","what":"next","count":0,"says":null,"day":null}
+{"thing":"rust-ide-one","what":"doing","count":7,"says":"The language server answers references in a fresh worktree and sees every crate of a lab, procedures/*.rs included","day":null}
+{"thing":"rust-ide-one","what":"unnamed","count":11,"says":"a logged-in Claude Code session with the plugin installed (the author's or the Top's go) for the model-driven run of the LSP tool and the bridge","day":null}
+{"thing":"rust-ide-one","what":"next","count":25,"says":"In ideal-agent: orchestrate-agents starts a builder as its project's thread where a warm Zed exists; the start and the guard reach a thread; a thread's report ...","day":null}
+{"thing":"rust-ide-one","what":"landed","count":1,"says":"mcp-language-server 0.1.1-4 gives no warning about settings rust-analyzer applies","day":"2026-12-24"}
+{"thing":"rust-lowering-chains-lensed","what":"doing","count":0,"says":null,"day":null}
+{"thing":"rust-lowering-chains-lensed","what":"unnamed","count":2,"says":"one-research lens-host-takes-the-tree (a fork of rust-analyzer's base-db), blocked by lens-tree-asked-upstream: the author's go to ask upstream","day":null}
+{"thing":"rust-lowering-chains-lensed","what":"next","count":0,"says":null,"day":null}
+{"thing":"software-engineering-canon","what":"doing","count":0,"says":null,"day":null}
+{"thing":"software-engineering-canon","what":"waits","count":0,"says":null,"day":null}
+{"thing":"software-engineering-canon","what":"next","count":9,"says":"Grow the canon past its initial seed","day":null}
+{"thing":"software-engineering-canon","what":"landed","count":1,"says":"ideal-knowledge-base 0.45.4","day":"2026-12-24"}
+{"thing":"surya-lab","what":"doing","count":4,"says":"The modem seen in the Debian root, without a SIM","day":null}
+{"thing":"surya-lab","what":"waits","count":3,"says":"one moment of the author's hands, for three things together: the SIM in, a cable in the headphone jack, a hand over the top of the phone","day":"2026-11-04"}
+{"thing":"surya-lab","what":"hands","count":3,"says":null,"day":null}
+{"thing":"surya-lab","what":"elsewhere","count":5,"says":"lab-tools' shared parts no-storage, words-to-the-kernel-log and usb-access's shape (one-flow design, piece 9)","day":null}
+{"thing":"surya-lab","what":"next","count":15,"says":"The root start's refusal at a nice value above 0 has no test of its own","day":null}
+{"thing":"surya-lab","what":"landed","count":1,"says":"the image names proven/1's tag, so it can be published","day":"2026-12-24"}
+{"thing":"tad","what":"doing","count":0,"says":null,"day":null}
+{"thing":"tad","what":"unnamed","count":1,"says":"ikb's owner asks tad-engine's lane (carried by ikb's docs-pages-rendered-in-ci); the Top routes","day":null}
+{"thing":"tad","what":"next","count":1,"says":"tad q prints compact rows when not at a terminal","day":null}
+{"thing":"tad","what":"landed","count":1,"says":"the rows of a table have one reader and one writer; files are written whole","day":"2026-12-20"}
+{"thing":"tad-dbgate","what":"doing","count":0,"says":null,"day":null}
+{"thing":"tad-dbgate","what":"next","count":1,"says":"tad-dbgate open PATH: export, start DbGate with the connection, open Firefox","day":null}
+{"thing":"tad-dbgate","what":"landed","count":1,"says":null,"day":"2026-12-20"}
