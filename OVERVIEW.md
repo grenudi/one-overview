@@ -26,7 +26,7 @@ flowchart LR
   desk -->|2| base
   desk -->|2| git
   git -->|3| base
-  git -->|1| data
+  git -->|2| data
   others -->|2| data
   others -.->|records 2| data
   phones -->|4| agents

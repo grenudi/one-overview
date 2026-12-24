@@ -13,6 +13,7 @@ Home: [ikb](https://github.com/grenudi/ideal-knowledge-base/tree/HEAD/ikb). In: 
 - ikb is built with [tad](thing-tad.md)
 - ikb runs [tad](thing-tad.md)
 - [rhizoid](thing-rhizoid.md) knows ikb
+- [rhizoid-log](thing-rhizoid-log.md) runs ikb
 - [tad](thing-tad.md) knows ikb
 
 [What the links mean](README.md#what-the-links-mean).

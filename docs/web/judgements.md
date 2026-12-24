@@ -16,13 +16,13 @@ Looked at 57 ties, found 1. How sure: against the principle as it is written. Th
 
 Dependencies point downward. In a circle there is no down: none of its things can be built, understood or released first. From the canon: [every-layer-is-a-top](https://github.com/creation-guidelines/software-engineering-canon/blob/main/docs/practices.md).
 
-Looked at 112 ties, found nothing. How sure: worth a look. The practice forbids it. How much harm it does is disputed: programs in circles failed twice as often in one large study, and in another circles harmed least of six signs.
+Looked at 113 ties, found nothing. How sure: worth a look. The practice forbids it. How much harm it does is disputed: programs in circles failed twice as often in one large study, and in another circles harmed least of six signs.
 
 ## One thing needed by two routes
 
 Every piece of knowledge has one authoritative home. A thing that is built into another and also started by it is there twice, at two versions. From the canon: [dry](https://github.com/creation-guidelines/software-engineering-canon/blob/main/docs/principles.md).
 
-Looked at 112 ties, found 3. How sure: worth a look. The principle does not speak of versions; this is our reading of it. Two routes to one and the same release would do no harm.
+Looked at 113 ties, found 3. How sure: worth a look. The principle does not speak of versions; this is our reading of it. Two routes to one and the same release would do no harm.
 
 - **google-walleye-lab needs osfact in two ways: it is built with it and it runs it.** What would settle it: Are both the same release? If they can differ, one route is enough. *New: nobody has said how it stands.*
 
@@ -37,13 +37,13 @@ The layout "flat" draws a web so that no two links cross. Where that cannot be, 
 | Picture | Links | Cannot be drawn without crossing |
 | --- | --- | --- |
 | the groups | 24 | 1 |
-| everything | 174 | 40 or fewer, at least 7 |
+| everything | 175 | 43 or fewer, at least 7 |
 | Linux on phones | 101 | 28 or fewer, at least 6 |
 | Linux on the desk | 8 | 0 |
 | Editing Rust | 10 | 0 |
-| How agents work | 42 | 3 |
-| Git and packages | 25 | 0 |
-| Data and knowledge | 66 | 0 |
+| How agents work | 43 | 3 |
+| Git and packages | 26 | 0 |
+| Data and knowledge | 67 | 0 |
 | Foundations | 29 | 0 |
 | Research and ideas | 5 | 0 |
 | Work for other projects | 6 | 0 |

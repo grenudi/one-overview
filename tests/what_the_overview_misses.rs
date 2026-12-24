@@ -3,8 +3,18 @@
 use std::collections::BTreeSet;
 
 use overview::base::{Account, Base, Relation, Resting, Seen, Thing};
-use overview::github::{Home, Repository, World};
+use overview::github::{Home, Repository, World, says_something};
 use overview::{findings, homes};
+
+#[test]
+fn a_crate_of_research_of_a_test_or_of_the_repositorys_own_checks_is_not_read() {
+    for read in ["Cargo.toml", "saw/Cargo.toml", ".github/workflows/r.yml", "bin/install-saw.sh", "consumers"] {
+        assert!(says_something(read), "{read}");
+    }
+    for aside in ["research/try/Cargo.toml", "saw/tests/a/Cargo.toml", ".github/land-check/Cargo.toml", "saw/consumers"] {
+        assert!(!says_something(aside), "{aside}");
+    }
+}
 
 fn thing(id: &str, repo: &str, path: Option<&str>) -> Thing {
     Thing { id: id.into(), repo: repo.into(), path: path.map(Into::into), line: None }
