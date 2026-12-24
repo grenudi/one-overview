@@ -15,6 +15,6 @@ These lie here too:
 
 | Thing | What it is for | Sort | Closer |
 | --- | --- | --- | --- |
-| [land](https://github.com/grenudi/ideal-agent/tree/HEAD/src/land.rs) | Brings a branch to main: runs every check, refuses when one fails, merges, and reads main back | tool | [its ties](thing-land.md) |
+| [land](https://github.com/grenudi/ideal-agent/tree/HEAD/crates/land) | The current branch to main, read back: what cannot land refused before a push, checked by GitHub or here on the merged tree, released - with the check that a data file names its schema | tool | [its ties](thing-land.md) |
 
 Made from the rows by `make web-pages`; change those, not this page. [How it works](../../DESIGN.md)

@@ -9,7 +9,9 @@ Home: [rust-ide-one](https://github.com/grenudi/rust-ide-one). In: [Editing Rust
 ![rust-ide-one with all its ties](pictures/thing-rust-ide-one.svg)
 
 - [arch-repository](thing-arch-repository.md) ships rust-ide-one
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows rust-ide-one
 - rust-ide-one is built with [argenv](thing-argenv.md)
+- rust-ide-one runs [tad](thing-tad.md)
 - rust-ide-one calls the workflows of [conveyor](thing-conveyor.md)
 - rust-ide-one ships [zed](thing-zed.md)
 - rust-ide-one keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)

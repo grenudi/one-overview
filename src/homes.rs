@@ -1,6 +1,6 @@
 //! What the homes say of their things, read from the files whose formats they declare: a Cargo.toml (its line, what it is
-//! built with), a workflow (whose workflows it calls), idealkb.toml (what a base follows), packaging/conveyor.toml (which
-//! packages a repository serves), and GitHub's own description, website and fork parent. Pure: texts in, rows out.
+//! built with), a workflow (whose workflows it calls), a script that installs a program at a pinned release (what it runs),
+//! a few files at the root (`AT_THE_ROOT`), and GitHub's own description, website and fork parent. Pure: texts in, rows out.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -10,7 +10,7 @@ use serde_norway::Value as Yaml;
 use toml::{Table, Value as Toml};
 
 use crate::base::{Base, Relation, Seen, SeenRelation, SeenResting, SeenThing, Thing};
-use crate::github::{Home, World};
+use crate::github::{Home, World, installs};
 
 /// What an idealkb.toml follows when it names no source: the older pin files, whose format has only this one.
 const IDEALKB: &str = "grenudi/ideal-knowledge-base";
@@ -86,18 +86,22 @@ impl Owners<'_> {
         part.map(|thing| thing.id.as_str()).or_else(|| self.of_repository(repo))
     }
 
+    fn is_in(&self, id: &str, repo: &str) -> bool {
+        self.things.iter().any(|thing| thing.id == id && thing.repo == repo)
+    }
+
     fn of_repository(&self, repo: &str) -> Option<&str> {
         self.things.iter().find(|thing| thing.repo == repo && thing.path.is_none()).map(|thing| thing.id.as_str())
     }
 }
 
 fn relations(owners: &Owners, world: &World) -> Result<Vec<SeenRelation>> {
-    let crates = crates_by_name(owners, world)?;
+    let names = Names { owners, crates: crates_by_name(owners, world)?, world };
     let mut found = BTreeMap::new();
     for (repo, home) in &world.homes {
         for (file, text) in &home.texts {
             let Some(from) = owners.of_file(repo, file) else { continue };
-            for (kind, to) in stated(repo, file, text, owners, &crates)? {
+            for (kind, to) in names.stated(repo, file, text)? {
                 if to != from {
                     let relation = SeenRelation { from: from.to_owned(), kind, to, read_from: format!("{repo}: {file}") };
                     found.entry((relation.from.clone(), kind, relation.to.clone())).or_insert(relation);
@@ -105,7 +109,8 @@ fn relations(owners: &Owners, world: &World) -> Result<Vec<SeenRelation>> {
             }
         }
     }
-    for relation in owners.things.iter().filter_map(|thing| crate_it_is_part_of(thing, owners, world)) {
+    let parts = owners.things.iter().filter_map(|thing| crate_it_is_part_of(thing, owners, world));
+    for relation in parts.chain(names.released_together()?) {
         found.entry((relation.from.clone(), relation.kind, relation.to.clone())).or_insert(relation);
     }
     Ok(found.into_values().collect())
@@ -123,39 +128,163 @@ fn crate_it_is_part_of(thing: &Thing, owners: &Owners, world: &World) -> Option<
     Some(SeenRelation { from: thing.id.clone(), kind: Relation::BuiltWith, to: whole.to_owned(), read_from })
 }
 
-/// The relations one file states, by the format its name says it has.
-fn stated(
-    repo: &str,
-    file: &str,
-    text: &str,
-    owners: &Owners,
-    crates: &BTreeMap<String, String>,
-) -> Result<BTreeSet<(Relation, String)>> {
-    let whole = |repo: &str| owners.of_repository(repo).map(str::to_owned);
-    if file.starts_with(".github/workflows/") {
-        let workflow: Yaml = serde_norway::from_str(text).with_context(|| format!("{repo}: {file}"))?;
-        return Ok(uses(&workflow).iter().filter_map(|repo| whole(repo)).map(|to| (Relation::CallsWorkflows, to)).collect());
+/// What the names in a file stand for: a crate, a repository, a release's tag.
+struct Names<'world> {
+    owners: &'world Owners<'world>,
+    /// The thing each crate belongs to.
+    crates: BTreeMap<String, String>,
+    world: &'world World,
+}
+
+impl Names<'_> {
+    fn whole(&self, repo: &str) -> Option<String> {
+        self.owners.of_repository(repo).map(str::to_owned)
     }
-    let table = parsed(text, repo, file)?;
-    Ok(match file {
-        "idealkb.toml" => {
-            let source = table.get("source").and_then(Toml::as_str).unwrap_or(IDEALKB);
-            whole(source).map(|to| (Relation::Follows, to)).into_iter().collect()
+
+    /// The relations one file states, by the format its name says it has.
+    fn stated(&self, repo: &str, file: &str, text: &str) -> Result<BTreeSet<(Relation, String)>> {
+        if file.starts_with(".github/workflows/") {
+            let workflow: Yaml = serde_norway::from_str(text).with_context(|| format!("{repo}: {file}"))?;
+            let called = uses(&workflow);
+            return Ok(called.iter().filter_map(|repo| self.whole(repo)).map(|to| (Relation::CallsWorkflows, to)).collect());
         }
-        "packaging/conveyor.toml" => {
-            let taken = table.get("take").and_then(Toml::as_array).into_iter().flatten();
-            let projects = taken.filter_map(|take| take.get("project").and_then(Toml::as_str));
-            projects.filter_map(whole).map(|to| (Relation::Ships, to)).collect()
+        if installs(file) {
+            return Ok(self.installed(repo, file, text).into_iter().collect());
         }
-        _ => dependencies(&table)
+        match file {
+            "Makefile" => {
+                let built = entries(text).filter_map(|line| self.of_release(crate_installed(line)?));
+                return Ok(built.map(|to| (Relation::Runs, to)).collect());
+            }
+            "consumers" => {
+                let known = entries(text).filter_map(|repo| self.whole(repo));
+                return Ok(known.map(|to| (Relation::Knows, to)).collect());
+            }
+            // it speaks of files; `installed` asks it
+            "generic" => return Ok(BTreeSet::new()),
+            _ => {}
+        }
+        let table = parsed(text, repo, file)?;
+        Ok(match file {
+            // it speaks of several things of this home at once: `released_together`
+            "release-plz.toml" => BTreeSet::new(),
+            "idealkb.toml" | "devicebase.toml" => {
+                let source = source_of(file, &table).and_then(|source| self.whole(source));
+                source.map(|to| (Relation::Follows, to)).into_iter().collect()
+            }
+            "packaging/conveyor.toml" => {
+                let taken = table.get("take").and_then(Toml::as_array).into_iter().flatten();
+                let projects = taken.filter_map(|take| take.get("project").and_then(Toml::as_str));
+                projects.filter_map(|repo| self.whole(repo)).map(|to| (Relation::Ships, to)).collect()
+            }
+            _ => dependencies(&table)
+                .into_iter()
+                .filter_map(|dependency| {
+                    let by_repository = || dependency.repository.as_deref().and_then(|repo| self.whole(repo));
+                    self.crates.get(&dependency.name).cloned().or_else(by_repository)
+                })
+                .map(|to| (Relation::BuiltWith, to))
+                .collect(),
+        })
+    }
+
+    /// The thing a repository releases under this name, or the whole of it when the release has no name of its own.
+    fn of_release(&self, (repo, name): (&str, Option<&str>)) -> Option<String> {
+        match name {
+            Some(name) => self.crates.get(name).filter(|id| self.owners.is_in(id, repo)).cloned(),
+            None => self.whole(repo),
+        }
+    }
+
+    /// A home runs what its own script installs. A script that a source lays in every base that follows it is the source's:
+    /// the source ships the program, and its bases have it by following.
+    fn installed(&self, repo: &str, file: &str, text: &str) -> Option<(Relation, String)> {
+        let program = self.of_release(entries(text).find_map(release_taken)?)?;
+        let lays = |source: &str| {
+            let generic = self.world.homes.get(source).and_then(|home| home.texts.get("generic"));
+            generic.is_some_and(|list| entries(list).any(|laid| file == laid || file.ends_with(&format!("/{laid}"))))
+        };
+        if lays(repo) {
+            return Some((Relation::Ships, program));
+        }
+        (!self.sources(repo).iter().any(|source| lays(source))).then_some((Relation::Runs, program))
+    }
+
+    /// The repositories whose files a base takes, by its pin files. A pin that does not parse is an error where `stated`
+    /// reads it.
+    fn sources(&self, repo: &str) -> Vec<String> {
+        let Some(home) = self.world.homes.get(repo) else { return Vec::new() };
+        ["idealkb.toml", "devicebase.toml"]
             .into_iter()
-            .filter_map(|dependency| {
-                let by_repository = || dependency.repository.as_deref().and_then(whole);
-                crates.get(&dependency.name).cloned().or_else(by_repository)
-            })
-            .map(|to| (Relation::BuiltWith, to))
-            .collect(),
-    })
+            .filter_map(|file| Some((file, home.texts.get(file)?.parse::<Table>().ok()?)))
+            .filter_map(|(file, pin)| source_of(file, &pin).map(str::to_owned))
+            .collect()
+    }
+
+    /// The programs release-plz gives one version, each with the one their group is named for. A group named for no thing
+    /// of ours is a repository's own matter.
+    fn released_together(&self) -> Result<Vec<SeenRelation>> {
+        let mut found = Vec::new();
+        for (repo, home) in &self.world.homes {
+            let file = "release-plz.toml";
+            let Some(text) = home.texts.get(file) else { continue };
+            let table = parsed(text, repo, file)?;
+            for package in table.get("package").and_then(Toml::as_array).into_iter().flatten() {
+                let thing = |key: &str| package.get(key).and_then(Toml::as_str).and_then(|name| self.crates.get(name));
+                let (Some(from), Some(to)) = (thing("name"), thing("version_group")) else { continue };
+                if from != to {
+                    let read_from = format!("{repo}: {file}");
+                    found.push(SeenRelation { from: from.clone(), kind: Relation::ReleasedWith, to: to.clone(), read_from });
+                }
+            }
+        }
+        Ok(found)
+    }
+}
+
+/// The repository a pin file follows.
+fn source_of<'pin>(file: &str, pin: &'pin Table) -> Option<&'pin str> {
+    pin.get("source").and_then(Toml::as_str).or((file == "idealkb.toml").then_some(IDEALKB))
+}
+
+/// The entries of a plain list, one on a line, without its comments.
+fn entries(list: &str) -> impl Iterator<Item = &str> {
+    list.lines().map(str::trim).filter(|line| !line.is_empty() && !line.starts_with('#'))
+}
+
+/// The repository and the program's name in its tag (`ikb` of `ikb-v1.2.0`, none of `v1.2.0`) of the GitHub release a line
+/// of a script downloads. The address may be the default of a variable:
+/// `${BASE:-https://github.com/OWNER/NAME/releases/download}/ikb-v$version`.
+fn release_taken(line: &str) -> Option<(&str, Option<&str>)> {
+    let (_, address) = line.split_once("https://github.com/")?;
+    let (repo, rest) = address.split_once("/releases/download")?;
+    let tag = rest.trim_start_matches('}').strip_prefix('/')?;
+    Some((repo, tag.split('$').next()?.strip_suffix("-v")))
+}
+
+/// The repository and the crate of a line that has cargo build a program from GitHub:
+/// `cargo install --git https://github.com/OWNER/NAME --tag TAG CRATE`.
+fn crate_installed(line: &str) -> Option<(&str, Option<&str>)> {
+    let (_, options) = line.split_once("cargo install ")?;
+    let (_, address) = options.split_once("--git https://github.com/")?;
+    let mut words = address.split_whitespace();
+    Some((words.next()?, Some(words.next_back()?)))
+}
+
+/// The crates of a home that belong to no thing here, by their folder: nobody would be shown their ties.
+pub fn parts_on_no_page(base: &Base, world: &World) -> Vec<(String, String)> {
+    let owners = Owners { things: &base.things };
+    let is_crate = |text: &str| text.parse::<Table>().is_ok_and(|manifest| manifest.contains_key("package"));
+    let mut parts = Vec::new();
+    for (repo, home) in &world.homes {
+        for (file, text) in &home.texts {
+            let Some(folder) = file.strip_suffix("/Cargo.toml") else { continue };
+            if owners.of_file(repo, file).is_none() && is_crate(text) {
+                parts.push((repo.clone(), folder.to_owned()));
+            }
+        }
+    }
+    parts
 }
 
 fn crates_by_name(owners: &Owners, world: &World) -> Result<BTreeMap<String, String>> {

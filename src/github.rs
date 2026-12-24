@@ -127,12 +127,23 @@ fn read_home(repository: &Repository, drawn: bool) -> Result<Home> {
     Ok(Home { files, texts, fork_of: None })
 }
 
+/// The files read at a repository's root: what a base follows (its records, a phone's device layer), which packages a
+/// repository serves, which programs are released as one, which its checks install, and of a source, what it lays in its
+/// bases and who they are.
+const AT_THE_ROOT: [&str; 7] =
+    ["idealkb.toml", "devicebase.toml", "packaging/conveyor.toml", "release-plz.toml", "Makefile", "generic", "consumers"];
+
+/// Whether this is a script that installs one program at a pinned release, by the name all our homes give it.
+pub fn installs(path: &str) -> bool {
+    path.rsplit('/').next().is_some_and(|name| name.starts_with("install-") && name.ends_with(".sh"))
+}
+
 /// The files whose declared formats `homes` knows. A crate kept as research or as a test's fixture is not ours to list.
 fn says_something(path: &str) -> bool {
     let aside = ["research/", "tests/", "fixtures/"].iter().any(|dir| path.starts_with(dir) || path.contains(&format!("/{dir}")));
     let manifest = (path == "Cargo.toml" || path.ends_with("/Cargo.toml")) && !aside;
     let workflow = path.starts_with(".github/workflows/") && (path.ends_with(".yml") || path.ends_with(".yaml"));
-    manifest || workflow || path == "idealkb.toml" || path == "packaging/conveyor.toml"
+    manifest || workflow || (installs(path) && !aside) || AT_THE_ROOT.contains(&path)
 }
 
 fn public_repositories(account: &str) -> Result<Vec<Repository>> {

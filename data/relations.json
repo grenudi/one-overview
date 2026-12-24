@@ -5,8 +5,6 @@
 {"from":"lpoco-lab","kind":"runs","to":"land","why":"what a lab gathers is landed"}
 {"from":"lpoco-lab","kind":"runs","to":"tad","why":"what a lab gathers is checked"}
 {"from":"lpoco-host","kind":"runs","to":"land","why":"its timers land waiting releases"}
-{"from":"google-walleye-lab","kind":"runs","to":"osfact","why":"bin/install-osfact.sh; its images are made with it"}
-{"from":"google-walleye-lab","kind":"runs","to":"lpoco-bringup","why":"bin/install-bringup.sh; its land check calls it"}
 {"from":"google-walleye-lab","kind":"runs","to":"lpoco-lab","why":"reaches and checks the phone"}
 {"from":"google-walleye-lab","kind":"ships","to":"lpoco-health","why":"its images carry it to the phone"}
 {"from":"surya-lab","kind":"runs","to":"lpoco-lab","why":"reach, flash, test kernel, health"}
@@ -15,4 +13,18 @@
 {"from":"surya-lab","kind":"builds","to":"linux","why":"its kernel is built from this fork"}
 {"from":"rust-ide-one","kind":"ships","to":"zed","why":"its package zed-grenudi is built from this fork"}
 {"from":"ideal-agent","kind":"ships","to":"land","why":"one program and one version"}
-{"from":"ideal-knowledge-base","kind":"runs","to":"tad","why":"a base following it is a tad database"}
+{"from":"tad","kind":"knows","to":"ikb","why":"its pin mover reads the ikb pin of each base, bin/update-pins.sh"}
+{"from":"rhizoid","kind":"knows","to":"ikb","why":"it names ikb's install script to lay it at a base's root, rhizoid-core/src/follow.rs"}
+{"from":"rhizoid","kind":"knows","to":"tad","why":"it names tad's install script to lay it at a base's root, rhizoid-core/src/follow.rs"}
+{"from":"lpoco-host","kind":"knows","to":"lpoco-lab","why":"it sets up the watcher that runs lpoco-lab, host/src/watchers.rs"}
+{"from":"lpoco-lab","kind":"built-with","to":"lpoco-health","why":"the health suite's files are compiled in, devlab/src/suite.rs"}
+{"from":"lpoco-health","kind":"runs","to":"lpoco-host","why":"its build asks lpoco host which targets to build for, health/build.sh"}
+{"from":"lpoco-manifest","kind":"knows","to":"lpoco-health","why":"it writes the lines of the settings file that the health suite reads"}
+{"from":"device-template","kind":"runs","to":"lpoco-lab","why":"bin/check-device-toml.sh has two releases of it read device.toml"}
+{"from":"surya-lab","kind":"runs","to":"lpoco-bringup","why":"its packer makes the small image with the release device.toml names"}
+{"from":"surya-lab","kind":"runs","to":"image-install","why":"its procedures start a root with the release device.toml names"}
+{"from":"surya-lab","kind":"runs","to":"osfact","why":"its packer makes the root with the release device.toml names"}
+{"from":"surya-lab","kind":"ships","to":"lpoco-health","why":"its image carries the package to the phone"}
+{"from":"surya-lab","kind":"ships","to":"lpoco-lease-petter","why":"its small image carries it to the phone"}
+{"from":"google-walleye-lab","kind":"runs","to":"lpoco-layer","why":"its packer makes the device layer with the release device.toml names"}
+{"from":"lpoco-host","kind":"knows","to":"lpoco","why":"the list of the family it installs on a lab host is in its own code, host/src/family.rs"}

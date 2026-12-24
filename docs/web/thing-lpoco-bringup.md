@@ -13,7 +13,9 @@ Home: [lpoco-bringup](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/bri
 - lpoco-bringup is built with [argenv](thing-argenv.md)
 - lpoco-bringup is built with [lpoco-manifest](thing-lpoco-manifest.md)
 - lpoco-bringup is built with [osfact](thing-osfact.md)
+- lpoco-bringup is released with [lpoco](thing-lpoco.md)
 - [lpoco-lab](thing-lpoco-lab.md) runs lpoco-bringup
+- [surya-lab](thing-surya-lab.md) runs lpoco-bringup
 
 [What the links mean](README.md#what-the-links-mean).
 

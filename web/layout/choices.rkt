@@ -8,7 +8,7 @@
           [layouts (listof choice?)]
           [routers (listof choice?)]
           [struct view ([layout string?] [router string?] [scene scene?] [crossings exact-nonnegative-integer?]
-                        [unfit (listof relation?)])]
+                        [unfit (listof relation?)] [at-least exact-nonnegative-integer?])]
           [views-of (-> web? measure? (listof view?))]
           [picture-scene (-> web? measure? (or/c 'high 'wide) scene?)]))
 
@@ -29,7 +29,8 @@
         (choice "upright" "upright" "Each link has a line of its own, that nothing crosses." as-laid)))
 
 ;; unfit: the relations that cross others in a layout that lets none cross, because they cannot do else.
-(struct view (layout router scene crossings unfit) #:transparent)
+;; at-least: how many surely cannot.
+(struct view (layout router scene crossings unfit at-least) #:transparent)
 ;; A layout that brings its own runs is shown with these; the others with every way of running links that applies.
 (define (routers-for p) (filter (lambda (r) (eq? (laid? p) (eq? (choice-does r) as-laid))) routers))
 
@@ -42,7 +43,7 @@
               [runs (in-value ((choice-does router) p))]
               #:when (null? (misleading p runs)))
     (view (choice-id layout) (choice-id router) (compose-scene p runs sizes) (crossings p runs)
-          (if (laid? p) (laid-unfit p) '()))))
+          (if (laid? p) (laid-unfit p) '()) (if (laid? p) (laid-at-least p) 0))))
 
 ;; The one picture for a page that cannot switch: a web, for a high page or a wide one. Its links are curved, and in lanes
 ;; where a curve would run over a third thing.

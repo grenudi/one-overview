@@ -20,19 +20,24 @@ asks where something lives: `tad q what --name NAME`. Someone who wants one tool
 **What is kept here.** Only what no other place says: the group a thing is in and any second one it lies in too, its sort,
 whether it is active, and the few ties no file states, each with its reason. The one line about a thing is its home's own line.
 
-**The ties.** Six between our things, and one to others. What each says and means is a row (`relation_kinds`), shown on
+**The ties.** Eight between our things, and one to others. What each says and means is a row (`relation_kinds`), shown on
 [the web's page](docs/web/README.md#what-the-links-mean). A word is kept only if it is true of real cases: a repository does not
 "run" the conveyor, it calls its workflows.
 
 | Tie | Read from | Typed here |
 |---|---|---|
-| is built with | `Cargo.toml`; for a thing that is one Rust file, the crate around it | - |
+| is built with | `Cargo.toml`; for a thing that is one Rust file, the crate around it | files compiled in from another's folder |
 | builds | - | a phone's lab and its kernel |
-| runs | - | a program that starts another |
+| runs | a script `install-*.sh` that takes a pinned release; a `cargo install --git` in the `Makefile` | a program that starts another in any other way |
 | calls the workflows of | the workflows | - |
-| ships | the package repository's own list | what a bundle or an image carries |
-| keeps its records by | `idealkb.toml` | - |
+| ships | the package repository's own list; an install script that a source lays in its bases (`generic`) | what a bundle or an image carries |
+| keeps its records by | `idealkb.toml`, `devicebase.toml` | - |
+| is released with | one `version_group` in `release-plz.toml` | - |
+| knows | a source's list of its `consumers` | code that names another without needing it |
 | is a fork of | GitHub | - |
+
+What is read this way was counted at the homes first, and so was what cannot be: `tad q row --id ties-read-at-the-homes`. A program
+named in the middle of code is not looked for: most such words are something else.
 
 **The web, and its layers.** [`docs/web`](docs/web/README.md), and [the page to click](https://grenudi.github.io/one-overview/), show the same rows at three levels: the groups, one group with what
 it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each folder has one concern:
@@ -58,7 +63,8 @@ gliding from one layout into the next. The address after `#` names what is shown
 bundle, things that need each other in a circle, one thing needed by two routes. They are red in every picture, with their reasons.
 How each stands is a row (`ikb help known-finding`): right as it is, or to change and where that is tracked. A row whose finding is
 gone fails `make web`. Which sorts are tools and which ties are needs are rows too, so another web can be asked the same.
-The layout "flat" lets no links cross and marks in yellow the fewest that cannot do else. That is a weak sign and no finding:
+The layout "flat" lets no links cross and marks in yellow the fewest that cannot do else; where a picture is too thick
+for the fewest it takes few, and says how many surely must be. That is a weak sign and no finding:
 three programs on the same three libraries cannot be drawn flat, and are right to share (`tad q row --id crossings-and-design`).
 
 **Flows.** The page also shows two flows, marked as such: a package's way to its user and a phone's run, each from a wish to
@@ -75,8 +81,8 @@ what it leaves, where, and what was observed. That would be a second kind of dra
 here, what do you touch. A sixth in part: are you still true. The other five belong to the thing's own home: who answers for
 you, how do I ask you, where did you come from, who may change you, how do we know. Copied here, they would be second copies.
 
-**Fresh how.** Once a day `overview check` reads every public repository of our accounts. It fails when one is on no page, a home
-is renamed, archived or gone, a site gives no page, or a home says something else than it did. It sees only the accounts listed, only public things,
+**Fresh how.** Once a day `overview check` reads every public repository of our accounts. It fails when one is on no page, or a crate
+of a home that we show part by part, a home is renamed, archived or gone, a site gives no page, or a home says something else than it did. It sees only the accounts listed, only public things,
 and only ties a file states. A tie typed here is checked by nobody but its reader.
 
 ## Now

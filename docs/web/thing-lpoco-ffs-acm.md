@@ -9,6 +9,7 @@ Home: [lpoco-ffs-acm](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/ffs
 ![lpoco-ffs-acm with all its ties](pictures/thing-lpoco-ffs-acm.svg)
 
 - lpoco-ffs-acm is built with [argenv](thing-argenv.md)
+- lpoco-ffs-acm is released with [lpoco](thing-lpoco.md)
 
 [What the links mean](README.md#what-the-links-mean).
 

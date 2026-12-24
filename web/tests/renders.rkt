@@ -92,3 +92,12 @@
     (check-true (string-contains? picture (string-append "class=\"link " class "\"")))
     (check-true (string-contains? picture (string-append "class=\"link key " class "\"")))
     (check-true (string-contains? picture says))))
+
+(test-case "each kind of link has a look of its own, and a kind too many is refused"
+  (define (with-kinds n)
+    (define ids (for/list ([i (in-range n)]) (format "k~a" i)))
+    (drawn (make-web (for/list ([id (in-list ids)]) (kind id id id)) (list (a-thing "a") (a-thing "b") (a-thing "c"))
+                     (list (relation "a" "b" (list (tie "k0" 1))) (relation "b" "c" (list (tie (last ids) 1)))) '())))
+  (define looks (regexp-match* #px"stroke=\"(#[0-9a-f]+)\" stroke-dasharray=\"[^\"]*\"" (with-kinds 8)))
+  (check-equal? (length (remove-duplicates looks)) 2)
+  (check-exn #rx"more kinds of link than looks" (lambda () (with-kinds 9))))

@@ -38,4 +38,5 @@
                     ;; flat shows no groups: it is an instrument to pick up, not what a page opens with
                     'asked (equal? (view-layout v) "flat") 'crossings (view-crossings v)
                     'unfit (for/list ([r (in-list (web-relations shown))] [i (in-naturals)] #:when (member r (view-unfit v))) i)
+                    'atLeast (view-at-least v)
                     'places (scene->places (view-scene v))))))

@@ -8,6 +8,7 @@ Home: [logik-one](https://github.com/grenudi/logik-one). In: [Research and ideas
 
 ![logik-one with all its ties](pictures/thing-logik-one.svg)
 
+- logik-one runs [tad](thing-tad.md)
 - logik-one keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).

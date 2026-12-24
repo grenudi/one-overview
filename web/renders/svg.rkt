@@ -26,9 +26,13 @@
 (define (label-of t) (if (string=? (thing-note t) "") (thing-name t) (format "~a (~a)" (thing-name t) (thing-note t))))
 
 (define cluster-colours '("#2f81f7" "#d29922" "#db6d28" "#a371f7" "#3fb950" "#1f9e9e" "#8b949e" "#db61a2" "#f85149"))
-(define kind-colours '("#768390" "#a371f7" "#2f81f7" "#1f9e9e" "#db6d28" "#3fb950"))
-(define kind-dashes '("none" "14 4" "7 4" "9 3 2 3" "4 2" "2 4"))
+(define kind-colours '("#768390" "#a371f7" "#2f81f7" "#1f9e9e" "#db6d28" "#3fb950" "#9a6700" "#db61a2"))
+(define kind-dashes '("none" "14 4" "7 4" "9 3 2 3" "4 2" "2 4" "12 3" "1 5"))
 (define (nth-of choices all one) (list-ref choices (modulo (or (index-of all one) 0) (length choices))))
+;; Two kinds that look alike would say something untrue: a ninth needs a look of its own here.
+(define (own-look choices kinds k)
+  (when (> (length kinds) (length choices)) (raise-arguments-error 'scene->svg "more kinds of link than looks for them" "kinds" kinds))
+  (nth-of choices kinds k))
 
 (define style #<<CSS
 svg{font:13px system-ui,sans-serif}
@@ -72,7 +76,7 @@ CSS
   (define (kind-look k)
     (if (eq? k 'several)
         (look (string-append name "-to-several") "#57606a" "none")
-        (look (string-append name "-to-" k) (nth-of kind-colours kinds k) (nth-of kind-dashes kinds k))))
+        (look (string-append name "-to-" k) (own-look kind-colours kinds k) (own-look kind-dashes kinds k))))
   (define (relation-look r) (kind-look (if (null? (cdr (kinds-of r))) (car (kinds-of r)) 'several)))
   (xexpr->string
    `(svg ((xmlns "http://www.w3.org/2000/svg") (viewBox ,(numbers left top width height)) (width ,(number width)) (height ,(number height)) (role "img"))

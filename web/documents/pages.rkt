@@ -54,11 +54,11 @@
       (lambda () (of-the-web (string-append "group-" (cluster-id g)) (cluster-title g) (around-cluster w (cluster-id g)))))
     (for/list ([f (in-list flows)]) (lambda () (of-a-flow f))))))
 
-;; Of each picture of the web that can be drawn flat: how many links it has, and how many of them do not fit.
+;; Of each picture of the web that can be drawn flat: how many links it has, how many of them were left out, and how many surely must be.
 (define (flatness levels)
   (for*/list ([l (in-list levels)] #:when (equal? (level-group l) "The web")
               [v (in-value (findf (lambda (v) (equal? (hash-ref v 'layout) "flat")) (level-views l)))] #:when v)
-    (list (level-title l) (length (hash-ref (hash-ref v 'places) 'links)) (length (hash-ref v 'unfit)))))
+    (list (level-title l) (length (hash-ref (hash-ref v 'places) 'links)) (length (hash-ref v 'unfit)) (hash-ref v 'atLeast))))
 
 (define (lowered words) (string-append (string-downcase (substring words 0 1)) (substring words 1)))
 

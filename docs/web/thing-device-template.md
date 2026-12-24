@@ -8,7 +8,15 @@ Home: [device-template](https://github.com/linux-phone-oco/device-template). In:
 
 ![device-template with all its ties](pictures/thing-device-template.svg)
 
+- device-template runs [ideal-agent](thing-ideal-agent.md)
+- device-template runs [lpoco-lab](thing-lpoco-lab.md)
+- device-template runs [tad](thing-tad.md)
+- device-template runs [text-tidy](thing-text-tidy.md)
 - device-template keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+- device-template keeps its records by [linux-phone-docs](thing-linux-phone-docs.md)
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows device-template
+- [linux-phone-docs](thing-linux-phone-docs.md) knows device-template
+- [tad](thing-tad.md) knows device-template
 
 [What the links mean](README.md#what-the-links-mean).
 

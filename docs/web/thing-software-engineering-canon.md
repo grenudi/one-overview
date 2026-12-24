@@ -8,7 +8,10 @@ Home: [software-engineering-canon](https://github.com/creation-guidelines/softwa
 
 ![software-engineering-canon with all its ties](pictures/thing-software-engineering-canon.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows software-engineering-canon
+- software-engineering-canon runs [tad](thing-tad.md)
 - software-engineering-canon keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+- [tad](thing-tad.md) knows software-engineering-canon
 
 [What the links mean](README.md#what-the-links-mean).
 

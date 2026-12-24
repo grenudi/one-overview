@@ -8,9 +8,12 @@ Home: [ikb](https://github.com/grenudi/ideal-knowledge-base/tree/HEAD/ikb). In: 
 
 ![ikb with all its ties](pictures/thing-ikb.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) ships ikb
 - ikb is built with [argenv](thing-argenv.md)
 - ikb is built with [tad](thing-tad.md)
 - ikb runs [tad](thing-tad.md)
+- [rhizoid](thing-rhizoid.md) knows ikb
+- [tad](thing-tad.md) knows ikb
 
 [What the links mean](README.md#what-the-links-mean).
 

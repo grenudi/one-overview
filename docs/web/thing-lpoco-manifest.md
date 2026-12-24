@@ -14,7 +14,10 @@ Home: [lpoco-manifest](https://github.com/linux-phone-oco/lab-tools/tree/HEAD/ma
 - [lpoco-lab](thing-lpoco-lab.md) is built with lpoco-manifest
 - [lpoco-layer](thing-lpoco-layer.md) is built with lpoco-manifest
 - lpoco-manifest is built with [argenv](thing-argenv.md)
+- lpoco-manifest is built with [image-install](thing-image-install.md)
 - lpoco-manifest is built with [osfact](thing-osfact.md)
+- lpoco-manifest knows [lpoco-health](thing-lpoco-health.md)
+- [surya-lab](thing-surya-lab.md) is built with lpoco-manifest
 
 [What the links mean](README.md#what-the-links-mean).
 

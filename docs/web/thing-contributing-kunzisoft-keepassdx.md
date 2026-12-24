@@ -8,6 +8,7 @@ Home: [contributing-kunzisoft-keepassdx](https://github.com/grenudi/contributing
 
 ![contributing-kunzisoft-keepassdx with all its ties](pictures/thing-contributing-kunzisoft-keepassdx.svg)
 
+- contributing-kunzisoft-keepassdx runs [tad](thing-tad.md)
 - contributing-kunzisoft-keepassdx keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
 
 [What the links mean](README.md#what-the-links-mean).

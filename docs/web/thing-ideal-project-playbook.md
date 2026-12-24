@@ -8,7 +8,10 @@ Home: [ideal-project-playbook](https://github.com/creation-guidelines/ideal-proj
 
 ![ideal-project-playbook with all its ties](pictures/thing-ideal-project-playbook.svg)
 
+- [ideal-knowledge-base](thing-ideal-knowledge-base.md) knows ideal-project-playbook
+- ideal-project-playbook runs [tad](thing-tad.md)
 - ideal-project-playbook keeps its records by [ideal-knowledge-base](thing-ideal-knowledge-base.md)
+- [tad](thing-tad.md) knows ideal-project-playbook
 
 [What the links mean](README.md#what-the-links-mean).
 
