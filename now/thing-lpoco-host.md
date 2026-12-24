@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: devlab gather writes health reports to the lab machine's state and files its rows from there; lpoco host check reads them there (14 ready).
 
-Landed: 26 in the last day, 40 in the last week. The latest, on 2026-12-24: command output that is kept or passed on is never made text lossily.
+Landed: 22 in the last day, 40 in the last week. The latest, on 2026-12-24: command output that is kept or passed on is never made text lossily.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 03:50 UTC from linux-phone-oco/docs at 1a58de6; its commits. Older than a day, it is old.
+Read on 2026-12-24 at 07:12 UTC from linux-phone-oco/docs at 66df1a4; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-host.md).

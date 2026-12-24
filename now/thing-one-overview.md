@@ -1,6 +1,6 @@
 # one-overview now
 
-In progress: The overview shows where each place stands now, read and drawn by itself (and 3 more).
+In progress: The web judges the design it shows, by the canon's principles (and 2 more).
 
 Waits on the author: his word on direction for 1; the longest since 2026-12-24: the author, when he takes the talk up again.
 
@@ -10,10 +10,10 @@ Waits on the author: his word on direction for 1; the longest since 2026-12-24: 
 
 Next: The map says that ideal-knowledge-base brings ikb to every base (14 ready).
 
-Landed: 12 in the last day, 19 in the last week. The latest, on 2026-12-24: each place's now - what moves, what waits and on whom, read and drawn by itself.
+Landed: 9 in the last day, 21 in the last week. The latest, on 2026-12-24: ideal-knowledge-base 0.46.2.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 03:50 UTC from grenudi/one-overview at 3e48d83; its commits. Older than a day, it is old.
+Read on 2026-12-24 at 07:12 UTC from grenudi/one-overview at 63aa193; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-one-overview.md).

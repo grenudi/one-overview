@@ -1,6 +1,6 @@
 # What each place is doing now
 
-Read on 2026-12-24 at 03:50 UTC from what each base answers and from the commits. Older than a day, it is old.
+Read on 2026-12-24 at 07:12 UTC from what each base answers and from the commits. Older than a day, it is old.
 [See it in the picture](https://grenudi.github.io/one-overview/#now=1). [The map](https://github.com/grenudi/one-overview#readme).
 
 ## Waits on the author
@@ -12,13 +12,13 @@ Read on 2026-12-24 at 03:50 UTC from what each base answers and from the commits
 | [osfact](thing-osfact.md) | his word on direction for 1; the longest since 2026-11-27: a second user outside linux-phone-oco, a device that is not a phone, or the author's word. |
 | [one-overview](thing-one-overview.md) | his word on direction for 1; the longest since 2026-12-24: the author, when he takes the talk up again. |
 
-Something waits there and its base does not say on whom: [google-walleye-lab](thing-google-walleye-lab.md) (52), [one-research](thing-one-research.md) (21), [ideal-agent](thing-ideal-agent.md) (16), [rust-ide-one](thing-rust-ide-one.md) (11), [ideal-knowledge-base](thing-ideal-knowledge-base.md) (2), [land](thing-land.md) (2), [one-overview](thing-one-overview.md) (2), [rust-analyzer](thing-rust-analyzer.md) (2), [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md) (2), [argenv](thing-argenv.md) (1), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md) (1), [device-template](thing-device-template.md) (1), [tad](thing-tad.md) (1).
+Something waits there and its base does not say on whom: [google-walleye-lab](thing-google-walleye-lab.md) (52), [one-research](thing-one-research.md) (21), [ideal-agent](thing-ideal-agent.md) (17), [rust-ide-one](thing-rust-ide-one.md) (11), [ideal-knowledge-base](thing-ideal-knowledge-base.md) (2), [land](thing-land.md) (2), [one-overview](thing-one-overview.md) (2), [rust-analyzer](thing-rust-analyzer.md) (2), [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md) (2), [argenv](thing-argenv.md) (1), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md) (1), [device-template](thing-device-template.md) (1), [tad](thing-tad.md) (1).
 
 Of 34 places it is not known whether they wait on the author.
 
 ## Moved in the last day
 
-[google-walleye-lab](thing-google-walleye-lab.md), [linux-phone-docs](thing-linux-phone-docs.md), [surya-lab](thing-surya-lab.md), [ideal-knowledge-base](thing-ideal-knowledge-base.md), [osfact](thing-osfact.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-health](thing-lpoco-health.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco](thing-lpoco.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-host](thing-lpoco-host.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-tone](thing-lpoco-tone.md), [ideal-agent](thing-ideal-agent.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-attended](thing-lpoco-attended.md), [rhizoid-log](thing-rhizoid-log.md), [rhizoid](thing-rhizoid.md), [one-overview](thing-one-overview.md), [rust-ide-one](thing-rust-ide-one.md), [device-template](thing-device-template.md), [ikb](thing-ikb.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [land](thing-land.md), [one-research](thing-one-research.md), [software-engineering-canon](thing-software-engineering-canon.md), [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md).
+[google-walleye-lab](thing-google-walleye-lab.md), [linux-phone-docs](thing-linux-phone-docs.md), [surya-lab](thing-surya-lab.md), [ideal-knowledge-base](thing-ideal-knowledge-base.md), [osfact](thing-osfact.md), [lpoco-health](thing-lpoco-health.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-bringup](thing-lpoco-bringup.md), [ideal-agent](thing-ideal-agent.md), [lpoco](thing-lpoco.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-host](thing-lpoco-host.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-tone](thing-lpoco-tone.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-attended](thing-lpoco-attended.md), [rhizoid-log](thing-rhizoid-log.md), [rhizoid](thing-rhizoid.md), [one-overview](thing-one-overview.md), [rust-ide-one](thing-rust-ide-one.md), [device-template](thing-device-template.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [land](thing-land.md), [one-research](thing-one-research.md), [software-engineering-canon](thing-software-engineering-canon.md), [ikb](thing-ikb.md), [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md).
 
 ## Moved in the last week, not in the last day
 

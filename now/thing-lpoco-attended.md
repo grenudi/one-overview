@@ -12,6 +12,6 @@ Landed: 17 in the last day, 27 in the last week. The latest, on 2026-12-24: lpoc
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 03:50 UTC from linux-phone-oco/docs at 1a58de6; its commits. Older than a day, it is old.
+Read on 2026-12-24 at 07:12 UTC from linux-phone-oco/docs at 66df1a4; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-attended.md).
