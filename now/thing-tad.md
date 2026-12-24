@@ -10,6 +10,6 @@ Landed: 0 in the last day, 7 in the last week. The latest, on 2026-12-20: the ro
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 14:22 UTC from grenudi/ideal-knowledge-base at 1d2240a; grenudi/one-research at 2650f4c; its commits. Older than a day, it is old.
+Read on 2026-12-24 at 20:51 UTC from grenudi/ideal-knowledge-base at 598e1ed; grenudi/one-research at 29f343f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-tad.md).
