@@ -138,10 +138,11 @@ pub fn installs(path: &str) -> bool {
     path.rsplit('/').next().is_some_and(|name| name.starts_with("install-") && name.ends_with(".sh"))
 }
 
-/// The files whose declared formats `homes` knows. A crate kept as research or as a test's fixture is not ours to list.
-fn says_something(path: &str) -> bool {
+/// The files whose declared formats `homes` knows. A crate kept as research or as a test's fixture is not ours to list, nor is
+/// one under .github: that is a repository's own check.
+pub fn says_something(path: &str) -> bool {
     let aside = ["research/", "tests/", "fixtures/"].iter().any(|dir| path.starts_with(dir) || path.contains(&format!("/{dir}")));
-    let manifest = (path == "Cargo.toml" || path.ends_with("/Cargo.toml")) && !aside;
+    let manifest = (path == "Cargo.toml" || path.ends_with("/Cargo.toml")) && !aside && !path.starts_with(".github/");
     let workflow = path.starts_with(".github/workflows/") && (path.ends_with(".yml") || path.ends_with(".yaml"));
     manifest || workflow || (installs(path) && !aside) || AT_THE_ROOT.contains(&path)
 }

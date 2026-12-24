@@ -8,6 +8,7 @@ Home: [rhizoid-log](https://github.com/git-rhizoid/git-rhizoid.github.io). In: [
 
 ![rhizoid-log with all its ties](pictures/thing-rhizoid-log.svg)
 
+- rhizoid-log runs [ikb](thing-ikb.md)
 - rhizoid-log runs [tad](thing-tad.md)
 - [tad](thing-tad.md) knows rhizoid-log
 

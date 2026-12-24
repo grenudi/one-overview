@@ -108,6 +108,7 @@
 {"from":"osfact","kind":"built-with","to":"image-set","read_from":"linux-phone-oco/lab-tools: osfact/Cargo.toml","observed":"2026-12-24"}
 {"from":"rhizoid","kind":"built-with","to":"argenv","read_from":"git-rhizoid/rhizoid: crates/rhizoid-cli/Cargo.toml","observed":"2026-12-24"}
 {"from":"rhizoid","kind":"built-with","to":"schema-from-types","read_from":"git-rhizoid/rhizoid: crates/rhizoid-core/Cargo.toml","observed":"2026-12-24"}
+{"from":"rhizoid-log","kind":"runs","to":"ikb","read_from":"git-rhizoid/git-rhizoid.github.io: bin/install-ikb.sh","observed":"2026-12-24"}
 {"from":"rhizoid-log","kind":"runs","to":"tad","read_from":"git-rhizoid/git-rhizoid.github.io: bin/install-tad.sh","observed":"2026-12-24"}
 {"from":"rust-ide-one","kind":"built-with","to":"argenv","read_from":"grenudi/rust-ide-one: Cargo.toml","observed":"2026-12-24"}
 {"from":"rust-ide-one","kind":"runs","to":"tad","read_from":"grenudi/rust-ide-one: knowledge-base/bin/install-tad.sh","observed":"2026-12-24"}
