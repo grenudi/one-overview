@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: Hardware as a generic idealkb part, if a second domain keeps lab hardware (12 ready).
 
-Landed: 6 in the last day, 12 in the last week. The latest, on 2026-12-24: ikb tad-verbs reads the commands of a base and names a tad verb its tad lacks.
+Landed: 4 in the last day, 12 in the last week. The latest, on 2026-12-24: ikb tad-verbs reads the commands of a base and names a tad verb its tad lacks.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 01:49 UTC from grenudi/ideal-knowledge-base at 9177242; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 11:06 UTC from grenudi/ideal-knowledge-base at 9177242; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ikb.md).

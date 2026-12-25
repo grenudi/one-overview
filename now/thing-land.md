@@ -10,6 +10,6 @@ Landed: 5 in the last day, 5 in the last week. The latest, on 2026-12-24: a pass
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 01:49 UTC from grenudi/ideal-agent at 77166c4; linux-phone-oco/docs at 218f758; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 11:06 UTC from grenudi/ideal-agent at b89ba03; linux-phone-oco/docs at 64840f8; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-land.md).

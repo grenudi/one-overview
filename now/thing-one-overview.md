@@ -6,14 +6,14 @@ Waits on the author: his word on direction for 1; the longest since 2026-12-24: 
 
 2 more wait on something whose kind is not named: perhaps on the author.
 
-3 more wait on something else: a way for a base to say it.
+2 more wait on something else: a way for a base to say it.
 
 Next: A program says its sides when it is designed, and the rule is asked at every landing (9 ready).
 
-Landed: 13 in the last day, 29 in the last week. The latest, on 2026-12-25: ideal-knowledge-base 0.52.0.
+Landed: 9 in the last day, 31 in the last week. The latest, on 2026-12-25: gathered after the graph is read: the overview runs rhizoid.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 01:49 UTC from grenudi/one-overview at 76cafc3; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 11:06 UTC from grenudi/one-overview at 32d5fbe; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-one-overview.md).

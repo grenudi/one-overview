@@ -10,6 +10,6 @@ Nothing landed in the last week.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 01:49 UTC from grenudi/ideal-agent at 77166c4; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 11:06 UTC from grenudi/ideal-agent at b89ba03; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lab-agent.md).

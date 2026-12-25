@@ -6,12 +6,12 @@ Nothing that names it waits on the author.
 
 2 wait on something else: folded into host-timers-replace-cron (its \[pause\] record); closes when that lands.
 
-Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (16 ready).
+Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (17 ready).
 
-Landed: 7 in the last day, 46 in the last week. The latest, on 2026-12-24: gather keeps the phone's reports on the lab machine, never in a lab's repository.
+Landed: 7 in the last day, 49 in the last week. The latest, on 2026-12-24: gather keeps the phone's reports on the lab machine, never in a lab's repository.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 01:49 UTC from linux-phone-oco/docs at 218f758; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 11:06 UTC from linux-phone-oco/docs at 64840f8; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-host.md).
