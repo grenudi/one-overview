@@ -38,6 +38,7 @@ Home: [tad](https://github.com/creation-guidelines/tad-engine). In: [Data and kn
 - tad knows [ideal-project-playbook](thing-ideal-project-playbook.md)
 - tad knows [ikb](thing-ikb.md)
 - tad knows [linux-phone-docs](thing-linux-phone-docs.md)
+- tad knows [one-overview](thing-one-overview.md)
 - tad knows [rhizoid-log](thing-rhizoid-log.md)
 - tad knows [software-engineering-canon](thing-software-engineering-canon.md)
 - tad knows [surya-lab](thing-surya-lab.md)

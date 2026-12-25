@@ -10,6 +10,7 @@ Home: [rhizoid](https://github.com/git-rhizoid/rhizoid). In: [Git and packages](
 
 - [ideal-knowledge-base](thing-ideal-knowledge-base.md) runs rhizoid
 - [linux-phone-docs](thing-linux-phone-docs.md) runs rhizoid
+- [one-overview](thing-one-overview.md) runs rhizoid
 - rhizoid is built with [argenv](thing-argenv.md)
 - rhizoid is built with [schema-from-types](thing-schema-from-types.md)
 - rhizoid knows [ikb](thing-ikb.md)

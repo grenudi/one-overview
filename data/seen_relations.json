@@ -102,6 +102,7 @@
 {"from":"lpoco-tone","kind":"built-with","to":"argenv","read_from":"linux-phone-oco/lab-tools: tone/Cargo.toml","observed":"2026-12-25"}
 {"from":"lpoco-tone","kind":"released-with","to":"lpoco","read_from":"linux-phone-oco/lab-tools: release-plz.toml","observed":"2026-12-25"}
 {"from":"one-overview","kind":"built-with","to":"argenv","read_from":"grenudi/one-overview: Cargo.toml","observed":"2026-12-25"}
+{"from":"one-overview","kind":"runs","to":"rhizoid","read_from":"grenudi/one-overview: bin/install-rhizoid.sh","observed":"2026-12-25"}
 {"from":"one-overview","kind":"runs","to":"tad","read_from":"grenudi/one-overview: bin/install-tad.sh","observed":"2026-12-25"}
 {"from":"one-overview","kind":"follows","to":"ideal-knowledge-base","read_from":"grenudi/one-overview: idealkb.toml","observed":"2026-12-25"}
 {"from":"one-research","kind":"runs","to":"tad","read_from":"grenudi/one-research: bin/install-tad.sh","observed":"2026-12-25"}
@@ -141,6 +142,7 @@
 {"from":"tad","kind":"knows","to":"ideal-knowledge-base","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
 {"from":"tad","kind":"knows","to":"ideal-project-playbook","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
 {"from":"tad","kind":"knows","to":"linux-phone-docs","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
+{"from":"tad","kind":"knows","to":"one-overview","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
 {"from":"tad","kind":"knows","to":"rhizoid-log","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
 {"from":"tad","kind":"knows","to":"software-engineering-canon","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
 {"from":"tad","kind":"knows","to":"surya-lab","read_from":"creation-guidelines/tad-engine: consumers","observed":"2026-12-25"}
