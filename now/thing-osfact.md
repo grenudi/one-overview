@@ -8,10 +8,10 @@ Waits on the author: his word on direction for 1; the longest since 2026-11-27: 
 
 Next: osfact writes the short name of a root's set as its ext4 label, so a self-starting boot image enters only the root it was made for (15 ready).
 
-Landed: 16 in the last day, 64 in the last week. The latest, on 2026-12-25: a pack refuses two unproven changes and says its image's kernel.
+Landed: 14 in the last day, 64 in the last week. The latest, on 2026-12-25: a pack refuses two unproven changes and says its image's kernel.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 11:06 UTC from linux-phone-oco/docs at 64840f8; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 19:00 UTC from linux-phone-oco/docs at 0f14e1d; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-osfact.md).

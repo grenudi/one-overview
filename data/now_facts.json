@@ -13,10 +13,10 @@
 {"thing":"device-template","what":"waits","count":0,"says":null,"day":null}
 {"thing":"device-template","what":"next","count":1,"says":"template-drift's classified check runs in the template's CI; the labs' checks are graph-drift's (docs, daily)","day":null}
 {"thing":"device-template","what":"landed","count":1,"says":"ideal-knowledge-base 0.52.0","day":"2026-12-25"}
-{"thing":"google-walleye-lab","what":"doing","count":8,"says":"debian-3's first start from RAM: the modem on Debian, radio off, storage read-only (proven/8)","day":null}
-{"thing":"google-walleye-lab","what":"unnamed","count":52,"says":"the ramdisk's lease length: lpoco-bringup dhcp_lease = 43200 (lab-tools), then a proven step of its own after proven/8","day":null}
-{"thing":"google-walleye-lab","what":"next","count":62,"says":"walleye's unpinned host packs can name an image with a lease whose root sum is not declared","day":null}
-{"thing":"google-walleye-lab","what":"landed","count":1,"says":"go 2 for debian-3: readings that tell the modem crash's causes apart, one restart","day":"2026-12-25"}
+{"thing":"google-walleye-lab","what":"doing","count":8,"says":"proven/8's two short starts of debian-4, the modem on Debian with the qrtr fix","day":null}
+{"thing":"google-walleye-lab","what":"unnamed","count":53,"says":"the ramdisk's lease length: lpoco-bringup dhcp_lease = 43200 (lab-tools), then a proven step of its own after proven/8","day":null}
+{"thing":"google-walleye-lab","what":"next","count":63,"says":"walleye's unpinned host packs can name an image with a lease whose root sum is not declared","day":null}
+{"thing":"google-walleye-lab","what":"landed","count":1,"says":"go 6, a living start's modem storage before a dying start's second up","day":"2026-12-25"}
 {"thing":"idea-pins","what":"doing","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"waits","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"next","count":0,"says":null,"day":null}
@@ -59,8 +59,8 @@
 {"thing":"linux-phone-docs","what":"money","count":1,"says":null,"day":null}
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
-{"thing":"linux-phone-docs","what":"next","count":105,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"surya-word edges for the petter, osfact's library and lpoco-root-finder","day":"2026-12-25"}
+{"thing":"linux-phone-docs","what":"next","count":107,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"lab-tools install-run-saves-dmesg-before-way-back, on the Top's word","day":"2026-12-25"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
@@ -145,12 +145,12 @@
 {"thing":"software-engineering-canon","what":"waits","count":0,"says":null,"day":null}
 {"thing":"software-engineering-canon","what":"next","count":9,"says":"What asking the principles of real ties showed about the principles","day":null}
 {"thing":"software-engineering-canon","what":"landed","count":1,"says":"the site compared live, page by page: no anchor and no link gone","day":"2026-12-25"}
-{"thing":"surya-lab","what":"doing","count":6,"says":"A kernel whose touch driver does not read freed firmware, before the first write","day":null}
+{"thing":"surya-lab","what":"doing","count":5,"says":"surya runs Debian as its only system: where that stands","day":null}
 {"thing":"surya-lab","what":"waits","count":3,"says":"one moment of the author's hands, for three things together: the SIM in, a cable in the headphone jack, a hand over the top of the phone","day":"2026-11-04"}
 {"thing":"surya-lab","what":"hands","count":3,"says":null,"day":null}
 {"thing":"surya-lab","what":"elsewhere","count":5,"says":"lab-tools (health/suite/checks/base/96-composed-base.sh)","day":null}
-{"thing":"surya-lab","what":"next","count":18,"says":"The root start's refusal at a nice value above 0 has no test of its own","day":null}
-{"thing":"surya-lab","what":"landed","count":1,"says":"proven/3, the touch driver no longer reads freed firmware, as a candidate","day":"2026-12-25"}
+{"thing":"surya-lab","what":"next","count":20,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
+{"thing":"surya-lab","what":"landed","count":1,"says":"85369a0387bc is the proven root, the touch driver reads no freed firmware","day":"2026-12-25"}
 {"thing":"tad","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad","what":"unnamed","count":1,"says":"ikb's owner asks tad-engine's lane (carried by ikb's docs-pages-rendered-in-ci); the Top routes","day":null}
 {"thing":"tad","what":"next","count":1,"says":"tad q prints compact rows when not at a terminal","day":null}
