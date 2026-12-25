@@ -4,7 +4,7 @@
 
 **[Open it to zoom and click](https://grenudi.github.io/one-overview/)**
 
-58 things in 9 groups, as their homes described them on 2026-12-24.
+58 things in 9 groups, as their homes described them on 2026-12-25.
 
 ```mermaid
 flowchart LR
@@ -21,6 +21,7 @@ flowchart LR
   agents -->|5| data
   agents -.->|records 4| data
   agents -->|1| git
+  data -->|1| agents
   data -->|3| base
   data -->|3| git
   desk -->|2| base

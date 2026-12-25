@@ -1,7 +1,7 @@
 # The checks every change passes, declared once for land and for GitHub's workflow: the program's own, then every row and
-# every rule, the data canonical, the pages exactly what the rows write. tad and ikb are the pinned ones
-# (bin/install-tad.sh, bin/install-ikb.sh), kept under the cache, one folder per pin.
-TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-tad.sh bin/install-ikb.sh | sha256sum | cut -c1-16)
+# every rule, the data canonical, the pages exactly what the rows write. tad, ikb and rhizoid are the pinned
+# ones (bin/install-*.sh), kept under the cache, one folder per pin.
+TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-*.sh | sha256sum | cut -c1-16)
 export PATH := $(TOOLS):$(PATH)
 
 .PHONY: land-check code data web web-pages gather missed pages now
@@ -32,12 +32,12 @@ web-pages: $(TOOLS)/tad
 	racket web/main.rkt write
 
 # what the homes say now, read from GitHub, and the pages written from it
-gather: $(TOOLS)/tad $(TOOLS)/ikb
+gather: $(TOOLS)/tad $(TOOLS)/ikb $(TOOLS)/rhizoid
 	cargo run --locked --quiet -- gather
 	$(MAKE) pages web-pages
 
 # what the overview misses: fails when a public repository is on no page, a home is gone, or a home says something else
-missed:
+missed: $(TOOLS)/rhizoid
 	cargo run --locked --quiet -- check
 
 # where each place stands now, read from each base and from GitHub: the rows (data/now_*.json, checked) and what is drawn
@@ -55,3 +55,5 @@ $(TOOLS)/tad:
 	TAD_DEST=$(TOOLS) sh bin/install-tad.sh
 $(TOOLS)/ikb:
 	IKB_DEST=$(TOOLS) XDG_DATA_HOME=$(TOOLS)/share XDG_CONFIG_HOME=$(TOOLS)/config sh bin/install-ikb.sh
+$(TOOLS)/rhizoid:
+	RHIZOID_DEST=$(TOOLS) sh bin/install-rhizoid.sh

@@ -10,6 +10,7 @@ Home: [ikb](https://github.com/grenudi/ideal-knowledge-base/tree/HEAD/ikb). In: 
 
 - [ideal-knowledge-base](thing-ideal-knowledge-base.md) ships ikb
 - ikb is built with [argenv](thing-argenv.md)
+- ikb is built with [shell-reader](thing-shell-reader.md)
 - ikb is built with [tad](thing-tad.md)
 - ikb runs [tad](thing-tad.md)
 - [rhizoid](thing-rhizoid.md) knows ikb

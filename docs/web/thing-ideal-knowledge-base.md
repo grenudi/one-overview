@@ -29,6 +29,7 @@ Home: [ideal-knowledge-base](https://github.com/grenudi/ideal-knowledge-base). I
 - ideal-knowledge-base knows [surya-lab](thing-surya-lab.md)
 - [ideal-project-playbook](thing-ideal-project-playbook.md) keeps its records by ideal-knowledge-base
 - [linux-phone-docs](thing-linux-phone-docs.md) keeps its records by ideal-knowledge-base
+- [linux-phone-docs](thing-linux-phone-docs.md) knows ideal-knowledge-base
 - [logik-one](thing-logik-one.md) keeps its records by ideal-knowledge-base
 - [one-overview](thing-one-overview.md) keeps its records by ideal-knowledge-base
 - [one-research](thing-one-research.md) keeps its records by ideal-knowledge-base

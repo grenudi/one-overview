@@ -11,6 +11,7 @@ use jiff::Timestamp;
 use serde::Deserialize;
 
 use crate::base::{Account, Base, Thing};
+use crate::graphs::{self, Edge, GRAPH};
 use crate::now::{Landed, Landing};
 
 /// How many repositories are read at once.
@@ -32,6 +33,8 @@ pub struct Home {
     pub files: BTreeSet<String>,
     /// The files `homes` reads, by path.
     pub texts: BTreeMap<String, String>,
+    /// What its repository graph states, when it keeps one.
+    pub edges: Vec<Edge>,
     pub fork_of: Option<String>,
 }
 
@@ -116,15 +119,11 @@ fn read_home(repository: &Repository, drawn: bool) -> Result<Home> {
             .lines()
             .map(str::to_owned)
             .collect();
-    let texts = files
-        .iter()
-        .filter(|path| says_something(path))
-        .map(|path| {
-            let text = gh(&["-H", "Accept: application/vnd.github.raw", &format!("repos/{name}/contents/{path}")])?;
-            Ok((path.clone(), text))
-        })
-        .collect::<Result<_>>()?;
-    Ok(Home { files, texts, fork_of: None })
+    let read = |path: &str| gh(&["-H", "Accept: application/vnd.github.raw", &format!("repos/{name}/contents/{path}")]);
+    let texts =
+        files.iter().filter(|path| says_something(path)).map(|path| Ok((path.clone(), read(path)?))).collect::<Result<_>>()?;
+    let edges = if files.contains(GRAPH) { graphs::edges(name, &read(GRAPH)?)? } else { Vec::new() };
+    Ok(Home { files, texts, edges, fork_of: None })
 }
 
 /// The files read at a repository's root: what a base follows (its records, a phone's device layer), which packages a

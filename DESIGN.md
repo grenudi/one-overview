@@ -28,12 +28,12 @@ whether it is active, and the few ties no file states, each with its reason. The
 |---|---|---|
 | is built with | `Cargo.toml`; for a thing that is one Rust file, the crate around it | files compiled in from another's folder |
 | builds | - | a phone's lab and its kernel |
-| runs | a script `install-*.sh` that takes a pinned release; a `cargo install --git` in the `Makefile` | a program that starts another in any other way |
+| runs | a script `install-*.sh` that takes a pinned release; a `cargo install --git` in the `Makefile`; a repository graph that pins it at a key of a file | a program that starts another in any other way |
 | calls the workflows of | the workflows | - |
 | ships | the package repository's own list; an install script that a source lays in its bases (`generic`) | what a bundle or an image carries |
 | keeps its records by | `idealkb.toml`, `devicebase.toml` | - |
 | is released with | one `version_group` in `release-plz.toml` | - |
-| knows | a source's list of its `consumers` | code that names another without needing it |
+| knows | a source's list of its `consumers`; a repository graph's followers (`rhizoid.graph.toml`, read by rhizoid) | code that names another without needing it |
 | is a fork of | GitHub | - |
 
 What is read this way was counted at the homes first, and so was what cannot be: `tad q row --id ties-read-at-the-homes`. A program
