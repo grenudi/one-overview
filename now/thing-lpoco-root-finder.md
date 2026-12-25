@@ -10,6 +10,6 @@ Landed: 2 in the last day, 2 in the last week. The latest, on 2026-12-24: the co
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-24 at 20:51 UTC from linux-phone-oco/docs at 7399bae; its commits. Older than a day, it is old.
+Read on 2026-12-25 at 01:49 UTC from linux-phone-oco/docs at 218f758; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-root-finder.md).
