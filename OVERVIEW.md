@@ -11,7 +11,7 @@ flowchart LR
   phones["<b>Linux on phones</b><br/>osfact, lpoco, lpoco-manifest"]
   desk["<b>Linux on the desk</b><br/>low-latency-arch, lem-arch, snapall"]
   rust["<b>Editing Rust</b><br/>rust-ide-one, rust-analyzer, zed"]
-  agents["<b>How agents work</b><br/>land, ideal-agent, software-engineering-canon"]
+  agents["<b>How agents work</b><br/>land, ideal-agent, one-overview"]
   git["<b>Git and packages</b><br/>conveyor, rhizoid, rhizoid-log"]
   data["<b>Data and knowledge</b><br/>tad, ideal-knowledge-base, ikb"]
   base["<b>Foundations</b><br/>argenv, schema-from-types"]
@@ -20,7 +20,7 @@ flowchart LR
   agents -->|4| base
   agents -->|5| data
   agents -.->|records 4| data
-  agents -->|1| git
+  agents -->|2| git
   data -->|1| agents
   data -->|3| base
   data -->|3| git
