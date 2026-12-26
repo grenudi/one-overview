@@ -1,6 +1,6 @@
 # What each place is doing now
 
-Read on 2026-12-26 at 10:37 UTC from what each base answers and from the commits. Older than a day, it is old.
+Read on 2026-12-26 at 17:51 UTC from what each base answers and from the commits. Older than a day, it is old.
 [See it in the picture](https://grenudi.github.io/one-overview/#now=1). [The map](https://github.com/grenudi/one-overview#readme).
 
 ## Waits on the author
@@ -18,7 +18,7 @@ Of 35 places it is not known whether they wait on the author.
 
 ## Moved in the last day
 
-[google-walleye-lab](thing-google-walleye-lab.md), [surya-lab](thing-surya-lab.md), [linux-phone-docs](thing-linux-phone-docs.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-health](thing-lpoco-health.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-host](thing-lpoco-host.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-tone](thing-lpoco-tone.md).
+[google-walleye-lab](thing-google-walleye-lab.md), [linux-phone-docs](thing-linux-phone-docs.md), [surya-lab](thing-surya-lab.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-health](thing-lpoco-health.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-host](thing-lpoco-host.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-tone](thing-lpoco-tone.md).
 
 ## Moved in the last week, not in the last day
 

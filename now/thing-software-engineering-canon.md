@@ -10,6 +10,6 @@ Landed: 0 in the last day, 14 in the last week. The latest, on 2026-12-25: the s
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-26 at 10:37 UTC from creation-guidelines/software-engineering-canon at ca52ce0; its commits. Older than a day, it is old.
+Read on 2026-12-26 at 17:51 UTC from creation-guidelines/software-engineering-canon at ca52ce0; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-software-engineering-canon.md).

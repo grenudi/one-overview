@@ -10,6 +10,6 @@ Landed: 2 in the last day, 48 in the last week. The latest, on 2026-12-24: a pho
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-26 at 10:37 UTC from linux-phone-oco/docs at 6347bd5; its commits. Older than a day, it is old.
+Read on 2026-12-26 at 17:51 UTC from linux-phone-oco/docs at a257954; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-layer.md).
