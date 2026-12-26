@@ -8,10 +8,10 @@ Waits on the author: his hands for 3; the longest since 2026-11-04: one moment o
 
 Next: The touch driver calls kfree on devm memory when a firmware upload is refused (20 ready).
 
-Landed: 31 in the last day, 214 in the last week. The latest, on 2026-12-25: 85369a0387bc is the proven root, the touch driver reads no freed firmware.
+Landed: 21 in the last day, 215 in the last week. The latest, on 2026-12-26: lpoco-attended 0.47.62 -\> 0.47.63.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 19:00 UTC from linux-phone-oco/surya-lab at bdd236c; its commits. Older than a day, it is old.
+Read on 2026-12-26 at 01:46 UTC from linux-phone-oco/surya-lab at 56ef82c; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-surya-lab.md).

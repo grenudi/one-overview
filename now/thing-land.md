@@ -6,10 +6,10 @@ In progress: land releases a release-plz repository on the lab machine: release-
 
 Next: Name how a change lands in a local-only repository (no remote) (2 ready).
 
-Landed: 2 in the last day, 5 in the last week. The latest, on 2026-12-24: a passing land-check's last lines stay in the landing's output (0.3.150).
+Landed: 0 in the last day, 5 in the last week. The latest, on 2026-12-24: a passing land-check's last lines stay in the landing's output (0.3.150).
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 19:00 UTC from grenudi/ideal-agent at b89ba03; linux-phone-oco/docs at 0f14e1d; its commits. Older than a day, it is old.
+Read on 2026-12-26 at 01:46 UTC from grenudi/ideal-agent at b89ba03; linux-phone-oco/docs at 3df7aca; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-land.md).

@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: rhizoid status reads idealkb.toml own and why: declared own files are not moved by hand; docs declares its own (1 ready).
 
-Landed: 6 in the last day, 30 in the last week. The latest, on 2026-12-24: every test's folder is its own and goes when the test ends.
+Landed: 0 in the last day, 30 in the last week. The latest, on 2026-12-24: every test's folder is its own and goes when the test ends.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 19:00 UTC from grenudi/ideal-knowledge-base at 9177242; linux-phone-oco/docs at 0f14e1d; its commits. Older than a day, it is old.
+Read on 2026-12-26 at 01:46 UTC from grenudi/ideal-knowledge-base at 9177242; linux-phone-oco/docs at 3df7aca; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-rhizoid.md).

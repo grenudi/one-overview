@@ -13,10 +13,10 @@
 {"thing":"device-template","what":"waits","count":0,"says":null,"day":null}
 {"thing":"device-template","what":"next","count":1,"says":"template-drift's classified check runs in the template's CI; the labs' checks are graph-drift's (docs, daily)","day":null}
 {"thing":"device-template","what":"landed","count":1,"says":"ideal-knowledge-base 0.52.0","day":"2026-12-25"}
-{"thing":"google-walleye-lab","what":"doing","count":8,"says":"proven/8's two short starts of debian-4, the modem on Debian with the qrtr fix","day":null}
+{"thing":"google-walleye-lab","what":"doing","count":8,"says":"proven/8 by GO 10's declared row: ten short starts and one hour of debian-5, the modem on Debian","day":null}
 {"thing":"google-walleye-lab","what":"unnamed","count":53,"says":"the ramdisk's lease length: lpoco-bringup dhcp_lease = 43200 (lab-tools), then a proven step of its own after proven/8","day":null}
-{"thing":"google-walleye-lab","what":"next","count":63,"says":"walleye's unpinned host packs can name an image with a lease whose root sum is not declared","day":null}
-{"thing":"google-walleye-lab","what":"landed","count":1,"says":"go 6, a living start's modem storage before a dying start's second up","day":"2026-12-25"}
+{"thing":"google-walleye-lab","what":"next","count":64,"says":"walleye's unpinned host packs can name an image with a lease whose root sum is not declared","day":null}
+{"thing":"google-walleye-lab","what":"landed","count":1,"says":"lpoco-attended 0.47.62 -> 0.47.63","day":"2026-12-26"}
 {"thing":"idea-pins","what":"doing","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"waits","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"next","count":0,"says":null,"day":null}
@@ -59,8 +59,8 @@
 {"thing":"linux-phone-docs","what":"money","count":1,"says":null,"day":null}
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
-{"thing":"linux-phone-docs","what":"next","count":107,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"lab-tools install-run-saves-dmesg-before-way-back, on the Top's word","day":"2026-12-25"}
+{"thing":"linux-phone-docs","what":"next","count":106,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"each keeper holds its own phone's lease only; the two USB items dropped (lpoco 0.66.2)","day":"2026-12-26"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
@@ -71,7 +71,7 @@
 {"thing":"lpoco-attended","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-attended","what":"elsewhere","count":1,"says":"google-walleye-lab walleye-touch-composed-guided-run passing","day":null}
 {"thing":"lpoco-attended","what":"next","count":1,"says":"lpoco-attended re-exports the lpoco-manifest (and osfact reader) it is built with, so a lab's steps crate pins lpoco-attended alone and never a second, ...","day":null}
-{"thing":"lpoco-attended","what":"landed","count":1,"says":"the changelog is the release's to write","day":"2026-12-25"}
+{"thing":"lpoco-attended","what":"landed","count":1,"says":"lpoco-manifest 0.71.8 -> 0.71.10","day":"2026-12-26"}
 {"thing":"lpoco-bringup","what":"doing","count":0,"says":null,"day":null}
 {"thing":"lpoco-bringup","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-bringup","what":"elsewhere","count":1,"says":"grenudi/rust-ide-one's item kernel-checks-in-the-table landing rust-ide-check","day":null}
@@ -81,7 +81,7 @@
 {"thing":"lpoco-health","what":"doing","count":1,"says":"lpoco-health: the one health suite on the phone, with switches and run-time detection","day":null}
 {"thing":"lpoco-health","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-health","what":"next","count":4,"says":"lpoco-health: each report says what its clock rests on - measured, with source and when, or the floor","day":null}
-{"thing":"lpoco-health","what":"landed","count":1,"says":"a part and what only it needs are one unproven change","day":"2026-12-25"}
+{"thing":"lpoco-health","what":"landed","count":1,"says":"the modem's condition and check wait for one settled answer","day":"2026-12-25"}
 {"thing":"lpoco-host","what":"doing","count":3,"says":"lpoco-lease-petter's fall-back is a choice: a plain restart (the default) or the bootloader","day":null}
 {"thing":"lpoco-host","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-host","what":"elsewhere","count":2,"says":"folded into host-timers-replace-cron (its [pause] record); closes when that lands","day":null}
@@ -89,8 +89,8 @@
 {"thing":"lpoco-host","what":"landed","count":1,"says":"gather keeps the phone's reports on the lab machine, never in a lab's repository","day":"2026-12-24"}
 {"thing":"lpoco-lab","what":"doing","count":0,"says":null,"day":null}
 {"thing":"lpoco-lab","what":"waits","count":0,"says":null,"day":null}
-{"thing":"lpoco-lab","what":"next","count":4,"says":"lpoco lab judge takes starts from storage: three later starts and an hour of a written default, against the memory starts of the same root","day":null}
-{"thing":"lpoco-lab","what":"landed","count":1,"says":"a part and what only it needs are one unproven change","day":"2026-12-25"}
+{"thing":"lpoco-lab","what":"next","count":3,"says":"lpoco lab judge takes starts from storage: three later starts and an hour of a written default, against the memory starts of the same root","day":null}
+{"thing":"lpoco-lab","what":"landed","count":1,"says":"one phone no longer waits for the other's lease","day":"2026-12-26"}
 {"thing":"lpoco-layer","what":"doing","count":0,"says":null,"day":null}
 {"thing":"lpoco-layer","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-layer","what":"next","count":1,"says":"lpoco layer packs DEVICE-health: the phone's own checks and health.env as a conffile, the timer enabled the family's way; suite put installs packages only","day":null}
@@ -150,7 +150,7 @@
 {"thing":"surya-lab","what":"hands","count":3,"says":null,"day":null}
 {"thing":"surya-lab","what":"elsewhere","count":5,"says":"lab-tools (health/suite/checks/base/96-composed-base.sh)","day":null}
 {"thing":"surya-lab","what":"next","count":20,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
-{"thing":"surya-lab","what":"landed","count":1,"says":"85369a0387bc is the proven root, the touch driver reads no freed firmware","day":"2026-12-25"}
+{"thing":"surya-lab","what":"landed","count":1,"says":"lpoco-attended 0.47.62 -> 0.47.63","day":"2026-12-26"}
 {"thing":"tad","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad","what":"unnamed","count":1,"says":"ikb's owner asks tad-engine's lane (carried by ikb's docs-pages-rendered-in-ci); the Top routes","day":null}
 {"thing":"tad","what":"next","count":1,"says":"tad q prints compact rows when not at a terminal","day":null}

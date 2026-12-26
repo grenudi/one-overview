@@ -10,6 +10,6 @@ Landed: 0 in the last day, 1 in the last week. The latest, on 2026-12-24: the sh
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-25 at 19:00 UTC from grenudi/ideal-agent at b89ba03; its commits. Older than a day, it is old.
+Read on 2026-12-26 at 01:46 UTC from grenudi/ideal-agent at b89ba03; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-shell-reader.md).
