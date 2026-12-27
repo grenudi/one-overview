@@ -6,10 +6,10 @@ In progress: Round 3 toward buttery smooth: under our real builds (docker, cargo
 
 Next: tad-engine and ikb: every change to a row is kept as a change row - which row, who made it (the session's name), when, and why in the writer's words - so the (33 ready).
 
-Landed: 0 in the last day, 13 in the last week. The latest, on 2026-12-25: ideal-knowledge-base 0.52.0.
+Landed: 2 in the last day, 15 in the last week. The latest, on 2026-12-27: ideal-knowledge-base 0.53.0.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 13:58 UTC from grenudi/one-research at b1d0d37; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 20:01 UTC from grenudi/one-research at 3b57019; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-one-research.md).

@@ -2,10 +2,10 @@
 
 What it is doing is not known: no base of its own is read here.
 
-Landed: 0 in the last day, 45 in the last week. The latest, on 2026-12-25: a pack refuses two unproven changes and says its image's kernel.
+Landed: 1 in the last day, 40 in the last week. The latest, on 2026-12-25: a pack refuses two unproven changes and says its image's kernel.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 13:58 UTC from its commits. Older than a day, it is old.
+Read on 2026-12-27 at 20:01 UTC from its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-manifest.md).

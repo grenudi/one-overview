@@ -6,10 +6,10 @@ In progress: a base may live in a folder: base = "knowledge-base" in the root id
 
 Next: kinds get a seq like thing\_questions, so one-research's overview types no order of the seven (15 ready).
 
-Landed: 0 in the last day, 73 in the last week. The latest, on 2026-12-24: ikb tad-verbs reads the commands of a base and names a tad verb its tad lacks.
+Landed: 5 in the last day, 78 in the last week. The latest, on 2026-12-27: ikb compose names, and takes out, a page under docs/composed that no row names.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 13:58 UTC from grenudi/ideal-knowledge-base at 9177242; grenudi/rust-ide-one at 3e9d1e0; grenudi/one-research at b1d0d37; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 20:01 UTC from grenudi/ideal-knowledge-base at 9fd8100; grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ideal-knowledge-base.md).

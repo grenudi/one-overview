@@ -2,10 +2,10 @@
 
 What it is doing is not known: no base of its own is read here.
 
-Landed: 0 in the last day, 44 in the last week. The latest, on 2026-12-23: restart2 released as a static aarch64 binary with its sha256.
+Landed: 2 in the last day, 40 in the last week. The latest, on 2026-12-27: restart2 reaches a root as lpoco-restart2, a .deb and an apk.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 13:58 UTC from its commits. Older than a day, it is old.
+Read on 2026-12-27 at 20:01 UTC from its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-ffs-acm.md).

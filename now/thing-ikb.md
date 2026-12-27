@@ -6,12 +6,12 @@ Nothing that names it waits on the author.
 
 1 waits on something else: tad-engine.
 
-Next: Hardware as a generic idealkb part, if a second domain keeps lab hardware (12 ready).
+Next: Hardware as a generic idealkb part, if a second domain keeps lab hardware (13 ready).
 
-Landed: 0 in the last day, 12 in the last week. The latest, on 2026-12-24: ikb tad-verbs reads the commands of a base and names a tad verb its tad lacks.
+Landed: 2 in the last day, 14 in the last week. The latest, on 2026-12-27: ikb compose names, and takes out, a page under docs/composed that no row names.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 13:58 UTC from grenudi/ideal-knowledge-base at 9177242; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 20:01 UTC from grenudi/ideal-knowledge-base at 9fd8100; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ikb.md).

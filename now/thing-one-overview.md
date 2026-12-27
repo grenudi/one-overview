@@ -10,10 +10,10 @@ Waits on the author: his word on direction for 1; the longest since 2026-12-24: 
 
 Next: A program says its sides when it is designed, and the rule is asked at every landing (9 ready).
 
-Landed: 0 in the last day, 31 in the last week. The latest, on 2026-12-25: gathered after the graph is read: the overview runs rhizoid.
+Landed: 2 in the last day, 33 in the last week. The latest, on 2026-12-27: ideal-knowledge-base 0.53.0.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 13:58 UTC from grenudi/one-overview at 32d5fbe; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 20:01 UTC from grenudi/one-overview at 38c585e; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-one-overview.md).
