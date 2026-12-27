@@ -6,6 +6,6 @@ Nothing landed in the last week.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 06:34 UTC from its commits. Older than a day, it is old.
+Read on 2026-12-27 at 13:58 UTC from its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-low-latency-arch.md).

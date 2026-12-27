@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco-health reports a counted value as its own field, the checks that count say it, and judge compare holds number to number (4 ready).
 
-Landed: 0 in the last day, 56 in the last week. The latest, on 2026-12-25: the modem's condition and check wait for one settled answer.
+Landed: 0 in the last day, 53 in the last week. The latest, on 2026-12-25: the modem's condition and check wait for one settled answer.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 06:34 UTC from linux-phone-oco/docs at d7fc972; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 13:58 UTC from linux-phone-oco/docs at b75a53b; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-health.md).

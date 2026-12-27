@@ -2,7 +2,6 @@
 {"thing":"argenv","what":"doing","count":0,"says":null,"day":null}
 {"thing":"argenv","what":"unnamed","count":1,"says":"argenv's owner, through the Top","day":null}
 {"thing":"argenv","what":"next","count":2,"says":"argenv: each need a program declares says how it acts on its state - read or write, rate, how fresh, how long it may wait - so every actor on one state is seen ...","day":null}
-{"thing":"argenv","what":"landed","count":1,"says":"an argenv command given more than it takes exits 2","day":"2026-12-20"}
 {"thing":"contributing-jmpsec-osctrl","what":"doing","count":0,"says":null,"day":null}
 {"thing":"contributing-jmpsec-osctrl","what":"next","count":1,"says":null,"day":null}
 {"thing":"contributing-jmpsec-osctrl","what":"landed","count":1,"says":"lab-integrity-schedule moved here from linux-phone-oco/docs, osctrl's records home","day":"2026-12-23"}
@@ -60,7 +59,7 @@
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
 {"thing":"linux-phone-docs","what":"next","count":106,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"drift round 2026-12-27, the round's entry","day":"2026-12-27"}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"data from the scheduled feeds","day":"2026-12-27"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}

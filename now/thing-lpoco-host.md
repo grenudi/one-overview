@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (17 ready).
 
-Landed: 0 in the last day, 51 in the last week. The latest, on 2026-12-24: gather keeps the phone's reports on the lab machine, never in a lab's repository.
+Landed: 0 in the last day, 46 in the last week. The latest, on 2026-12-24: gather keeps the phone's reports on the lab machine, never in a lab's repository.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 06:34 UTC from linux-phone-oco/docs at d7fc972; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 13:58 UTC from linux-phone-oco/docs at b75a53b; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-host.md).
