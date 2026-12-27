@@ -12,6 +12,6 @@ Landed: 0 in the last day, 64 in the last week. The latest, on 2026-12-25: a pac
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-26 at 22:26 UTC from linux-phone-oco/docs at a257954; its commits. Older than a day, it is old.
+Read on 2026-12-27 at 06:34 UTC from linux-phone-oco/docs at d7fc972; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-osfact.md).

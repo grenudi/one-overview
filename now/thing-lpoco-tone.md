@@ -2,10 +2,10 @@
 
 What it is doing is not known: no base of its own is read here.
 
-Landed: 2 in the last day, 46 in the last week.
+Landed: 0 in the last day, 46 in the last week.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-26 at 22:26 UTC from its commits. Older than a day, it is old.
+Read on 2026-12-27 at 06:34 UTC from its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-tone.md).

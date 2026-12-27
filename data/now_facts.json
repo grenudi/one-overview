@@ -60,7 +60,7 @@
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
 {"thing":"linux-phone-docs","what":"next","count":106,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"data from the scheduled feeds","day":"2026-12-26"}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"drift round 2026-12-27, the round's entry","day":"2026-12-27"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
@@ -149,13 +149,12 @@
 {"thing":"surya-lab","what":"waits","count":3,"says":"one moment of the author's hands, for three things together: the SIM in, a cable in the headphone jack, a hand over the top of the phone","day":"2026-11-04"}
 {"thing":"surya-lab","what":"hands","count":3,"says":null,"day":null}
 {"thing":"surya-lab","what":"elsewhere","count":6,"says":"lab-tools (health/suite/checks/base/96-composed-base.sh)","day":null}
-{"thing":"surya-lab","what":"next","count":19,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
-{"thing":"surya-lab","what":"landed","count":1,"says":"D and the root with up shown on the phone, from memory","day":"2026-12-26"}
+{"thing":"surya-lab","what":"next","count":21,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
+{"thing":"surya-lab","what":"landed","count":1,"says":"two signs of the drift round 2026-12-27 on the backlog","day":"2026-12-27"}
 {"thing":"tad","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad","what":"unnamed","count":1,"says":"ikb's owner asks tad-engine's lane (carried by ikb's docs-pages-rendered-in-ci); the Top routes","day":null}
 {"thing":"tad","what":"next","count":1,"says":"tad q prints compact rows when not at a terminal","day":null}
 {"thing":"tad","what":"landed","count":1,"says":"one-overview follows tad; who else installs it is filed","day":"2026-12-25"}
 {"thing":"tad-dbgate","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad-dbgate","what":"next","count":1,"says":"tad-dbgate open PATH: export, start DbGate with the connection, open Firefox","day":null}
-{"thing":"tad-dbgate","what":"landed","count":1,"says":null,"day":"2026-12-20"}
 {"thing":"text-tidy","what":"landed","count":1,"says":"map read by each value's kind, known serials masked anywhere, public serial only","day":"2026-12-24"}
