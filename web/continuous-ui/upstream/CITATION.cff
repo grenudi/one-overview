@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you build on this work, please cite it as below."
+type: software
+title: "Continuous UI for Generative Media"
+abstract: "An interaction prototype exploring Continuous UI, where progressive disclosure, semantic zoom, view morphing, and unified mouse-and-gesture manipulation replace abrupt screen transitions."
+authors:
+  - family-names: Sun
+    given-names: Chuanqi
+    affiliation: "MIT Media Lab"
+repository-code: "https://github.com/chuanqisun/continuous-ui"
+url: "https://chuanqisun.github.io/continuous-ui/"
+date-released: 2026-12-24
+keywords:
+  - human-computer interaction
+  - continuous ui
+  - semantic zoom
+  - progressive disclosure
+  - gesture interaction

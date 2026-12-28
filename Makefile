@@ -4,7 +4,7 @@
 TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-*.sh | sha256sum | cut -c1-16)
 export PATH := $(TOOLS):$(PATH)
 
-.PHONY: land-check code data web web-pages gather missed pages now
+.PHONY: land-check code data web web-pages near gather missed pages now
 land-check: code data web
 
 code:
@@ -30,6 +30,12 @@ web: $(TOOLS)/tad
 web-pages: $(TOOLS)/tad
 	tad engine >/dev/null
 	racket web/main.rkt write
+
+# the page on Continuous UI, made anew: needed only when web/continuous-ui changes, for it reads its rows from docs/near/things.json
+near:
+	nix-build web/continuous-ui/build.nix -o target/near-built
+	rm -rf docs/near/assets docs/near/mediapipe
+	cp -rL --no-preserve=mode target/near-built/. docs/near/
 
 # what the homes say now, read from GitHub, and the pages written from it
 gather: $(TOOLS)/tad $(TOOLS)/ikb $(TOOLS)/rhizoid

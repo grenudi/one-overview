@@ -14,3 +14,4 @@ pub mod homes;
 pub mod now;
 pub mod public;
 pub mod sites;
+pub mod things;
