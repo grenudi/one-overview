@@ -4,8 +4,14 @@
 TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-*.sh | sha256sum | cut -c1-16)
 export PATH := $(TOOLS):$(PATH)
 
-.PHONY: land-check code data web web-pages near gather missed pages now
-land-check: code data web
+.PHONY: land-check frozen code data web web-pages gather missed pages now
+land-check: frozen code data web
+
+# docs/discarded-archived-fruitless-chuanqisun-tryout is archived and stays, to the byte, as it was then
+TRYOUT := ec8ae6ce0cf813480cfb04290bea843fe4b0407e
+frozen:
+	@test "$$(git rev-parse HEAD:docs/discarded-archived-fruitless-chuanqisun-tryout)" = $(TRYOUT) && test -z "$$(git status --porcelain docs/discarded-archived-fruitless-chuanqisun-tryout)" || \
+		{ echo "discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it (docs/discarded-archived-fruitless-chuanqisun-tryout has changed: put it back as main has it)"; exit 1; }
 
 code:
 	cargo fmt --check
@@ -30,12 +36,6 @@ web: $(TOOLS)/tad
 web-pages: $(TOOLS)/tad
 	tad engine >/dev/null
 	racket web/main.rkt write
-
-# the page on Continuous UI, made anew: needed only when web/continuous-ui changes, for it reads its rows from docs/near/things.json
-near:
-	nix-build web/continuous-ui/build.nix -o target/near-built
-	rm -rf docs/near/assets docs/near/mediapipe
-	cp -rL --no-preserve=mode target/near-built/. docs/near/
 
 # what the homes say now, read from GitHub, and the pages written from it
 gather: $(TOOLS)/tad $(TOOLS)/ikb $(TOOLS)/rhizoid

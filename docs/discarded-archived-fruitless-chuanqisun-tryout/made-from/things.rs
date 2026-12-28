@@ -1,3 +1,4 @@
+// discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
 //! The rows the page on Continuous UI reads (`docs/near/things.json`), as Racket writes them
 //! (`web/renders/continuous.rkt`): the shape is declared here, its schema is made from it, and a test holds the file to both.
 use schemars::JsonSchema;

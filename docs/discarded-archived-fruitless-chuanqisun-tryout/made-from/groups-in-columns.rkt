@@ -1,4 +1,5 @@
 #lang racket/base
+;; discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
 ;; Groups set in columns, each whole under its title, so that the tallest column is as short as it can be. It knows only how
 ;; many things each group has.
 (require racket/contract/base racket/list)

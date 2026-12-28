@@ -19,7 +19,6 @@ home. Nothing is explained here that a thing's own home explains. If you want on
 |---|---|
 | [`OVERVIEW.md`](OVERVIEW.md) | the map |
 | [`docs/web/`](docs/web/README.md) | the same as a web of relations: every link says what it means, circles overlap, and `web.html` can be zoomed and clicked |
-| [the page to come nearer](https://grenudi.github.io/one-overview/near/) | the same things on [Continuous UI](web/continuous-ui/README.md): a card says more the nearer one comes |
 | [`docs/composed/`](docs/composed/resting.md) | the older repositories nobody works on |
 | [`DESIGN.md`](DESIGN.md) | how it works and why, in two minutes |
 | [`AGENTS.md`](AGENTS.md) | how to find something with it, and how to keep it fresh |
@@ -27,6 +26,7 @@ home. Nothing is explained here that a thing's own home explains. If you want on
 | `queries/`, `records/` | the questions that can be asked, and the ways to record |
 | `src/`, `tests/` | the program that reads the homes and says what the map misses |
 | `web/` | the Racket that draws the web, one folder for each concern |
+| [`docs/discarded-archived-fruitless-chuanqisun-tryout/`](docs/discarded-archived-fruitless-chuanqisun-tryout/README.md) | **discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it** ([view](https://grenudi.github.io/one-overview/discarded-archived-fruitless-chuanqisun-tryout/)) |
 | `Makefile`, `.github/workflows/` | the checks of every change, the daily one, and the reading of now |
 | the branch `now` | where each place stood when last read; only the scheduled job writes it |
 | `research/` | what the design rests on |

@@ -50,7 +50,7 @@ it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each
 | `sources` | asks tad, by named queries: the web, the flows, and what the judgements need to be told | model, judgements |
 | `views` | what is shown at a level of detail | model |
 | `layout` | where everything stands and how the links run: each layout and each way of arrows a module; which pairs may be shown. A drawing in which a circle holds a stranger is refused | model, graph |
-| `renders` | one module for each output: SVG, Markdown, the page to click, the rows for the page on Continuous UI | model, layout |
+| `renders` | one module for each output: SVG, Markdown, the page to click | model, layout |
 | `documents` | the pages, put together from pieces | all but sources |
 
 **To choose.** On the page to click, a visitor picks what is shown, the layout (a web, layers, columns, flat), how the arrows run
@@ -58,11 +58,6 @@ it is tied to, one thing with all its ties. Racket makes it, in `web/`, and each
 circle it does not lie in, no link over a third thing; the rest is greyed. The page opens with the one that can be read in the
 window and has the fewest links crossing. Racket works out every place before; the page's script only moves parts to them,
 gliding from one layout into the next. The address after `#` names what is shown, so a link shows the same picture.
-
-**Nearer.** [A second page](https://grenudi.github.io/one-overview/near/) shows the same things on Continuous UI, a canvas by Sun Chuanqi where a card says more the nearer
-one comes, by finger, mouse or hand. Racket only writes the rows it reads (`docs/near/things.json`), and does not know how they are shown;
-the page itself is theirs with a small patch, in [`web/continuous-ui`](web/continuous-ui/README.md). Taking it out again is taking out that folder,
-`docs/near` and one module.
 
 **What it says of the design.** [The findings](docs/web/judgements.md) are principles of our canon, asked of the ties: a tool that needs a
 bundle, things that need each other in a circle, one thing needed by two routes. They are red in every picture, with their reasons.

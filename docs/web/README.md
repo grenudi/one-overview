@@ -4,8 +4,6 @@
 
 [What each place is doing now, and what waits and on whom](https://github.com/grenudi/one-overview/blob/now/now/README.md), read every few hours; in the page to click it is the button Now.
 
-**[Come nearer to a thing, and it says more](https://grenudi.github.io/one-overview/near/)**: the same things and links on Continuous UI, for a finger, a mouse or a hand.
-
 ![Our groups, and how the things in them are tied](pictures/groups.svg)
 
 Each arrow says how things in one group use things in the other, and how many times. Closer: a page for each group below, and [everything in one picture](pictures/everything.svg).
