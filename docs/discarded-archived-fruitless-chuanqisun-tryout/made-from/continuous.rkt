@@ -1,4 +1,5 @@
 #lang racket/base
+;; discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
 ;; The web as the rows Continuous UI's page reads (web/continuous-ui): each thing with its words, its place and its counts,
 ;; the groups, and the ties. What is shown of them, and how, is that page's alone. Every number is a count of ties here.
 (require json racket/contract/base racket/list racket/set "../model/web.rkt" "../layout/groups-in-columns.rkt")

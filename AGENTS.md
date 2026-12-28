@@ -6,6 +6,9 @@ grenudi/one-overview - and does not land here itself, but for placing its own ne
 
 One map of everything we make. This is a tad base with a small Rust program; how it works is in DESIGN.md.
 
+**discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it.** It is all in `docs/discarded-archived-fruitless-chuanqisun-tryout`
+and stays as it is; the living view is `web/`, in Racket (`tad q row --id 2026-12-28-discarded-archived-fruitless-chuanqisun-tryout`).
+
 | To know | Ask |
 |---|---|
 | what a thing is, where it lives, what it uses and what uses it | `tad q what --name NAME`; its owner is the **Owner** line of its home's own AGENTS.md |

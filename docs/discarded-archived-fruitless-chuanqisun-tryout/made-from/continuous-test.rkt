@@ -1,4 +1,5 @@
 #lang racket/base
+;; discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
 ;; The rows for Continuous UI's page say what the web says: everything once, on a place of its own, with counts that are
 ;; counts of ties, and nothing where nothing is known.
 (require rackunit racket/list json "../model/web.rkt" "../layout/groups-in-columns.rkt" "../renders/continuous.rkt" "samples.rkt")

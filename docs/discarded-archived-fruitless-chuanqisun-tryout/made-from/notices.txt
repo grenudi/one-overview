@@ -1,3 +1,5 @@
+discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
+
 This page is Continuous UI by Sun Chuanqi (https://github.com/chuanqisun/continuous-ui) with the overview's own rows in it.
 What is in it, and under which licence; the texts follow.
 

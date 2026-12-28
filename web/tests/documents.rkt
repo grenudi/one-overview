@@ -10,7 +10,7 @@
 (define (page name) (hash-ref files name))
 
 (check-equal? (broken files) '())
-(check-equal? (hash-count files) (+ 5 2 (* 2 (length clusters)) (* 2 (length things))))
+(check-equal? (hash-count files) (+ 4 2 (* 2 (length clusters)) (* 2 (length things))))
 (check-equal? (broken (hash-remove files "pictures/group-base.svg")) '(("group-base.md" . "pictures/group-base.svg")))
 (check-equal? (made small) files)
 (check-equal? (page "pictures/thing-saw.svg") (picture-around-thing small "saw"))

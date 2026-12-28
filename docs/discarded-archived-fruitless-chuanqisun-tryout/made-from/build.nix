@@ -1,3 +1,4 @@
+# discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
 # The page built from the pinned copy of Continuous UI and our changes, where neither the network nor a home folder can be
 # reached: only the packages its lock file names, each held to its checksum, and none of their install scripts run.
 let
