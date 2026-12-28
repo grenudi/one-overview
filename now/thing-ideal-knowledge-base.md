@@ -4,12 +4,12 @@ In progress: a base may live in a folder: base = "knowledge-base" in the root id
 
 2 wait on something, and whether on the author is not known.
 
-Next: kinds get a seq like thing\_questions, so one-research's overview types no order of the seven (15 ready).
+Next: kinds get a seq like thing\_questions, so one-research's overview types no order of the seven (16 ready).
 
-Landed: 7 in the last day, 79 in the last week. The latest, on 2026-12-28: tad 0.20.0.
+Landed: 4 in the last day, 82 in the last week. The latest, on 2026-12-28: records.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 12:28 UTC from grenudi/ideal-knowledge-base at d76ba4c; grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 22:59 UTC from grenudi/ideal-knowledge-base at bd1fb87; grenudi/rust-ide-one at 9527df2; grenudi/one-research at 33b0f9f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ideal-knowledge-base.md).

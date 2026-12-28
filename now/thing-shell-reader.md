@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Nothing that names it is ready to be taken.
 
-Landed: 0 in the last day, 1 in the last week. The latest, on 2026-12-24: the shell reader is a crate of its own on brush-parser; the guard sees tee's writes.
+Landed: 1 in the last day, 2 in the last week. The latest, on 2026-12-28: short work beside a bounded background job passes (0.3.164).
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 12:28 UTC from grenudi/ideal-agent at 6ff61ec; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 22:59 UTC from grenudi/ideal-agent at a0b637e; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-shell-reader.md).

@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: Hardware as a generic idealkb part, if a second domain keeps lab hardware (13 ready).
 
-Landed: 2 in the last day, 14 in the last week. The latest, on 2026-12-27: ikb compose names, and takes out, a page under docs/composed that no row names.
+Landed: 2 in the last day, 16 in the last week. The latest, on 2026-12-28: ikb compiles in tad 0.20.0 and says when the installed tad is of another minor.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 12:28 UTC from grenudi/ideal-knowledge-base at d76ba4c; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 22:59 UTC from grenudi/ideal-knowledge-base at bd1fb87; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ikb.md).
