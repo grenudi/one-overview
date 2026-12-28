@@ -8,12 +8,12 @@ Waits on the author: his money for 1; the longest since 2026-11-23: until there 
 
 16 more wait on something else: walleye's own profile taking the same \[\[file\]\]/\[\[enable\]\] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555).
 
-Next: The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine (109 ready).
+Next: The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine (112 ready).
 
-Landed: 15 in the last day, 248 in the last week. The latest, on 2026-12-28: root-marks-its-slot-when-well released in 0.66.8, open until seen on a phone.
+Landed: 21 in the last day, 253 in the last week. The latest, on 2026-12-28: queue in the Top's order; four rows filed; root-finder-released done.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 01:42 UTC from linux-phone-oco/docs at 5b83c30; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 12:28 UTC from linux-phone-oco/docs at 51d6df3; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-linux-phone-docs.md).

@@ -6,10 +6,10 @@ Waits on nothing from the author.
 
 Next: Port the guard kit to Go (8 ready).
 
-Landed: 2 in the last day, 13 in the last week. The latest, on 2026-12-27: ideal-knowledge-base 0.53.0.
+Landed: 3 in the last day, 14 in the last week. The latest, on 2026-12-28: tad 0.20.0: the pin moved, the data re-canonicalized.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 01:42 UTC from creation-guidelines/ideal-project-playbook at 7995143; grenudi/ideal-knowledge-base at fbe3a57; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 12:28 UTC from creation-guidelines/ideal-project-playbook at d9a47fa; grenudi/ideal-knowledge-base at d76ba4c; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ideal-project-playbook.md).

@@ -1,6 +1,6 @@
 # lpoco-root-finder now
 
-In progress: lpoco-root-finder: a static program an image runs before it enters a root says whether the partition of a name holds a root of ours, reading only.
+Nothing that names it is in progress.
 
 Nothing that names it waits on the author.
 
@@ -10,6 +10,6 @@ Landed: 0 in the last day, 4 in the last week. The latest, on 2026-12-25: a star
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 01:42 UTC from linux-phone-oco/docs at 5b83c30; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 12:28 UTC from linux-phone-oco/docs at 51d6df3; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-root-finder.md).

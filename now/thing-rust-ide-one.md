@@ -10,6 +10,6 @@ Landed: 4 in the last day, 22 in the last week. The latest, on 2026-12-27: ideal
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 01:42 UTC from grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 12:28 UTC from grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-rust-ide-one.md).
