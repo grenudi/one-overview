@@ -8,10 +8,10 @@ Waits on the author: his hands for 3; the longest since 2026-11-04: one moment o
 
 Next: The touch driver calls kfree on devm memory when a firmware upload is refused (20 ready).
 
-Landed: 5 in the last day, 225 in the last week. The latest, on 2026-12-27: ideal-knowledge-base 0.53.0.
+Landed: 14 in the last day, 234 in the last week. The latest, on 2026-12-28: the day's file is started from its worktree.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 20:01 UTC from linux-phone-oco/surya-lab at eb06636; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 01:42 UTC from linux-phone-oco/surya-lab at 2d2c550; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-surya-lab.md).

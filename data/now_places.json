@@ -1,58 +1,58 @@
-{"thing":"agent-access-oco","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"arch-repository","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":1}
-{"thing":"argenv","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/one-research at 3b57019; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"contributing-jmpsec-osctrl","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/contributing-jmpsec-osctrl at 005284f; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":11}
-{"thing":"contributing-kunzisoft-keepassdx","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/contributing-kunzisoft-keepassdx at bbeae44; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"conveyor","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"device-template","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/device-template at cd07088; linux-phone-oco/docs at 25ef16b; its commits","whole_home":true,"unknown":null,"landed_day":3,"landed_week":15}
-{"thing":"essence-oco","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"google-walleye-lab","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/google-walleye-lab at bcda093; its commits","whole_home":true,"unknown":null,"landed_day":4,"landed_week":321}
-{"thing":"idea-pins","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-agent at ad0cfb2; its commits","whole_home":false,"unknown":null,"landed_day":1,"landed_week":3}
-{"thing":"ideal-agent","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-agent at ad0cfb2; grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":4,"landed_week":60}
-{"thing":"ideal-knowledge-base","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-knowledge-base at 9fd8100; grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":5,"landed_week":78}
-{"thing":"ideal-project-playbook","read_at":"2026-12-27T20:01:02Z","read_from":"creation-guidelines/ideal-project-playbook at 7995143; grenudi/ideal-knowledge-base at 9fd8100; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":13}
-{"thing":"ikb","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-knowledge-base at 9fd8100; its commits","whole_home":false,"unknown":null,"landed_day":2,"landed_week":14}
-{"thing":"image-install","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":10}
-{"thing":"image-set","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":1}
-{"thing":"kernel-names-spelled-out","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/one-research at 3b57019; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"kmscon","read_at":"2026-12-27T20:01:02Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
-{"thing":"lab-agent","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-agent at ad0cfb2; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"land","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-agent at ad0cfb2; linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":1,"landed_week":6}
-{"thing":"lem-arch","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"linux","read_at":"2026-12-27T20:01:02Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
-{"thing":"linux-phone-docs","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":true,"unknown":null,"landed_day":8,"landed_week":241}
-{"thing":"logik-one","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/logik-one at abe36f8; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"low-latency-arch","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"lpoco","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":1,"landed_week":44}
-{"thing":"lpoco-attended","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":46}
-{"thing":"lpoco-bringup","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":1,"landed_week":46}
-{"thing":"lpoco-ffs-acm","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":2,"landed_week":40}
-{"thing":"lpoco-health","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":2,"landed_week":49}
-{"thing":"lpoco-host","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":2,"landed_week":41}
-{"thing":"lpoco-lab","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":2,"landed_week":57}
-{"thing":"lpoco-layer","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":1,"landed_week":40}
-{"thing":"lpoco-lease-petter","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":10}
-{"thing":"lpoco-manifest","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":1,"landed_week":40}
-{"thing":"lpoco-root-finder","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":4}
-{"thing":"lpoco-tone","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":1,"landed_week":38}
-{"thing":"mnemonic-vocabulary-oco","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"one-overview","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/one-overview at 38c585e; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":33}
-{"thing":"one-research","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":15}
-{"thing":"osctrl","read_at":"2026-12-27T20:01:02Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
-{"thing":"osfact","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":3,"landed_week":59}
-{"thing":"rhizoid","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-knowledge-base at 9fd8100; linux-phone-oco/docs at 25ef16b; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":30}
-{"thing":"rhizoid-log","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"its base does not answer the question of what is next","landed_day":0,"landed_week":36}
-{"thing":"rhizome","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"rust-analyzer","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/rust-lowering-chains-lensed at 043f7a6; grenudi/rust-ide-one at 2f52ebe","whole_home":false,"unknown":null,"landed_day":null,"landed_week":null}
-{"thing":"rust-ide-one","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":4,"landed_week":22}
-{"thing":"rust-lowering-chains-lensed","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/rust-lowering-chains-lensed at 043f7a6; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"schema-from-types","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"shell-reader","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-agent at ad0cfb2; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":1}
-{"thing":"snapall","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"software-engineering-canon","read_at":"2026-12-27T20:01:02Z","read_from":"creation-guidelines/software-engineering-canon at d0dba14; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":16}
-{"thing":"surya-lab","read_at":"2026-12-27T20:01:02Z","read_from":"linux-phone-oco/surya-lab at eb06636; its commits","whole_home":true,"unknown":null,"landed_day":5,"landed_week":225}
-{"thing":"sxmo-deviceprofiles","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
-{"thing":"tad","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/ideal-knowledge-base at 9fd8100; grenudi/one-research at 3b57019; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":3}
-{"thing":"tad-dbgate","read_at":"2026-12-27T20:01:02Z","read_from":"grenudi/tad-dbgate at f6d0ea3; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
-{"thing":"text-tidy","read_at":"2026-12-27T20:01:02Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":6}
-{"thing":"zed","read_at":"2026-12-27T20:01:02Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
+{"thing":"agent-access-oco","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"arch-repository","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":1}
+{"thing":"argenv","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/one-research at 3b57019; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"contributing-jmpsec-osctrl","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/contributing-jmpsec-osctrl at 005284f; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":11}
+{"thing":"contributing-kunzisoft-keepassdx","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/contributing-kunzisoft-keepassdx at bbeae44; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"conveyor","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"device-template","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/device-template at cd07088; linux-phone-oco/docs at 5b83c30; its commits","whole_home":true,"unknown":null,"landed_day":3,"landed_week":15}
+{"thing":"essence-oco","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"google-walleye-lab","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/google-walleye-lab at 78f381b; its commits","whole_home":true,"unknown":null,"landed_day":20,"landed_week":336}
+{"thing":"idea-pins","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-agent at f389b5d; its commits","whole_home":false,"unknown":null,"landed_day":7,"landed_week":9}
+{"thing":"ideal-agent","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-agent at f389b5d; grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":12,"landed_week":68}
+{"thing":"ideal-knowledge-base","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-knowledge-base at fbe3a57; grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":6,"landed_week":79}
+{"thing":"ideal-project-playbook","read_at":"2026-12-28T01:42:30Z","read_from":"creation-guidelines/ideal-project-playbook at 7995143; grenudi/ideal-knowledge-base at fbe3a57; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":13}
+{"thing":"ikb","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-knowledge-base at fbe3a57; its commits","whole_home":false,"unknown":null,"landed_day":2,"landed_week":14}
+{"thing":"image-install","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":5,"landed_week":15}
+{"thing":"image-set","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":1}
+{"thing":"kernel-names-spelled-out","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/one-research at 3b57019; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"kmscon","read_at":"2026-12-28T01:42:30Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
+{"thing":"lab-agent","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-agent at f389b5d; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"land","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-agent at f389b5d; linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":2,"landed_week":7}
+{"thing":"lem-arch","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"linux","read_at":"2026-12-28T01:42:30Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
+{"thing":"linux-phone-docs","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":true,"unknown":null,"landed_day":15,"landed_week":248}
+{"thing":"logik-one","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/logik-one at abe36f8; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"low-latency-arch","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"lpoco","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":7,"landed_week":50}
+{"thing":"lpoco-attended","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":46}
+{"thing":"lpoco-bringup","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":8,"landed_week":53}
+{"thing":"lpoco-ffs-acm","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":7,"landed_week":45}
+{"thing":"lpoco-health","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":16,"landed_week":63}
+{"thing":"lpoco-host","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":7,"landed_week":46}
+{"thing":"lpoco-lab","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":11,"landed_week":66}
+{"thing":"lpoco-layer","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":6,"landed_week":45}
+{"thing":"lpoco-lease-petter","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":10}
+{"thing":"lpoco-manifest","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":7,"landed_week":46}
+{"thing":"lpoco-root-finder","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":4}
+{"thing":"lpoco-tone","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":6,"landed_week":43}
+{"thing":"mnemonic-vocabulary-oco","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"one-overview","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/one-overview at 38c585e; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":33}
+{"thing":"one-research","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":13}
+{"thing":"osctrl","read_at":"2026-12-28T01:42:30Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}
+{"thing":"osfact","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":9,"landed_week":65}
+{"thing":"rhizoid","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-knowledge-base at fbe3a57; linux-phone-oco/docs at 5b83c30; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":30}
+{"thing":"rhizoid-log","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"its base does not answer the question of what is next","landed_day":0,"landed_week":36}
+{"thing":"rhizome","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"rust-analyzer","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/rust-lowering-chains-lensed at 043f7a6; grenudi/rust-ide-one at 2f52ebe","whole_home":false,"unknown":null,"landed_day":null,"landed_week":null}
+{"thing":"rust-ide-one","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/rust-ide-one at 2f52ebe; grenudi/one-research at 3b57019; its commits","whole_home":true,"unknown":null,"landed_day":4,"landed_week":22}
+{"thing":"rust-lowering-chains-lensed","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/rust-lowering-chains-lensed at 043f7a6; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"schema-from-types","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"shell-reader","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-agent at f389b5d; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":1}
+{"thing":"snapall","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"software-engineering-canon","read_at":"2026-12-28T01:42:30Z","read_from":"creation-guidelines/software-engineering-canon at d0dba14; its commits","whole_home":true,"unknown":null,"landed_day":2,"landed_week":16}
+{"thing":"surya-lab","read_at":"2026-12-28T01:42:30Z","read_from":"linux-phone-oco/surya-lab at 2d2c550; its commits","whole_home":true,"unknown":null,"landed_day":14,"landed_week":234}
+{"thing":"sxmo-deviceprofiles","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":0}
+{"thing":"tad","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/ideal-knowledge-base at fbe3a57; grenudi/one-research at 3b57019; its commits","whole_home":false,"unknown":null,"landed_day":0,"landed_week":3}
+{"thing":"tad-dbgate","read_at":"2026-12-28T01:42:30Z","read_from":"grenudi/tad-dbgate at f6d0ea3; its commits","whole_home":true,"unknown":null,"landed_day":0,"landed_week":0}
+{"thing":"text-tidy","read_at":"2026-12-28T01:42:30Z","read_from":"its commits","whole_home":false,"unknown":"no base of its own is read here","landed_day":0,"landed_week":6}
+{"thing":"zed","read_at":"2026-12-28T01:42:30Z","read_from":"nothing","whole_home":false,"unknown":"a fork: what lands in it is mostly its upstream's, and it has no base of its own","landed_day":null,"landed_week":null}

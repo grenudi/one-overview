@@ -8,10 +8,10 @@ Waits on the author: his word on direction for 1; the longest since 2026-11-27: 
 
 Next: osfact writes the short name of a root's set as its ext4 label, so a self-starting boot image enters only the root it was made for (15 ready).
 
-Landed: 3 in the last day, 59 in the last week. The latest, on 2026-12-27: restart2 reaches a root as lpoco-restart2, a .deb and an apk.
+Landed: 9 in the last day, 65 in the last week. The latest, on 2026-12-27: a boot image says which image it is, in the word lpoco.image=.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-27 at 20:01 UTC from linux-phone-oco/docs at 25ef16b; its commits. Older than a day, it is old.
+Read on 2026-12-28 at 01:42 UTC from linux-phone-oco/docs at 5b83c30; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-osfact.md).
