@@ -19,6 +19,7 @@ home. Nothing is explained here that a thing's own home explains. If you want on
 |---|---|
 | [`OVERVIEW.md`](OVERVIEW.md) | the map |
 | [`docs/web/`](docs/web/README.md) | the same as a web of relations: every link says what it means, circles overlap, and `web.html` can be zoomed and clicked |
+| [the page to come nearer](https://grenudi.github.io/one-overview/near/) | the same things on [Continuous UI](web/continuous-ui/README.md): a card says more the nearer one comes |
 | [`docs/composed/`](docs/composed/resting.md) | the older repositories nobody works on |
 | [`DESIGN.md`](DESIGN.md) | how it works and why, in two minutes |
 | [`AGENTS.md`](AGENTS.md) | how to find something with it, and how to keep it fresh |

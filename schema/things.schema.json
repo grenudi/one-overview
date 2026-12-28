@@ -1,0 +1,274 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Things",
+  "description": "Everything we make, as a page that lays it out itself needs it.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The schema the file names; a checker may read the rows without this line.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cell": {
+      "description": "The room of one card.",
+      "type": "array",
+      "items": [
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "centre": {
+      "description": "The thing with the most ties.",
+      "type": "string"
+    },
+    "counts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Count"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Group"
+      }
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Kind"
+      }
+    },
+    "now": {
+      "description": "The address of how each place stands now.",
+      "type": "string"
+    },
+    "things": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Thing"
+      }
+    },
+    "ties": {
+      "description": "From a thing, to a thing, and which of `kinds` it is.",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        ],
+        "maxItems": 3,
+        "minItems": 3
+      }
+    },
+    "tour": {
+      "description": "The most tied thing of each group.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "world": {
+      "description": "The room all cards take, across and down.",
+      "type": "array",
+      "items": [
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "now",
+    "world",
+    "cell",
+    "centre",
+    "tour",
+    "counts",
+    "groups",
+    "kinds",
+    "things",
+    "ties"
+  ],
+  "definitions": {
+    "Count": {
+      "description": "What is counted of a thing.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sym": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "sym",
+        "code",
+        "name"
+      ]
+    },
+    "Group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "x",
+        "y"
+      ]
+    },
+    "Kind": {
+      "description": "A kind of tie: its word, and what it means.",
+      "type": "object",
+      "properties": {
+        "means": {
+          "type": "string"
+        },
+        "says": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "says",
+        "means"
+      ]
+    },
+    "Thing": {
+      "type": "object",
+      "properties": {
+        "also": {
+          "description": "The titles of the other groups it is in.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counts": {
+          "description": "One number for each of `counts`, in their order.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          }
+        },
+        "group": {
+          "description": "Which of `groups` is its own.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "home": {
+          "description": "Where it lives; none for what has no home yet.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nature": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "page": {
+          "description": "Its own page here.",
+          "type": "string"
+        },
+        "site": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "line",
+        "sort",
+        "nature",
+        "note",
+        "group",
+        "also",
+        "x",
+        "y",
+        "counts",
+        "site",
+        "page"
+      ]
+    }
+  }
+}

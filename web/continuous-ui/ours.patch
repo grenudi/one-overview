@@ -1,0 +1,1828 @@
+diff --git a/index.html b/index.html
+index 2a9951a..7a45a2f 100644
+--- a/index.html
++++ b/index.html
+@@ -3,13 +3,15 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+-    <title>Helios · Holistic Gesture Codex</title>
+-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
++    <!-- The page may ask only its own place, and GitHub for how things stand now: the hand library would else tell Google of its use each minute. -->
++    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://raw.githubusercontent.com" />
++    <title>Everything we make, nearer</title>
++    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◎</text></svg>" />
+   </head>
+   <body>
+     <div class="studio">
+       <!-- Interactive 9:16 / Fullscreen Stage -->
+-      <section class="reel-frame" aria-label="HELIOS Holistic Semantic Codex Stage">
++      <section class="reel-frame" aria-label="Everything we make">
+         <span class="reg tl"></span>
+         <span class="reg tr"></span>
+         <span class="reg bl"></span>
+@@ -17,10 +19,10 @@
+ 
+         <header class="hud-top">
+           <div class="hud-brand">
+-            <span class="title mono"><span class="pip"></span> HELIOS · SEMANTIC CODEX</span>
++            <span class="title mono"><span class="pip"></span> EVERYTHING WE MAKE</span>
+           </div>
+           <div class="hud-meta mono">
+-            <span class="mode-pill" id="hud-layout-pill">STELLAR · 100%</span>
++            <span class="mode-pill" id="hud-layout-pill">GROUPS · 100%</span>
+             <button type="button" class="hud-pill-btn mono" id="hud-menu-pill" aria-expanded="false" title="Studio Controls">
+               <span class="ms" aria-hidden="true">tune</span>
+               <span>MENU</span>
+@@ -43,7 +45,7 @@
+         <footer class="hud-bottom mono">
+           <div class="hud-focus-line" id="focus-line">
+             <span class="k">FIELD</span>
+-            <span style="color: var(--fg-muted)">MOUSE OR HANDS · L THUMB–INDEX ZOOM · R PINCH CLICK/DRAG</span>
++            <span style="color: var(--fg-muted)">TAP A THING · PINCH TO COME NEARER</span>
+           </div>
+           <div class="hud-actions">
+             <button type="button" class="hud-pill-btn mono" id="hud-gesture-pill" title="Toggle Hand Tracking Camera">
+@@ -112,7 +114,7 @@
+         <div class="rail-group">
+           <span class="rail-label">View [V]</span>
+           <div class="layout-grid">
+-            <button type="button" class="layout-btn" data-layout="constellation" aria-pressed="true"><span class="ms">hub</span> Stellar</button>
++            <button type="button" class="layout-btn" data-layout="constellation" aria-pressed="true"><span class="ms">hub</span> Groups</button>
+             <button type="button" class="layout-btn" data-layout="sunburst" aria-pressed="false"><span class="ms">workspaces</span> Orbit</button>
+             <button type="button" class="layout-btn" data-layout="grid" aria-pressed="false"><span class="ms">grid_view</span> Matrix</button>
+             <button type="button" class="layout-btn" data-layout="spectra" aria-pressed="false"><span class="ms">view_day</span> Spectra</button>
+@@ -125,12 +127,12 @@
+             <span class="rail-hint" id="basis-hint"></span>
+           </span>
+           <div class="basis-chips">
+-            <button type="button" data-basis="-1" aria-pressed="true">σ ALL</button>
+-            <button type="button" data-basis="0" aria-pressed="false">Φ₁ MASS</button>
+-            <button type="button" data-basis="1" aria-pressed="false">Φ₂ THRM</button>
+-            <button type="button" data-basis="2" aria-pressed="false">Φ₃ BIO</button>
+-            <button type="button" data-basis="3" aria-pressed="false">Φ₄ COGN</button>
+-            <button type="button" data-basis="4" aria-pressed="false">Φ₅ AUTO</button>
++            <button type="button" data-basis="-1" aria-pressed="true">All ties</button>
++            <button type="button" data-basis="0" aria-pressed="false">Used by</button>
++            <button type="button" data-basis="1" aria-pressed="false">Uses</button>
++            <button type="button" data-basis="2" aria-pressed="false">Far</button>
++            <button type="button" data-basis="3" aria-pressed="false">Kinds</button>
++            <button type="button" data-basis="4" aria-pressed="false">Groups</button>
+           </div>
+         </div>
+ 
+@@ -223,6 +225,14 @@
+             ><span>Hold pan / tap auto pilot</span> <kbd>H / F</kbd><span>Clean crop / fullscreen</span>
+           </div>
+         </div>
++
++        <div class="rail-group">
++          <span class="rail-label">About</span>
++          <p class="about">
++            Red: something there waits on the author. Bars and numbers count ties between our things. The camera and what it sees stay on this device.
++            <a href="../">The web of links</a> · <a href="licences.txt">Made with Continuous UI by Sun Chuanqi, and others</a>
++          </p>
++        </div>
+       </aside>
+     </div>
+ 
+diff --git a/src/holistic/cards.ts b/src/holistic/cards.ts
+index 8bb62f3..fdad452 100644
+--- a/src/holistic/cards.ts
++++ b/src/holistic/cards.ts
+@@ -3,7 +3,7 @@
+ // Pointer/drag handling is fully delegated to interaction.ts.
+ // =========================================================================
+ 
+-import { BASIS, KIND_GLYPHS, cosineSim } from "./data.ts";
++import { BASIS, glyphOf, tiesInWords } from "./data.ts";
+ import { isSpectra, supportsBasisSort } from "./layouts.ts";
+ import type { AppState, ConceptNode, DomRefs, GraphData, NodeCardDom, RelPillDom, RevealEngine, SceneRefs } from "./types.ts";
+ 
+@@ -44,7 +44,7 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+         (val, idx) => `
+         <div class="b-col ${idx === n.domIdx ? "is-dom" : ""}" data-bidx="${idx}">
+           <div class="b-track"><i style="width:${Math.round(val * 100)}%"></i></div>
+-          <div class="b-lbl mono"><span>${BASIS[idx].sym}</span><span>${val.toFixed(1)}</span></div>
++          <div class="b-lbl mono"><span>${BASIS[idx].sym}</span><span>${n.counts[idx]}</span></div>
+         </div>`,
+       )
+       .join("");
+@@ -56,34 +56,33 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+           <span class="fb-sym mono">${BASIS[idx].sym}</span>
+           <span class="fb-name">${BASIS[idx].name}</span>
+           <span class="fb-track"><i style="width:${Math.round(val * 100)}%"></i></span>
+-          <span class="fb-val mono">${val.toFixed(2)}</span>
++          <span class="fb-val mono">${n.counts[idx]}</span>
+         </div>`,
+       )
+       .join("");
+ 
+     const factorRows = n.factors
+       .map(
+-        ([fname, wt]) => `
++        ([fname, wt, count]) => `
+         <div class="f-row">
+           <span class="f-name">${fname}</span>
+           <span class="f-bar"><i style="width:${Math.round(wt * 100)}%"></i></span>
+-          <span class="f-wt mono">${wt.toFixed(2)}</span>
++          <span class="f-wt mono">${count}</span>
+         </div>`,
+       )
+       .join("");
+ 
+     const fullFactorRows = n.factors
+       .map(
+-        ([fname, wt]) => `
++        ([fname, wt, count]) => `
+         <div class="f-row">
+           <span class="f-name">${fname}</span>
+           <span class="f-bar"><i style="width:${Math.round(wt * 100)}%"></i></span>
+-          <span class="f-wt mono">${Math.round(wt * 100)}%</span>
++          <span class="f-wt mono">${count}</span>
+         </div>`,
+       )
+       .join("");
+ 
+-    const normMag = Math.hypot(...n.v).toFixed(2);
+     const deckLabel = domains[n.deck]?.label ?? "";
+     const inCount = inDeg.get(n.id) ?? 0;
+     const outCount = outDeg.get(n.id) ?? 0;
+@@ -92,34 +91,32 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+       <span class="att-bar"></span>
+       <span class="surge-ring"></span>
+       <div class="layer-tag">
+-        ${KIND_GLYPHS[n.kind]}
+-        <span class="tag-code mono">${n.id}</span>
++        ${glyphOf(n.nature)}
+         <span class="tag-short">${n.short}</span>
+         <span class="tag-full-title">${n.title}</span>
+         <span class="tag-kind mono">${n.kind}</span>
+         <span class="tag-eq mono">${n.basisEq}</span>
+-        <span class="tag-score mono" data-bind="score">σ ${n.sigma.toFixed(2)}</span>
++        <span class="tag-score mono" data-bind="score">${tiesInWords(n)}</span>
+         <span class="micro-basis" aria-hidden="true">${microBars}</span>
+       </div>
+       <div class="layer-card">
+         <div class="c-head mono">
+           <span class="c-meta-left">
+-            ${KIND_GLYPHS[n.kind]}
+-            <span class="c-code">${n.id}</span>
++            ${glyphOf(n.nature)}
+             <span class="c-kind">${n.kind}</span>
+-            <span class="c-full-deck">· ${deckLabel}</span>
++            <span class="c-full-deck">· ${[deckLabel, ...n.also].join(", ")}</span>
+           </span>
+           <span class="c-meta-right">
+-            <span class="c-sigma">σ ${n.sigma.toFixed(2)}</span>
+-            <button type="button" class="c-exit-btn" data-exit-full>← FIELD [ESC]</button>
++            <span class="c-sigma">${tiesInWords(n)}</span>
++            <button type="button" class="c-exit-btn" data-exit-full>← ALL [ESC]</button>
+           </span>
+         </div>
+         <h3 class="c-title">${n.title}</h3>
+-        <div class="c-dom-axis mono">${BASIS[n.domIdx].sym} ${BASIS[n.domIdx].code} · ${n.v[n.domIdx].toFixed(2)}</div>
++        <div class="c-dom-axis mono">${n.basisEq}</div>
+         <p class="c-claim">${n.claim}</p>
+         <div class="basis-panel">
+           <div class="basis-head mono">
+-            <span>BASIS DECOMPOSITION</span>
++            <span>HOW MUCH IT IS TIED</span>
+             <span class="basis-eq">${n.basisEq}</span>
+           </div>
+           <div class="basis-bars">${basisCols}</div>
+@@ -128,20 +125,20 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+           <div class="factor-list">${factorRows}</div>
+           <div class="c-conduits-mid">
+             <div class="cm-head mono">
+-              <span>CAUSAL CONDUITS</span>
++              <span>ITS TIES</span>
+               <span>←${inCount} IN · ${outCount}→ OUT</span>
+             </div>
+             ${buildMidConduitsHtml(n, graph)}
+           </div>
+           <div class="c-peers-mid">
+             <div class="cm-head mono">
+-              <span>5D BASIS PEERS</span>
+-              <span>‖v‖ ${normMag}</span>
++              <span>IN THE SAME GROUP</span>
++              <span>${deckLabel}</span>
+             </div>
+-            <div class="c-peers-list">${buildBasisPeersHtml(n, graph, 2)}</div>
++            <div class="c-peers-list">${buildGroupPeersHtml(n, graph, 2)}</div>
+           </div>
+           <div class="c-foot mono">
+-            <span>${n.precedent}</span>
++            <span>${n.now[0]}</span>
+             <span class="c-deg">←${inCount} · ${outCount}→</span>
+           </div>
+         </div>
+@@ -150,8 +147,16 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+             <div class="full-col">
+               <div class="full-section">
+                 <div class="full-sec-head mono">
+-                  <span>5D ORTHOGONAL BASIS PROJECTION</span>
+-                  <span>${n.basisEq} · ‖v‖ ${normMag}</span>
++                  <span>WHERE IT STANDS NOW</span>
++                  <span>${n.tension ? "WAITS ON THE AUTHOR" : ""}</span>
++                </div>
++                <div class="full-now">${n.now.map((s) => `<p>${s}</p>`).join("")}</div>
++                <div class="c-peers-list">${buildWaysHtml(n)}</div>
++              </div>
++              <div class="full-section">
++                <div class="full-sec-head mono">
++                  <span>HOW MUCH IT IS TIED</span>
++                  <span>A FULL BAR IS THE MOST THERE IS</span>
+                 </div>
+                 <div class="full-vec-grid">
+                   ${buildRadarSvg(n)}
+@@ -160,39 +165,39 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+               </div>
+               <div class="full-section">
+                 <div class="full-sec-head mono">
+-                  <span>WEIGHTED CAUSAL FACTORS</span>
+-                  <span>Σ WEIGHT = 1.00</span>
++                  <span>WHAT ITS TIES ARE</span>
++                  <span>${tiesInWords(n)}</span>
+                 </div>
+                 <div class="full-factors">${fullFactorRows}</div>
+               </div>
+               <div class="full-section full-peers-section">
+                 <div class="full-sec-head mono">
+-                  <span>5D VECTOR PEERS · TOP COSINE</span>
+-                  <span>CLICK OR PINCH TO TRAVERSE</span>
++                  <span>IN THE SAME GROUP</span>
++                  <span>TAP TO GO THERE</span>
+                 </div>
+-                <div class="c-peers-list">${buildBasisPeersHtml(n, graph, 3)}</div>
++                <div class="c-peers-list">${buildGroupPeersHtml(n, graph, 3)}</div>
+               </div>
+             </div>
+             <div class="full-col">
+               <div class="full-section">
+                 <div class="full-sec-head mono">
+-                  <span>CAUSAL CONDUITS · TRAVERSE</span>
++                  <span>ITS TIES · TAP TO GO THERE</span>
+                   <span>←${inCount} IN · ${outCount}→ OUT</span>
+                 </div>
+                 <div class="conduit-list">${buildFullConduitsHtml(n, graph)}</div>
+               </div>
+               <div class="full-section full-2hop-section">
+                 <div class="full-sec-head mono">
+-                  <span>SECOND-ORDER REACH · 2-HOP</span>
+-                  <span>INDIRECT COUPLING</span>
++                  <span>TWO STEPS AWAY</span>
++                  <span>THROUGH WHAT IT IS TIED TO</span>
+                 </div>
+                 <div class="c-peers-list">${buildTwoHopHtml(n, graph)}</div>
+               </div>
+             </div>
+           </div>
+           <div class="full-foot mono">
+-            <span>Precedent: ${n.precedent}</span>
+-            <span>SCROLL OR CLOSE ZOOM CALIPER TO RETURN</span>
++            <span>${deckLabel}</span>
++            <span>ZOOM OUT TO RETURN</span>
+           </div>
+         </div>
+       </div>
+@@ -224,6 +229,12 @@ export function mountScene(dom: DomRefs, graph: GraphData, reveal: RevealEngine,
+       actions.exitFullPanel();
+       return;
+     }
++    const way = target?.closest<HTMLElement>("[data-way]")?.dataset.way;
++    if (way) {
++      e.stopPropagation();
++      window.open(way, "_blank", "noopener");
++      return;
++    }
+     const jumpBtn = target?.closest<HTMLElement>("[data-jump-id]");
+     if (jumpBtn?.dataset.jumpId) {
+       e.stopPropagation();
+@@ -249,7 +260,7 @@ export function syncBasisHighlights(dom: DomRefs, state: AppState, graph: GraphD
+     const card = nodeEls.get(n.id);
+     if (!card) continue;
+     card.scoreEl.textContent =
+-      !sortActive || state.activeBasis < 0 ? `σ ${n.sigma.toFixed(2)}` : `${BASIS[state.activeBasis].sym} ${n.v[state.activeBasis].toFixed(2)}`;
++      !sortActive || state.activeBasis < 0 ? `${tiesInWords(n)}` : `${BASIS[state.activeBasis].sym} ${n.counts[state.activeBasis]}`;
+     for (const col of card.basisCols) {
+       col.classList.toggle("is-active-sort", sortActive && !isCustom && parseInt(col.dataset.bidx ?? "-1", 10) === state.activeBasis);
+     }
+@@ -291,7 +302,7 @@ function buildRadarSvg(n: ConceptNode): string {
+     return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="${i === n.domIdx ? strokeCol : "var(--fg-muted)"}">${b.sym}</text>`;
+   }).join("");
+ 
+-  return `<svg class="radar-svg" viewBox="0 0 120 120" aria-hidden="true">
++  return `<svg class="radar-svg" viewBox="-14 0 148 120" aria-hidden="true">
+     <polygon points="${ringPoly(0.33)}" fill="none" stroke="var(--border)" stroke-width="0.75"/>
+     <polygon points="${ringPoly(0.66)}" fill="none" stroke="var(--border)" stroke-width="0.75"/>
+     <polygon points="${ringPoly(1.0)}" fill="none" stroke="var(--border-strong)" stroke-width="0.85"/>
+@@ -302,25 +313,23 @@ function buildRadarSvg(n: ConceptNode): string {
+   </svg>`;
+ }
+ 
+-function buildFullConduitsHtml(n: ConceptNode, { edges, nodeMap, edgeCosines }: GraphData): string {
++function buildFullConduitsHtml(n: ConceptNode, { edges, nodeMap }: GraphData): string {
+   const rows: string[] = [];
+   for (let i = 0; i < edges.length; i++) {
+     const [fromId, toId, verb, weight, mechNote] = edges[i];
+     if (fromId !== n.id && toId !== n.id) continue;
+     const isOut = fromId === n.id;
+     const peer = nodeMap.get(isOut ? toId : fromId)!;
+-    const wtSign = weight >= 0 ? `+${weight.toFixed(2)}` : `${weight.toFixed(2)}`;
+-    const isTens = (isOut && n.tension) || (!isOut && peer.tension);
++    const isTens = weight < 0;
+     const cls = `conduit-jump ${isTens ? "is-tens" : isOut ? "is-out" : "is-in"}`;
+     rows.push(`
+       <button type="button" class="${cls}" data-jump-id="${peer.id}">
+         <span class="cj-top">
+           <span class="cj-title">
+-            <span class="cj-dir mono">${isOut ? `→ ${verb}` : `← ${verb}`}</span>
+-            <span class="mono" style="color:var(--fg-muted);font-size:9px">${peer.id}</span>
++            <span class="cj-dir mono">${isOut ? `→ ${verb}` : `← ${verb} it`}</span>
+             <span>${peer.title}</span>
+           </span>
+-          <span class="cj-metrics mono">${wtSign} · cos ${edgeCosines[i].toFixed(2)}</span>
++          <span class="cj-metrics mono"></span>
+         </span>
+         <span class="cj-mech">${mechNote}</span>
+       </button>`);
+@@ -328,30 +337,28 @@ function buildFullConduitsHtml(n: ConceptNode, { edges, nodeMap, edgeCosines }:
+   return rows.join("");
+ }
+ 
+-function buildMidConduitsHtml(n: ConceptNode, { edges, nodeMap, edgeCosines }: GraphData): string {
+-  const items: Array<{ isOut: boolean; peer: ConceptNode; verb: string; weight: number; mechNote: string; cos: number }> = [];
++function buildMidConduitsHtml(n: ConceptNode, { edges, nodeMap }: GraphData): string {
++  const items: Array<{ isOut: boolean; peer: ConceptNode; verb: string; weight: number; mechNote: string }> = [];
+   for (let i = 0; i < edges.length; i++) {
+     const [fromId, toId, verb, weight, mechNote] = edges[i];
+     if (fromId !== n.id && toId !== n.id) continue;
+     const isOut = fromId === n.id;
+-    items.push({ isOut, peer: nodeMap.get(isOut ? toId : fromId)!, verb, weight, mechNote, cos: edgeCosines[i] });
++    items.push({ isOut, peer: nodeMap.get(isOut ? toId : fromId)!, verb, weight, mechNote });
+   }
+-  items.sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));
++  items.sort((a, b) => b.peer.ties - a.peer.ties);
+   return items
+     .slice(0, 5)
+     .map((it, idx) => {
+-      const wtSign = it.weight >= 0 ? `+${it.weight.toFixed(2)}` : `${it.weight.toFixed(2)}`;
+-      const isTens = (it.isOut && n.tension) || (!it.isOut && it.peer.tension);
++      const isTens = it.weight < 0;
+       const cls = `cm-row ${isTens ? "is-tens" : it.isOut ? "is-out" : "is-in"}${idx === 2 ? " is-rank-3" : idx >= 3 ? " is-extra" : ""}`;
+       return `
+         <button type="button" class="${cls}" data-jump-id="${it.peer.id}">
+           <span class="cm-top">
+             <span class="cm-left">
+-              <span class="cm-dir mono">${it.isOut ? `→ ${it.verb}` : `← ${it.verb}`}</span>
+-              <span class="mono" style="color:var(--fg-muted);font-size:8.5px">${it.peer.id}</span>
++              <span class="cm-dir mono">${it.isOut ? `→ ${it.verb}` : `← ${it.verb} it`}</span>
+               <span>${it.peer.short}</span>
+             </span>
+-            <span class="cm-wt mono">${wtSign}</span>
++            <span class="cm-wt mono"></span>
+           </span>
+           <span class="cm-mech">${it.mechNote}</span>
+         </button>`;
+@@ -359,20 +366,18 @@ function buildMidConduitsHtml(n: ConceptNode, { edges, nodeMap, edgeCosines }: G
+     .join("");
+ }
+ 
+-function buildBasisPeersHtml(n: ConceptNode, { nodes }: GraphData, limit = 3): string {
++function buildGroupPeersHtml(n: ConceptNode, { nodes }: GraphData, limit = 3): string {
+   return nodes
+-    .filter((m) => m.id !== n.id)
+-    .map((m) => ({ m, cos: cosineSim(n.v, m.v) }))
+-    .sort((a, b) => b.cos - a.cos)
++    .filter((m) => m.id !== n.id && m.deck === n.deck)
++    .sort((a, b) => b.ties - a.ties)
+     .slice(0, limit)
+     .map(
+-      ({ m, cos }) => `
++      (m) => `
+       <button type="button" class="peer-row" data-jump-id="${m.id}">
+         <span class="pr-left">
+-          <span class="mono" style="color:var(--fg-muted);font-size:8.5px">${m.id}</span>
+           <span>${m.title}</span>
+         </span>
+-        <span class="pr-cos mono">cos ${cos.toFixed(2)} · ${BASIS[m.domIdx].sym}</span>
++        <span class="pr-cos mono">${tiesInWords(m)}</span>
+       </button>`,
+     )
+     .join("");
+@@ -386,11 +391,9 @@ function buildTwoHopHtml(n: ConceptNode, { neighbors, nodeMap }: GraphData): str
+     for (const farId of neighbors.get(midId) ?? []) {
+       if (farId === n.id || direct.has(farId)) continue;
+       const farNode = nodeMap.get(farId)!;
+-      const score = cosineSim(n.v, farNode.v);
+       const existing = bestBridge.get(farId);
+-      if (!existing || score > existing.score) {
+-        bestBridge.set(farId, { farNode, midNode, score });
+-      }
++      if (existing) existing.score++;
++      else bestBridge.set(farId, { farNode, midNode, score: 1 });
+     }
+   }
+   return [...bestBridge.values()]
+@@ -400,11 +403,17 @@ function buildTwoHopHtml(n: ConceptNode, { neighbors, nodeMap }: GraphData): str
+       ({ farNode, midNode, score }) => `
+       <button type="button" class="peer-row" data-jump-id="${farNode.id}">
+         <span class="pr-left">
+-          <span class="mono" style="color:var(--fg-muted);font-size:8.5px">via ${midNode.id} →</span>
++          <span class="mono" style="color:var(--fg-muted);font-size:8.5px">via ${midNode.short}${score > 1 ? ` and ${score - 1} more` : ""} →</span>
+           <span>${farNode.title}</span>
+         </span>
+-        <span class="pr-cos mono">cos ${score.toFixed(2)}</span>
++        <span class="pr-cos mono">${score === 1 ? "1 way" : `${score} ways`}</span>
+       </button>`,
+     )
+     .join("");
+ }
++
++function buildWaysHtml(n: ConceptNode): string {
++  return n.ways
++    .map(([says, url]) => `<button type="button" class="peer-row" data-way="${url}"><span class="pr-left"><span>${says}</span></span><span class="pr-cos mono">↗</span></button>`)
++    .join("");
++}
+diff --git a/src/holistic/data.ts b/src/holistic/data.ts
+index 67c2f37..1e61a3a 100644
+--- a/src/holistic/data.ts
++++ b/src/holistic/data.ts
+@@ -1,577 +1,136 @@
+-// =========================================================================
+-// 5D Orthogonal Epistemic Basis, Dreyfuss Kind Glyphs & Graph Model
+-// =========================================================================
++// The overview's things in the shape Continuous UI takes. The rows come from things.json, which one-overview's Racket
++// writes; how each place stands now comes from the branch `now`. Nothing here is made up: a number is a count of rows,
++// and what could not be read says so.
++
++import type { BasisDef, ConceptEdge, ConceptNode, DomainAnchor, GraphData, LayoutId, RawConceptNode } from "./types.ts";
++
++interface ThingRow {
++  id: string;
++  name: string;
++  line: string;
++  sort: string;
++  nature: string;
++  note: string;
++  group: number;
++  also: string[];
++  x: number;
++  y: number;
++  counts: number[];
++  home: string | null;
++  site: string;
++  page: string;
++}
++interface Overview {
++  now: string;
++  world: [number, number];
++  cell: [number, number];
++  centre: string;
++  tour: string[];
++  counts: BasisDef[];
++  groups: { id: string; title: string; x: number; y: number }[];
++  kinds: { says: string; means: string }[];
++  things: ThingRow[];
++  ties: [from: string, to: string, kind: number][];
++}
++interface PlaceNow {
++  says: string[];
++  waits: unknown[];
++}
+ 
+-import type { BasisDef, ConceptEdge, ConceptNode, DomainAnchor, GraphData, LayoutId, NodeKind, RawConceptNode } from "./types.ts";
++const overview: Overview = await (await fetch("things.json")).json();
++const now = await readNow(overview.now);
+ 
+-export const WORLD_W = 480;
+-export const WORLD_H = 780;
++export const WORLD_W = overview.world[0];
++export const WORLD_H = overview.world[1];
++export const CELL_W = overview.cell[0];
++export const CELL_H = overview.cell[1];
++export const CENTRE = overview.centre;
++export const TOUR_PATH: readonly string[] = overview.tour;
++export const BASIS: readonly BasisDef[] = overview.counts;
+ 
+ export const LAYOUTS: readonly LayoutId[] = ["constellation", "sunburst", "grid", "spectra"];
+ export const LAYOUT_NAMES: Readonly<Record<LayoutId, string>> = {
+-  constellation: "STELLAR",
++  constellation: "GROUPS",
+   sunburst: "ORBIT",
+   grid: "MATRIX",
+   spectra: "SPECTRA",
+ };
+ 
+-export const TOUR_PATH: readonly string[] = ["CL-01", "TH-02", "HF-02", "HF-03", "AU-01", "AU-02", "AU-03", "MS-05", "PR-03"];
++// The largest count of each sort, which a full bar stands for; the last is of all ties.
++const largest = BASIS.map((_, i) => Math.max(1, ...overview.things.map((t) => t.counts[i])));
++const tiesOf = new Map<string, number>(overview.things.map((t) => [t.id, 0]));
++for (const [from, to] of overview.ties) {
++  tiesOf.set(from, tiesOf.get(from)! + 1);
++  tiesOf.set(to, tiesOf.get(to)! + 1);
++}
++const mostTies = Math.max(1, ...tiesOf.values());
+ 
+-export const BASIS: readonly BasisDef[] = [
+-  { sym: "Φ₁", code: "MASS", name: "Mass & Logistics" },
+-  { sym: "Φ₂", code: "THRM", name: "Thermal & Energy" },
+-  { sym: "Φ₃", code: "BIO", name: "Bio-Ecological" },
+-  { sym: "Φ₄", code: "COGN", name: "Human Factors" },
+-  { sym: "Φ₅", code: "AUTO", name: "Autonomy & Control" },
+-];
++/** The count a bar's length stands for: `share` of the largest there is. */
++export const countOf = (share: number, basis: number): number => Math.round(share * (basis < 0 ? mostTies : largest[basis]));
++export const tiesInWords = (n: ConceptNode): string => (n.ties === 1 ? "1 tie" : `${n.ties} ties`);
+ 
+-export const KIND_GLYPHS: Readonly<Record<NodeKind, string>> = {
+-  SYNTHESIS:
+-    '<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg>',
+-  TENSION:
+-    '<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><polygon points="6,1.2 10.8,6 6,10.8 1.2,6"/><line x1="6" y1="3.6" x2="6" y2="8.4"/></svg>',
+-  MECHANISM:
+-    '<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="2.6" cy="6" r="1.6"/><circle cx="9.4" cy="6" r="1.6"/><line x1="4.2" y1="6" x2="7.8" y2="6"/></svg>',
+-  CONSTRAINT:
+-    '<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4.2 1.8 H1.8 V10.2 H4.2 M7.8 1.8 H10.2 V10.2 H7.8"/><line x1="4.2" y1="6" x2="7.8" y2="6"/></svg>',
+-  HYPOTHESIS:
+-    '<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="6" cy="6" r="4.5" stroke-dasharray="2.5 2"/><circle cx="6" cy="6" r="1.2" fill="currentColor"/></svg>',
+-  MITIGATION:
+-    '<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><polygon points="6,1.6 10.5,9.8 1.5,9.8"/></svg>',
++const NATURE_GLYPHS: Readonly<Record<string, string>> = {
++  evidence: '<circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/>',
++  "thing-at-rest": '<circle cx="2.6" cy="6" r="1.6"/><circle cx="9.4" cy="6" r="1.6"/><line x1="4.2" y1="6" x2="7.8" y2="6"/>',
++  place: '<path d="M4.2 1.8 H1.8 V10.2 H4.2 M7.8 1.8 H10.2 V10.2 H7.8"/><line x1="4.2" y1="6" x2="7.8" y2="6"/>',
++  intent: '<circle cx="6" cy="6" r="4.5" stroke-dasharray="2.5 2"/><circle cx="6" cy="6" r="1.2" fill="currentColor"/>',
+ };
++export const glyphOf = (nature: string): string =>
++  `<svg class="kind-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25">${NATURE_GLYPHS[nature] ?? '<polygon points="6,1.6 10.5,9.8 1.5,9.8"/>'}</svg>`;
++
++const DOMAINS: readonly DomainAnchor[] = overview.groups.map((g, i) => ({ id: g.id, deck: i, label: escaped(g.title), short: escaped(g.title), x: g.x, y: g.y }));
++const EDGES: readonly ConceptEdge[] = overview.ties.map(([from, to, k]) => [from, to, escaped(overview.kinds[k].says), 1, escaped(overview.kinds[k].means)]);
++
++const RAW_NODES: readonly RawConceptNode[] = overview.things.map((t) => ({
++  id: t.id,
++  deck: t.group,
++  short: escaped(t.name),
++  title: escaped(t.name),
++  kind: escaped(t.note ? `${t.sort}, ${t.note}` : t.sort),
++  nature: t.nature,
++  also: t.also.map(escaped),
++  tension: (now?.[t.id]?.waits.length ?? 0) > 0,
++  x: t.x,
++  y: t.y,
++  v: t.counts.map((c, i) => c / largest[i]),
++  counts: t.counts,
++  ties: tiesOf.get(t.id)!,
++  claim: escaped(t.line),
++  factors: kindsOfTie(t.id),
++  now: now ? (now[t.id]?.says.map(escaped) ?? ["Not known: nothing was read of it."]) : ["Not known: how things stand could not be read just now."],
++  ways: (
++    [
++      ["Its home", t.home],
++      ["Its site", t.site],
++      ["Its page, with its links drawn", t.page],
++    ] as const
++  ).flatMap(([says, url]) => (url?.startsWith("https://") ? [[says, escaped(url)] as const] : [])),
++}));
++
++/** What its ties are, sort by sort: how many of each, and which part of them all that is. */
++function kindsOfTie(id: string): [string, number, number][] {
++  const mine = overview.ties.filter(([from, to]) => from === id || to === id);
++  return overview.kinds
++    .map((k, i): [string, number, number] => {
++      const count = mine.filter((e) => e[2] === i).length;
++      return [escaped(k.says), count / Math.max(1, mine.length), count];
++    })
++    .filter(([, , count]) => count > 0)
++    .sort((a, b) => b[2] - a[2]);
++}
+ 
+-const DOMAINS: readonly DomainAnchor[] = [
+-  { id: "D1", deck: 0, label: "Ecology", short: "Closed-Loop Ecology", x: 145, y: 34 },
+-  { id: "D2", deck: 1, label: "Thermal & Propulsion", short: "Thermal & Propulsion", x: 365, y: 128 },
+-  { id: "D3", deck: 2, label: "Human Factors", short: "Human Factors", x: 235, y: 312 },
+-  { id: "D4", deck: 3, label: "Governance", short: "Latency & Governance", x: 132, y: 522 },
+-  { id: "D5", deck: 4, label: "Resilience", short: "Resilience Architecture", x: 346, y: 626 },
+-];
+-
+-const RAW_NODES: readonly RawConceptNode[] = [
+-  // Deck 0: Ecology
+-  {
+-    id: "CL-01",
+-    deck: 0,
+-    short: "Bio Closure",
+-    title: "Bioregenerative Closure",
+-    kind: "SYNTHESIS",
+-    tension: false,
+-    x: 134,
+-    y: 78,
+-    v: [0.76, 0.34, 0.94, 0.28, 0.22],
+-    claim: "Closed O2/H2O loops slash resupply mass by 84%, coupling survival directly to biological stability.",
+-    factors: [
+-      ["Resupply mass reduction", 0.44],
+-      ["Metabolic transient lag", 0.34],
+-      ["Microbiome drift risk", 0.22],
+-    ],
+-    precedent: "Biosphere 2 (1991)",
+-  },
+-  {
+-    id: "CL-02",
+-    deck: 0,
+-    short: "Microbial Drift",
+-    title: "Microbial Drift",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 64,
+-    y: 146,
+-    v: [0.18, 0.28, 0.96, 0.24, 0.42],
+-    claim: "Unchecked microbiome evolution shifts gas exchange faster than passive scrubbers can absorb.",
+-    factors: [
+-      ["Nonlinear CO2 oscillation", 0.48],
+-      ["Heat-exchanger biofilm", 0.31],
+-      ["Nutrient lock-up", 0.21],
+-    ],
+-    precedent: "Mir / ISS Biofilm Studies",
+-  },
+-  {
+-    id: "CL-03",
+-    deck: 0,
+-    short: "Thermal-Bio Link",
+-    title: "Thermal-Bio Coupling",
+-    kind: "MECHANISM",
+-    tension: false,
+-    x: 196,
+-    y: 158,
+-    v: [0.24, 0.84, 0.82, 0.16, 0.28],
+-    claim: "Hydroponic transpiration rejects latent heat that directly loads cabin dehumidifiers and radiators.",
+-    factors: [
+-      ["Latent humidity spike", 0.46],
+-      ["Photoperiod thermal swing", 0.33],
+-      ["Condensate recovery load", 0.21],
+-    ],
+-    precedent: "ESA MELiSSA Program",
+-  },
+-  {
+-    id: "CL-04",
+-    deck: 0,
+-    short: "Chem Buffer",
+-    title: "Physicochemical Buffer",
+-    kind: "MITIGATION",
+-    tension: false,
+-    x: 92,
+-    y: 224,
+-    v: [0.68, 0.44, 0.72, 0.18, 0.56],
+-    claim: "Warm-standby Sabatier and electrolysis beds absorb biological transients without crew intervention.",
+-    factors: [
+-      ["Instant transient damping", 0.5],
+-      ["Spare mass penalty", 0.3],
+-      ["Standby power draw", 0.2],
+-    ],
+-    precedent: "ISS Hybrid ECLSS",
+-  },
+-  {
+-    id: "CL-05",
+-    deck: 0,
+-    short: "VOC Creep",
+-    title: "Trace Contaminant Creep",
+-    kind: "CONSTRAINT",
+-    tension: false,
+-    x: 244,
+-    y: 72,
+-    v: [0.22, 0.24, 0.78, 0.74, 0.31],
+-    claim: "Off-gassed VOCs accumulate below alarm thresholds yet steadily erode sleep and executive judgment.",
+-    factors: [
+-      ["Sub-alarm cognitive drag", 0.45],
+-      ["Catalyst saturation curve", 0.35],
+-      ["Continuous mass-spec duty", 0.2],
+-    ],
+-    precedent: "Submarine Human Factors",
+-  },
+-
+-  // Deck 1: Thermal & Propulsion
+-  {
+-    id: "TH-01",
+-    deck: 1,
+-    short: "Radiator Ceiling",
+-    title: "Radiator Area Bottleneck",
+-    kind: "CONSTRAINT",
+-    tension: false,
+-    x: 374,
+-    y: 76,
+-    v: [0.88, 0.96, 0.14, 0.08, 0.18],
+-    claim: "Vacuum heat rejection scales only with T⁴, making radiator wing mass the hard ceiling on power.",
+-    factors: [
+-      ["T⁴ radiative physics cap", 0.52],
+-      ["Micrometeoroid puncture", 0.28],
+-      ["Structural inertia load", 0.2],
+-    ],
+-    precedent: "NASA Kilopower / Prometheus",
+-  },
+-  {
+-    id: "TH-02",
+-    deck: 1,
+-    short: "Loop Cavitation",
+-    title: "Two-Phase Cavitation",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 336,
+-    y: 174,
+-    v: [0.32, 0.95, 0.12, 0.38, 0.78],
+-    claim: "Rapid reactor throttling triggers vapor pockets in liquid-metal manifolds faster than ground response.",
+-    factors: [
+-      ["Suction-head vapor collapse", 0.49],
+-      ["Pump impeller erosion", 0.29],
+-      ["Sub-second bypass demand", 0.22],
+-    ],
+-    precedent: "Liquid-Metal Reactor Loops",
+-  },
+-  {
+-    id: "PR-01",
+-    deck: 1,
+-    short: "Continuous Burn",
+-    title: "High-Isp Continuous Burn",
+-    kind: "MECHANISM",
+-    tension: false,
+-    x: 422,
+-    y: 236,
+-    v: [0.84, 0.88, 0.1, 0.22, 0.44],
+-    claim: "Low-thrust electric propulsion halves transit radiation dose while demanding uninterrupted thermal uptime.",
+-    factors: [
+-      ["Transit radiation cut", 0.42],
+-      ["Zero-margin radiator uptime", 0.36],
+-      ["Asymmetric abort window", 0.22],
+-    ],
+-    precedent: "VASIMR / Hall-Effect Missions",
+-  },
+-  {
+-    id: "PR-02",
+-    deck: 1,
+-    short: "Cryo Boil-Off",
+-    title: "Cryogenic Boil-Off",
+-    kind: "CONSTRAINT",
+-    tension: false,
+-    x: 312,
+-    y: 258,
+-    v: [0.82, 0.78, 0.16, 0.1, 0.34],
+-    claim: "Multi-month transit leaks stored hydrogen unless active cryocoolers share electrical headroom.",
+-    factors: [
+-      ["Cryocooler bus contention", 0.44],
+-      ["Sunshield attitude lock", 0.34],
+-      ["Ullage vent mass loss", 0.22],
+-    ],
+-    precedent: "Artemis Cryo Fluid Mgmt",
+-  },
+-  {
+-    id: "PR-03",
+-    deck: 1,
+-    short: "Shared HVDC Bus",
+-    title: "Zero-Margin Power Bus",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 406,
+-    y: 326,
+-    v: [0.54, 0.86, 0.42, 0.36, 0.68],
+-    claim: "Sharing one HVDC backbone across propulsion and habitat turns thermal trips into life-support hazards.",
+-    factors: [
+-      ["Cross-domain fault coupling", 0.47],
+-      ["Galvanic isolation speed", 0.32],
+-      ["Flywheel ride-through cap", 0.21],
+-    ],
+-    precedent: "Apollo 13 Bus Isolation",
+-  },
+-
+-  // Deck 2: Human Factors
+-  {
+-    id: "HF-01",
+-    deck: 2,
+-    short: "Circadian Drift",
+-    title: "Circadian Desynchrony",
+-    kind: "MECHANISM",
+-    tension: false,
+-    x: 78,
+-    y: 314,
+-    v: [0.1, 0.14, 0.64, 0.94, 0.26],
+-    claim: "Lack of solar zeitgebers and noisy shift handoffs steadily erode executive judgment past day 120.",
+-    factors: [
+-      ["Executive decision fatigue", 0.46],
+-      ["Spectral light desync", 0.32],
+-      ["Shift-handoff error cluster", 0.22],
+-    ],
+-    precedent: "Mars500 / Antarctic Winter",
+-  },
+-  {
+-    id: "HF-02",
+-    deck: 2,
+-    short: "Cognitive Tunnel",
+-    title: "Cognitive Tunneling",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 204,
+-    y: 356,
+-    v: [0.08, 0.36, 0.18, 0.96, 0.74],
+-    claim: "Under cascading alarms, operators fixate on one local gauge and lose sight of upstream causal topology.",
+-    factors: [
+-      ["Alarm-flood fixation", 0.48],
+-      ["Lost upstream visibility", 0.34],
+-      ["Time-compressed misdiagnosis", 0.18],
+-    ],
+-    precedent: "Three Mile Island / AF447",
+-  },
+-  {
+-    id: "HF-03",
+-    deck: 2,
+-    short: "Dreyfuss Legibility",
+-    title: "Ergonomic Legibility",
+-    kind: "SYNTHESIS",
+-    tension: false,
+-    x: 112,
+-    y: 408,
+-    v: [0.12, 0.18, 0.22, 0.98, 0.66],
+-    claim: "Instruments must match human perceptual bandwidth—unfolding focal precision while preserving peripheral context.",
+-    factors: [
+-      ["Focus+Context spatial memory", 0.45],
+-      ["Pre-attentive fault salience", 0.35],
+-      ["Zero decorative clutter", 0.2],
+-    ],
+-    precedent: "Henry Dreyfuss (1955)",
+-  },
+-  {
+-    id: "HF-04",
+-    deck: 2,
+-    short: "Crew Autonomy",
+-    title: "Crew Authority Shift",
+-    kind: "HYPOTHESIS",
+-    tension: false,
+-    x: 298,
+-    y: 398,
+-    v: [0.14, 0.16, 0.28, 0.88, 0.84],
+-    claim: "Once round-trip signal delay passes 15 minutes, rigid Earth micro-scheduling triggers operational friction.",
+-    factors: [
+-      ["Psychological ownership", 0.44],
+-      ["Ground-crew schedule clash", 0.34],
+-      ["Local priority adaptation", 0.22],
+-    ],
+-    precedent: "Skylab 4 (1973)",
+-  },
+-  {
+-    id: "HF-05",
+-    deck: 2,
+-    short: "Auto Complacency",
+-    title: "Automation Complacency",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 388,
+-    y: 454,
+-    v: [0.1, 0.22, 0.14, 0.9, 0.92],
+-    claim: "Reliable autopilot quietly atrophies crew mental models, slowing intervention during novel off-nominal cascades.",
+-    factors: [
+-      ["Manual skill atrophy", 0.46],
+-      ["Out-of-the-loop surprise", 0.36],
+-      ["Mode-confusion delay", 0.18],
+-    ],
+-    precedent: "Bainbridge (1983)",
+-  },
+-  {
+-    id: "HF-06",
+-    deck: 2,
+-    short: "Sensory Monotony",
+-    title: "Sensory Monotony",
+-    kind: "CONSTRAINT",
+-    tension: false,
+-    x: 72,
+-    y: 482,
+-    v: [0.36, 0.12, 0.44, 0.86, 0.14],
+-    claim: "Sterile, unchanging architectural volumes amplify isolation fatigue and narrow informal crew bandwidth.",
+-    factors: [
+-      ["Isolation mood decay", 0.45],
+-      ["Acoustic / tactile flatness", 0.32],
+-      ["Reconfigurable space cost", 0.23],
+-    ],
+-    precedent: "HI-SEAS Habitat Studies",
+-  },
+-
+-  // Deck 3: Latency & Governance
+-  {
+-    id: "AU-01",
+-    deck: 3,
+-    short: "Light-Time Delay",
+-    title: "Light-Time Latency",
+-    kind: "CONSTRAINT",
+-    tension: false,
+-    x: 198,
+-    y: 478,
+-    v: [0.12, 0.24, 0.14, 0.64, 0.96],
+-    claim: "Up to 22-minute one-way communication lag makes real-time Earth flight control physically impossible.",
+-    factors: [
+-      ["44m round-trip horizon", 0.52],
+-      ["Async telemetry divergence", 0.28],
+-      ["Local safety envelope", 0.2],
+-    ],
+-    precedent: "Deep Space Network Ops",
+-  },
+-  {
+-    id: "AU-02",
+-    deck: 3,
+-    short: "Graded Autonomy",
+-    title: "Graded Autonomy (L0–L4)",
+-    kind: "SYNTHESIS",
+-    tension: false,
+-    x: 278,
+-    y: 536,
+-    v: [0.16, 0.28, 0.2, 0.84, 0.98],
+-    claim: "Human-controlled automation scales smoothly from manual pass-through to steerable autopilot without lock-out.",
+-    factors: [
+-      ["Continuous L0–L4 spectrum", 0.44],
+-      ["Instant human intervention", 0.36],
+-      ["Explicit authority boundary", 0.2],
+-    ],
+-    precedent: "Sheridan-Verplanck Scale",
+-  },
+-  {
+-    id: "AU-03",
+-    deck: 3,
+-    short: "Causal Twin",
+-    title: "Causal Twin Verification",
+-    kind: "MECHANISM",
+-    tension: false,
+-    x: 148,
+-    y: 574,
+-    v: [0.2, 0.68, 0.34, 0.58, 0.92],
+-    claim: "Speculative forward simulation before actuator commits exposes hidden cross-system side effects in milliseconds.",
+-    factors: [
+-      ["Pre-computed fault branches", 0.48],
+-      ["Cross-domain impact check", 0.32],
+-      ["Sub-second cache hit", 0.2],
+-    ],
+-    precedent: "Apollo Flight Simulators",
+-  },
+-  {
+-    id: "AU-04",
+-    deck: 3,
+-    short: "Intent Opacity",
+-    title: "Opacity of AI Intent",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 74,
+-    y: 636,
+-    v: [0.08, 0.16, 0.12, 0.92, 0.88],
+-    claim: "When agents infer unstated crew goals silently, unexplained corrective moves erode trust and trigger overrides.",
+-    factors: [
+-      ["Partial-privacy mismatch", 0.46],
+-      ["Unexplained actuator move", 0.34],
+-      ["Trust calibration collapse", 0.2],
+-    ],
+-    precedent: "Interface Agent Theory",
+-  },
+-  {
+-    id: "AU-05",
+-    deck: 3,
+-    short: "Analog Fallback",
+-    title: "Graceful Degradation",
+-    kind: "MITIGATION",
+-    tension: false,
+-    x: 196,
+-    y: 666,
+-    v: [0.58, 0.52, 0.34, 0.48, 0.82],
+-    claim: "Mechanical bypasses and local manual modes preserve survivability even under total flight-computer partition.",
+-    factors: [
+-      ["Physical bus disconnects", 0.44],
+-      ["Passive pressure relief", 0.34],
+-      ["Zero-software safe core", 0.22],
+-    ],
+-    precedent: "Soyuz / Apollo Analog Core",
+-  },
+-
+-  // Deck 4: Resilience Architecture
+-  {
+-    id: "MS-01",
+-    deck: 4,
+-    short: "Mass Trade-off",
+-    title: "Mass vs. Redundancy",
+-    kind: "TENSION",
+-    tension: true,
+-    x: 406,
+-    y: 552,
+-    v: [0.96, 0.54, 0.44, 0.18, 0.36],
+-    claim: "Every kilogram of backup hardware directly taxes delta-V margin, preventing naive triple-duplication.",
+-    factors: [
+-      ["Rocket equation exponent", 0.5],
+-      ["Dissimilar backup preference", 0.3],
+-      ["Common-mode elimination", 0.2],
+-    ],
+-    precedent: "Tsiolkovsky Mass Budgets",
+-  },
+-  {
+-    id: "MS-02",
+-    deck: 4,
+-    short: "In-Situ Loop",
+-    title: "In-Situ Resource Loop",
+-    kind: "HYPOTHESIS",
+-    tension: false,
+-    x: 332,
+-    y: 604,
+-    v: [0.92, 0.72, 0.48, 0.16, 0.54],
+-    claim: "Synthesizing water and propellant locally breaks Earth logistics tethers while adding surface dust risks.",
+-    factors: [
+-      ["Logistics tether break", 0.46],
+-      ["Electrolysis power spike", 0.32],
+-      ["Regolith seal abrasion", 0.22],
+-    ],
+-    precedent: "Perseverance MOXIE (2021)",
+-  },
+-  {
+-    id: "MS-03",
+-    deck: 4,
+-    short: "Storm Shelter",
+-    title: "Radiation Storm Shelter",
+-    kind: "CONSTRAINT",
+-    tension: false,
+-    x: 414,
+-    y: 666,
+-    v: [0.74, 0.32, 0.68, 0.72, 0.3],
+-    claim: "Solar particle events demand rapid crew retreat into water-jacketed cores without losing system visibility.",
+-    factors: [
+-      ["Dual-use H2O wall mass", 0.44],
+-      ["Portable optical HUD sync", 0.34],
+-      ["SPE alert lead time", 0.22],
+-    ],
+-    precedent: "ISS Storm Shelter Protocol",
+-  },
+-  {
+-    id: "MS-04",
+-    deck: 4,
+-    short: "Modular Repair",
+-    title: "Modular Repairability",
+-    kind: "MITIGATION",
+-    tension: false,
+-    x: 312,
+-    y: 696,
+-    v: [0.8, 0.38, 0.34, 0.56, 0.46],
+-    claim: "Standardized replaceable units and onboard fabrication prevent component wear from forcing mission abort.",
+-    factors: [
+-      ["Common connector taxonomy", 0.44],
+-      ["On-orbit additive spares", 0.34],
+-      ["Crew EVA repair time", 0.22],
+-    ],
+-    precedent: "ISS Orbital Replaceable Units",
+-  },
+-  {
+-    id: "MS-05",
+-    deck: 4,
+-    short: "Shared Model",
+-    title: "Resilient Synthesis",
+-    kind: "SYNTHESIS",
+-    tension: false,
+-    x: 236,
+-    y: 742,
+-    v: [0.44, 0.56, 0.54, 0.9, 0.94],
+-    claim: "Safety emerges not from zero-fault perfection, but from transparent causal alignment between crew, habitat, and AI.",
+-    factors: [
+-      ["Shared causal mental model", 0.46],
+-      ["Graded steering resilience", 0.32],
+-      ["Fast anomaly legibility", 0.22],
+-    ],
+-    precedent: "Hollnagel Resilience Eng.",
+-  },
+-];
+-
+-const EDGES: readonly ConceptEdge[] = [
+-  ["CL-02", "CL-01", "destabilizes", -0.82, "gas-exchange drift breaks closure"],
+-  ["CL-03", "TH-01", "loads", +0.68, "latent cabin heat hits radiator"],
+-  ["CL-04", "CL-02", "absorbs", -0.76, "warm standby buffers CO2 swings"],
+-  ["CL-05", "HF-01", "aggravates", +0.62, "sub-alarm VOCs degrade sleep"],
+-  ["CL-01", "CL-03", "couples", +0.74, "crop bays reject transpiration heat"],
+-  ["CL-01", "MS-01", "relieves", -0.84, "cuts Earth consumables mass"],
+-
+-  ["TH-01", "PR-01", "caps", -0.88, "T⁴ rejection bounds max thrust"],
+-  ["TH-02", "TH-01", "degrades", -0.79, "vapor pockets cut heat transfer"],
+-  ["PR-01", "TH-02", "triggers", +0.84, "throttle ramp drops suction head"],
+-  ["PR-02", "PR-03", "loads", +0.71, "cryocoolers contend for HVDC bus"],
+-  ["TH-02", "PR-03", "cascades", +0.86, "pump trip surges shared backbone"],
+-  ["PR-03", "CL-04", "threatens", -0.74, "bus brownout drops standby beds"],
+-  ["PR-01", "MS-03", "reduces", -0.66, "faster transit cuts SPE exposure"],
+-
+-  ["HF-01", "HF-02", "amplifies", +0.78, "fatigue narrows attention span"],
+-  ["TH-02", "HF-02", "floods", +0.85, "thermal cascade spawns alarm storm"],
+-  ["HF-03", "HF-02", "mitigates", -0.82, "focus+context preserves causal map"],
+-  ["HF-06", "HF-01", "worsens", +0.64, "monotony erodes sleep architecture"],
+-  ["AU-01", "HF-04", "forces", +0.91, "22m lag breaks ground command"],
+-  ["HF-04", "AU-02", "motivates", +0.8, "crew needs adjustable authority"],
+-  ["HF-05", "HF-02", "worsens", +0.76, "atrophied model slows diagnosis"],
+-  ["AU-02", "HF-05", "counters", -0.81, "graded modes keep crew engaged"],
+-  ["AU-04", "HF-04", "erodes", -0.79, "silent agent actions break trust"],
+-  ["HF-03", "AU-04", "clarifies", -0.86, "legible diffs expose AI intent"],
+-
+-  ["AU-01", "AU-03", "requires", +0.88, "no ground rehearsal in real time"],
+-  ["AU-03", "TH-02", "anticipates", -0.83, "forward sim catches cavitation early"],
+-  ["AU-03", "AU-02", "informs", +0.79, "speculative cache feeds L2–L4"],
+-  ["AU-04", "AU-02", "constrains", -0.72, "opacity limits safe autonomy tier"],
+-  ["AU-05", "PR-03", "isolates", -0.84, "physical relays shield habitat bus"],
+-  ["AU-05", "HF-05", "backs up", -0.69, "analog fallback survives partition"],
++async function readNow(url: string): Promise<Record<string, PlaceNow> | null> {
++  try {
++    const answer = await fetch(url, { signal: AbortSignal.timeout(3000) });
++    return answer.ok ? (await answer.json()).places : null;
++  } catch {
++    return null;
++  }
++}
+ 
+-  ["MS-01", "CL-04", "constrains", -0.68, "backup hardware taxes delta-V"],
+-  ["MS-01", "MS-04", "favors", +0.75, "modular spares beat duplication"],
+-  ["MS-02", "MS-01", "relieves", -0.77, "local mass breaks launch ceiling"],
+-  ["MS-02", "PR-02", "replenishes", +0.72, "offsets transit propellant boil-off"],
+-  ["MS-03", "HF-03", "requires", +0.69, "portable HUD needed in storm core"],
+-  ["MS-04", "AU-05", "enables", +0.74, "field-swappable analog assemblies"],
+-  ["AU-02", "MS-05", "anchors", +0.9, "human-steered graded autonomy"],
+-  ["HF-03", "MS-05", "anchors", +0.89, "perceptual legibility under stress"],
+-  ["AU-03", "MS-05", "validates", +0.84, "continuous causal verification"],
+-];
++function escaped(text: string): string {
++  return text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
++}
+ 
+ export function createGraphData(): GraphData {
+   const nodes: ConceptNode[] = RAW_NODES.map((raw) => ({
+@@ -588,9 +147,9 @@ export function createGraphData(): GraphData {
+     curW: 104,
+     curH: 26,
+     inited: false,
+-    sigma: 0,
+-    domIdx: 0,
+-    basisEq: "",
++    sigma: raw.ties / mostTies,
++    domIdx: Math.max(0, raw.v.indexOf(Math.max(...raw.v))),
++    basisEq: `used by ${raw.counts[0]} · uses ${raw.counts[1]}`,
+     tx: 0,
+     ty: 0,
+   }));
+@@ -602,39 +161,13 @@ export function createGraphData(): GraphData {
+   const adjList = new Map<string, string[]>(nodes.map((n) => [n.id, []]));
+ 
+   for (const [a, b] of EDGES) {
+-    outDeg.set(a, (outDeg.get(a) ?? 0) + 1);
+-    inDeg.set(b, (inDeg.get(b) ?? 0) + 1);
+-    neighbors.get(a)?.add(b);
+-    neighbors.get(b)?.add(a);
+-    adjList.get(a)?.push(b);
+-    adjList.get(b)?.push(a);
+-  }
+-
+-  let maxDeg = 1;
+-  for (const n of nodes) maxDeg = Math.max(maxDeg, (inDeg.get(n.id) ?? 0) + (outDeg.get(n.id) ?? 0));
+-
+-  for (const n of nodes) {
+-    const deg = (inDeg.get(n.id) ?? 0) + (outDeg.get(n.id) ?? 0);
+-    const normV = Math.hypot(...n.v);
+-    n.sigma = Math.min(0.99, 0.36 + 0.56 * (deg / maxDeg) + (n.kind === "SYNTHESIS" ? 0.06 : 0));
+-    n.domIdx = n.v.indexOf(Math.max(...n.v));
+-    const ranked = n.v.map((val, idx) => ({ val: val / normV, idx })).sort((a, b) => b.val - a.val);
+-    n.basisEq = `${ranked[0].val.toFixed(2)}${BASIS[ranked[0].idx].sym} + ${ranked[1].val.toFixed(2)}${BASIS[ranked[1].idx].sym}`;
++    outDeg.set(a, outDeg.get(a)! + 1);
++    inDeg.set(b, inDeg.get(b)! + 1);
++    neighbors.get(a)!.add(b);
++    neighbors.get(b)!.add(a);
++    adjList.get(a)!.push(b);
++    adjList.get(b)!.push(a);
+   }
+ 
+-  const edgeCosines = EDGES.map(([a, b]) => cosineSim(nodeMap.get(a)!.v, nodeMap.get(b)!.v));
+-
+-  return { nodes, edges: EDGES, domains: DOMAINS, nodeMap, inDeg, outDeg, neighbors, adjList, edgeCosines };
+-}
+-
+-export function cosineSim(va: readonly number[], vb: readonly number[]): number {
+-  let dot = 0;
+-  let ma = 0;
+-  let mb = 0;
+-  for (let i = 0; i < va.length; i++) {
+-    dot += va[i] * vb[i];
+-    ma += va[i] * va[i];
+-    mb += vb[i] * vb[i];
+-  }
+-  return dot / Math.max(1e-6, Math.sqrt(ma * mb));
++  return { nodes, edges: EDGES, domains: DOMAINS, nodeMap, inDeg, outDeg, neighbors, adjList };
+ }
+diff --git a/src/holistic/gesture.ts b/src/holistic/gesture.ts
+index 7ab5ed2..a2d2e53 100644
+--- a/src/holistic/gesture.ts
++++ b/src/holistic/gesture.ts
+@@ -14,7 +14,7 @@ import { clamp, clamp01 } from "./layouts.ts";
+ import type { AppState, GestureController, HandSide, InteractionController, Point2D, ProjectedHand } from "./types.ts";
+ 
+ const WASM_BASE_PATH = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/mediapipe/wasm`;
+-const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
++const MODEL_URL = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/mediapipe/hand_landmarker.task`;
+ 
+ const MIN_GESTURE_ZOOM = 1.0;
+ const MIN_SPAN = 0.22;
+diff --git a/src/holistic/interaction.ts b/src/holistic/interaction.ts
+index 7f63eb1..fde1be6 100644
+--- a/src/holistic/interaction.ts
++++ b/src/holistic/interaction.ts
+@@ -173,7 +173,7 @@ export function createInteractionController({ state, dom, scene, graph, reveal,
+     state.cam.baseScale = s;
+     state.cam.targetZoom = s;
+     state.cam.targetPanX = isSpectra(state.layout) ? 0 : (v.width - WORLD_W * s) / 2;
+-    state.cam.targetPanY = isSpectra(state.layout) ? 0 : (v.height - WORLD_H * s) / 2;
++    state.cam.targetPanY = isSpectra(state.layout) ? computeBoundedPan(0, Infinity, s, s, state.layout, v.width, v.height, null, nodes.length).panY : (v.height - WORLD_H * s) / 2;
+     if (immediate) {
+       state.cam.zoom = state.cam.targetZoom;
+       state.cam.panX = state.cam.targetPanX;
+@@ -1014,6 +1014,8 @@ export function createInteractionController({ state, dom, scene, graph, reveal,
+   viewport.addEventListener(
+     "wheel",
+     (e) => {
++      const long = !e.ctrlKey && e.target instanceof Element ? e.target.closest(".c-full") : null;
++      if (long && long.scrollHeight > long.clientHeight + 1 && (e.deltaY > 0 || long.scrollTop > 0)) return;
+       e.preventDefault();
+       const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.008 : 0.0017));
+       const targetEl = e.target instanceof Element ? e.target : null;
+diff --git a/src/holistic/layouts.test.ts b/src/holistic/layouts.test.ts
+deleted file mode 100644
+index 111dc55..0000000
+--- a/src/holistic/layouts.test.ts
++++ /dev/null
+@@ -1,141 +0,0 @@
+-import { describe, expect, it } from "vitest";
+-import { BASIS, LAYOUTS, createGraphData, cosineSim } from "./data.ts";
+-import { computeBoundedPan, computeLayoutTargets, getContentWorldBounds, getSpectraRails, nodeMetric } from "./layouts.ts";
+-import type { AppState } from "./types.ts";
+-
+-function makeMinimalState(overrides: Partial<AppState> = {}): AppState {
+-  return {
+-    layout: "constellation",
+-    activeBasis: -1,
+-    sunburstCenterId: "HF-02",
+-    lensRadius: 162,
+-    attSpeed: 17,
+-    tourEnabled: false,
+-    view: { left: 0, top: 0, width: 480, height: 780 },
+-    cam: { panX: 0, panY: 0, zoom: 1, baseScale: 1, targetZoom: 1, targetPanX: 0, targetPanY: 0 },
+-    lens: { x: 240, y: 320, tx: 240, ty: 320, strength: 0, targetStrength: 0 },
+-    zoomPivot: { x: 240, y: 320 },
+-    palette: {
+-      accentRgb: "56, 232, 255",
+-      tensionRgb: "255, 77, 61",
+-      inflowRgb: "122, 168, 255",
+-      gridRgb: "162, 194, 230",
+-      border: "#192330",
+-      borderStrong: "#2d3f56",
+-    },
+-    pointerInside: false,
+-    pointerSource: null,
+-    activePressSource: null,
+-    panning: false,
+-    panLast: { x: 0, y: 0 },
+-    spaceHeld: false,
+-    spaceUsedForPan: false,
+-    lockedNodeId: null,
+-    listActiveId: null,
+-    immersionNodeId: null,
+-    hoveredNodeId: null,
+-    zoomFocusId: null,
+-    zoomFocusUntil: 0,
+-    zoomPtr: { x: 0, y: 0 },
+-    fullBlend: 0,
+-    wasImmersed: false,
+-    lastActiveId: null,
+-    activeSinceMs: 0,
+-    edgeFlashed: new Uint8Array(0),
+-    prevFluidRank: -1,
+-    layoutChangedMs: 0,
+-    basisChangedMs: 0,
+-    dragNode: null,
+-    dragStartPtr: { x: 0, y: 0 },
+-    dragOffset: { x: 0, y: 0 },
+-    dragMoved: false,
+-    gridCustomOrder: null,
+-    spectraCustomOrder: null,
+-    sunburstOrbits: new Map(),
+-    dragGridSlot: null,
+-    dragSpectraSlot: -1,
+-    dragSunburstSnap: null,
+-    gesture: {
+-      running: false,
+-      zoomSide: "left",
+-      skeletonVisible: false,
+-      maxZoom: 5.2,
+-      pinchDown: 0.5,
+-      smoothing: 3.0,
+-      status: "Standby",
+-      error: null,
+-      fps: 0,
+-      latencyMs: 0,
+-      handPresent: false,
+-      zoomHand: {
+-        present: false,
+-        x: 160,
+-        y: 320,
+-        tipThumb: { x: 145, y: 330 },
+-        tipIndex: { x: 175, y: 310 },
+-        committedOpen: 0,
+-        zoomDir: 0,
+-        targetNodeId: null,
+-      },
+-      actHand: { present: false, x: 320, y: 320, pinched: false, pinchRatio: 1.2 },
+-      projectedHands: [],
+-    },
+-    ...overrides,
+-  };
+-}
+-
+-describe("HELIOS graph & layout engine", () => {
+-  it("builds a consistent 5D concept graph with valid edges and basis projections", () => {
+-    const graph = createGraphData();
+-    expect(graph.nodes).toHaveLength(26);
+-    expect(graph.edges).toHaveLength(38);
+-    expect(graph.domains).toHaveLength(5);
+-
+-    for (const [a, b] of graph.edges) {
+-      expect(graph.nodeMap.has(a)).toBe(true);
+-      expect(graph.nodeMap.has(b)).toBe(true);
+-    }
+-
+-    for (const node of graph.nodes) {
+-      expect(node.v).toHaveLength(BASIS.length);
+-      expect(node.sigma).toBeGreaterThan(0);
+-      expect(node.sigma).toBeLessThanOrEqual(0.99);
+-      expect(node.basisEq).toContain(BASIS[node.domIdx].sym);
+-    }
+-
+-    expect(cosineSim([1, 0, 0, 0, 0], [1, 0, 0, 0, 0])).toBeCloseTo(1, 5);
+-    expect(cosineSim([1, 0, 0, 0, 0], [0, 1, 0, 0, 0])).toBeCloseTo(0, 5);
+-  });
+-
+-  it("computes valid layout targets across all 4 layouts", () => {
+-    const graph = createGraphData();
+-    for (const layout of LAYOUTS) {
+-      const state = makeMinimalState({ layout });
+-      const targets = computeLayoutTargets(state, graph);
+-      expect(targets.size).toBe(graph.nodes.length);
+-
+-      const bounds = getContentWorldBounds(targets);
+-      expect(bounds.w).toBeGreaterThan(0);
+-      expect(bounds.h).toBeGreaterThan(0);
+-
+-      const pan = computeBoundedPan(0, 0, 1, 1, layout, 480, 780, bounds, graph.nodes.length);
+-      expect(Number.isFinite(pan.panX)).toBe(true);
+-      expect(Number.isFinite(pan.panY)).toBe(true);
+-    }
+-  });
+-
+-  it("sorts spectra rows in descending order of active basis score", () => {
+-    const graph = createGraphData();
+-    const state = makeMinimalState({ layout: "spectra", activeBasis: 2 });
+-    const targets = computeLayoutTargets(state, graph);
+-
+-    const ranked = [...graph.nodes].sort((a, b) => (targets.get(a.id)!.rank ?? 0) - (targets.get(b.id)!.rank ?? 0));
+-    for (let i = 1; i < ranked.length; i++) {
+-      expect(nodeMetric(ranked[i - 1], 2)).toBeGreaterThanOrEqual(nodeMetric(ranked[i], 2));
+-    }
+-
+-    const rails = getSpectraRails(480, 780, 1.0, 0, 0, graph.nodes.length);
+-    expect(rails.cardW).toBeGreaterThanOrEqual(196);
+-    expect(rails.budget).toBeGreaterThan(0);
+-  });
+-});
+diff --git a/src/holistic/layouts.ts b/src/holistic/layouts.ts
+index 332d1ba..0bb96fb 100644
+--- a/src/holistic/layouts.ts
++++ b/src/holistic/layouts.ts
+@@ -2,20 +2,21 @@
+ // Pure Spatial Layout Engines, Spectra Rail Geometry & Camera Bounds
+ // =========================================================================
+ 
+-import { TOUR_PATH, WORLD_H, WORLD_W } from "./data.ts";
++import { CELL_H, TOUR_PATH, WORLD_H, WORLD_W } from "./data.ts";
+ import type { AppState, CameraState, ConceptNode, GraphData, LayoutId, LayoutTarget, Point2D, SpectraRails, WorldBounds } from "./types.ts";
+ 
+-export const SUNBURST_RINGS: readonly (readonly [rx: number, ry: number, label: string])[] = [
+-  [134, 152, "1 Hop · Direct"],
+-  [198, 266, "2 Hops · Indirect"],
+-  [206, 344, "3 Hops · Peripheral"],
++// Each ring holds the cards that many steps away: how wide it is follows from how many there are (placeByRings).
++export const SUNBURST_RINGS: [rx: number, ry: number, label: string][] = [
++  [134, 152, "1 step away"],
++  [198, 266, "2 steps away"],
++  [206, 344, "3 steps or more"],
+ ];
+ 
+ export const GRID_COLS = 3;
+ export const GRID_COL_W = 148;
+-export const GRID_ROW_H = 82;
++export const GRID_ROW_H = CELL_H;
+ export const GRID_START_X = 92;
+-export const GRID_START_Y = 64;
++export const GRID_START_Y = 1.5 * CELL_H;
+ 
+ export const SPECTRA_BASE_H = 19;
+ export const SPECTRA_GAP = 3;
+@@ -60,11 +61,9 @@ export function computeLayoutTargets(state: AppState, graph: GraphData): Map<str
+     const cy = WORLD_H / 2;
+     targets.set(state.sunburstCenterId, { wx: cx, wy: cy, listRow: false, ring: 0 });
+ 
+-    const phases = [0, 0.25, 0.5];
++    const places = placeByRings(rings);
+     for (let rIdx = 0; rIdx < 3; rIdx++) {
+       const arr = rings[rIdx];
+-      const [rx, ry] = SUNBURST_RINGS[rIdx];
+-      const len = Math.max(1, arr.length);
+       for (let i = 0; i < arr.length; i++) {
+         const id = arr[i].id;
+         const custom = state.sunburstOrbits.get(id);
+@@ -77,10 +76,10 @@ export function computeLayoutTargets(state: AppState, graph: GraphData): Map<str
+             ring: custom.ring,
+           });
+         } else {
+-          const ang = (i / len) * Math.PI * 2 - Math.PI / 2 + phases[rIdx];
++          const [wx, wy] = places[rIdx][i];
+           targets.set(id, {
+-            wx: cx + Math.cos(ang) * rx,
+-            wy: cy + Math.sin(ang) * ry,
++            wx,
++            wy,
+             listRow: false,
+             ring: rIdx + 1,
+           });
+@@ -125,6 +124,28 @@ export function computeLayoutTargets(state: AppState, graph: GraphData): Map<str
+   return targets;
+ }
+ 
++// The places a card fits in without lying on another, taken from the middle outwards, so that what is nearer is fewer steps away.
++function placeByRings(rings: readonly ConceptNode[][]): [number, number][][] {
++  const cx = WORLD_W / 2;
++  const cy = WORLD_H / 2;
++  const rows = Math.ceil(WORLD_H / CELL_H / 2);
++  const free: { at: [number, number]; far: number }[] = [];
++  for (let row = -rows; row <= rows; row++) {
++    for (let col = -1; col <= 1; col++) {
++      if (row !== 0 || col !== 0) free.push({ at: [cx + col * GRID_COL_W, cy + row * CELL_H], far: Math.hypot((col * GRID_COL_W) / cx, (row * CELL_H) / cy) });
++    }
++  }
++  free.sort((a, b) => a.far - b.far);
++  let taken = 0;
++  return rings.map((ring, r) => {
++    const places = free.slice(taken, (taken += ring.length));
++    const edge = ((free[taken - 1]?.far ?? 0) + (free[taken]?.far ?? 1.2)) / 2;
++    SUNBURST_RINGS[r][0] = edge * cx;
++    SUNBURST_RINGS[r][1] = edge * cy;
++    return places.map((p) => p.at);
++  });
++}
++
+ function computeSpectraBudget(relZoom: number, viewH: number, nodeCount: number): number {
+   const basePack = nodeCount * SPECTRA_BASE_H + (nodeCount - 1) * SPECTRA_GAP;
+   const baseBudget = clamp(Math.round(viewH - SPECTRA_HEADER_H - basePack - 20), 156, 218);
+@@ -217,7 +238,7 @@ export function computeBoundedPan(
+     const r = getSpectraRails(viewW, viewH, relZ, 0, 0, nodeCount);
+     let outY = 0;
+     const availH = viewH - SPECTRA_HEADER_H - 18;
+-    if (relZ > 1.03 && r.totalH > availH) {
++    if (r.totalH > availH) {
+       const maxOffY = (r.totalH - availH) / 2;
+       outY = clamp(panY, -maxOffY, maxOffY);
+     }
+diff --git a/src/holistic/physics.ts b/src/holistic/physics.ts
+index bd14c79..5be932b 100644
+--- a/src/holistic/physics.ts
++++ b/src/holistic/physics.ts
+@@ -4,6 +4,7 @@
+ // =========================================================================
+ 
+ import type { HeliosAudioEngine } from "./audio.ts";
++import { CELL_H, CELL_W } from "./data.ts";
+ import {
+   SPECTRA_BASE_H,
+   SPECTRA_GAP,
+@@ -218,6 +219,9 @@ export function stepPhysics({ dt, nowMs, viewW, viewH, targets, contentBounds, s
+       const peerScale = 1 + Math.min(0.28, Math.max(0, relZoom - 1.05) * 0.16);
+       let wBox = 106 + (282 * peerScale - 106) * Math.pow(n.detail, 0.9);
+       let hBox = 26 + (238 * peerScale - 26) * Math.pow(n.detail, 1.1);
++      const own = 1 - smoothstep((n.att - 0.3) / 0.4);
++      wBox = Math.min(wBox, wBox + (Math.max(60, CELL_W * cam.zoom - 6) - wBox) * own);
++      hBox = Math.min(hBox, hBox + (Math.max(20, CELL_H * cam.zoom - 4) - hBox) * own);
+       if (isImmersing) {
+         const baseW = Math.max(wBox, 106 + 176 * Math.pow(n.detail, 0.9));
+         const baseH = Math.max(hBox, 26 + 212 * Math.pow(n.detail, 1.1));
+diff --git a/src/holistic/renderer.ts b/src/holistic/renderer.ts
+index d809092..8a8020e 100644
+--- a/src/holistic/renderer.ts
++++ b/src/holistic/renderer.ts
+@@ -4,7 +4,7 @@
+ // =========================================================================
+ 
+ import type { HeliosAudioEngine } from "./audio.ts";
+-import { BASIS, WORLD_H, WORLD_W } from "./data.ts";
++import { BASIS, WORLD_H, WORLD_W, countOf } from "./data.ts";
+ import {
+   GRID_COLS,
+   GRID_COL_W,
+@@ -196,9 +196,9 @@ export function drawBackgroundAndGuides(
+     }
+     ctx.fillStyle = `rgba(${palette.gridRgb}, 0.34)`;
+     ctx.fillText(
+-      `HUB: ${state.sunburstCenterId} · DRAG TO ADJUST ORBIT · CLICK/PINCH TO RE-CENTER`,
++      `IN THE MIDDLE: ${state.sunburstCenterId} · TAP ANOTHER TO PUT IT THERE`,
+       Math.round((24 * zoom + panX) * dpr),
+-      Math.round((768 * zoom + panY) * dpr),
++      Math.round(((WORLD_H + 14) * zoom + panY) * dpr),
+     );
+   } else if (layout === "grid") {
+     ctx.strokeStyle = `rgba(${palette.gridRgb}, 0.12)`;
+@@ -206,7 +206,7 @@ export function drawBackgroundAndGuides(
+       const gx = Math.round(((GRID_START_X + c * GRID_COL_W) * zoom + panX) * dpr);
+       ctx.beginPath();
+       ctx.moveTo(gx, Math.round((28 * zoom + panY) * dpr));
+-      ctx.lineTo(gx, Math.round((756 * zoom + panY) * dpr));
++      ctx.lineTo(gx, Math.round(((WORLD_H - 24) * zoom + panY) * dpr));
+       ctx.stroke();
+     }
+     if (dragNode && dragMoved && dragGridSlot) {
+@@ -268,11 +268,11 @@ export function drawBackgroundAndGuides(
+       const basisTag =
+         rails.leftW < 104
+           ? activeBasis < 0
+-            ? "σ"
++            ? "ties"
+             : BASIS[activeBasis].sym
+           : activeBasis < 0
+-            ? "σ RANK"
+-            : `${BASIS[activeBasis].sym} ${BASIS[activeBasis].code}`;
++            ? "TIES"
++            : BASIS[activeBasis].code;
+       ctx.fillStyle = `rgba(${palette.accentRgb}, ${(0.76 * vOp).toFixed(3)})`;
+       ctx.fillText(`RANK · ${basisTag}`, leftX0 + Math.round(7 * dpr), hdrTopPx + Math.round(16 * dpr));
+ 
+@@ -291,7 +291,7 @@ export function drawBackgroundAndGuides(
+         ctx.stroke();
+       }
+ 
+-      const modeLabel = rails.rightW < 104 ? `ΣΔH ${Math.round(rails.budget)}` : `ΣΔH ${Math.round(rails.budget)}px`;
++      const modeLabel = "TIED TO";
+       ctx.fillStyle = `rgba(${palette.accentRgb}, ${(0.76 * vOp).toFixed(3)})`;
+       ctx.fillText(modeLabel, rightPx + Math.round(7 * dpr), hdrTopPx + Math.round(16 * dpr));
+ 
+@@ -340,7 +340,7 @@ export function drawBackgroundAndGuides(
+ 
+         if (scoreTxtW > 0) {
+           ctx.fillStyle = isHi ? `rgba(${rgb}, ${(0.92 * vOp).toFixed(3)})` : `rgba(${palette.gridRgb}, ${(0.42 * vOp).toFixed(3)})`;
+-          ctx.fillText(scoreVal.toFixed(2), barZoneRight + Math.round(4 * dpr), py + Math.round(3 * dpr));
++          ctx.fillText(String(countOf(scoreVal, activeBasis)), barZoneRight + Math.round(4 * dpr), py + Math.round(3 * dpr));
+         }
+ 
+         const cardLeftPx = Math.round((n.sx - n.curW / 2) * dpr);
+@@ -381,7 +381,7 @@ export function renderEdges(
+   audio: HeliosAudioEngine,
+   panForX: (screenX: number) => number,
+ ): void {
+-  const { edges, nodeMap, edgeCosines } = graph;
++  const { edges, nodeMap } = graph;
+   const { palette, fullBlend, dragNode, activeSinceMs, edgeFlashed } = state;
+   const inSpectra = isSpectra(state.layout);
+   const activeAtt = activeId ? (dragNode ? 1 : smoothstep(((primaryNode?.att ?? 0) - 0.48) / 0.32)) : 0;
+@@ -428,7 +428,7 @@ export function renderEdges(
+     const isIn = activeId === toId;
+ 
+     if ((isOut || isIn) && activeAtt > 0.02) {
+-      const isTens = (isOut && a.tension) || (isIn && b.tension) || (weight < -0.75 && (a.tension || b.tension));
++      const isTens = weight < 0;
+       const rgbStr = isTens ? palette.tensionRgb : isOut ? palette.accentRgb : palette.inflowRgb;
+       const stroke = isTens ? "var(--tension)" : isOut ? "var(--accent)" : "var(--inflow)";
+ 
+@@ -479,10 +479,7 @@ export function renderEdges(
+ 
+       if (len >= 84 && !inSpectra) {
+         const [lx, ly] = evalBez(0.46);
+-        const wtSign = weight >= 0 ? `+${weight.toFixed(2)}` : `${weight.toFixed(2)}`;
+-        let html = `<span class="r-top"><span>${isOut ? "→" : "←"} ${verb}</span>`;
+-        if (relZoom >= 1.3 || len >= 165) html += `<span class="r-wt">${wtSign}</span>`;
+-        if (relZoom >= 1.75 && len >= 180) html += `<span class="r-cos">cos ${edgeCosines[i].toFixed(2)}</span>`;
++        let html = `<span class="r-top"><span>${isOut ? `→ ${verb}` : `← ${verb} it`}</span>`;
+         html += "</span>";
+         if (relZoom >= 1.85 && len >= 180) html += `<span class="r-note">${mechNote}</span>`;
+         syncEdgePill(pill, html, `rel-pill mono ${isTens ? "is-tension" : isOut ? "is-out" : "is-in"}`, lx, ly, activeAtt.toFixed(3));
+@@ -494,8 +491,7 @@ export function renderEdges(
+       if (relZoom >= 1.7 && len >= 160 && !inSpectra) {
+         const lx = 0.25 * startX + 0.5 * mx + 0.25 * endX;
+         const ly = 0.25 * a.sy + 0.5 * my + 0.25 * b.sy;
+-        const wtSign = weight >= 0 ? `+${weight.toFixed(2)}` : `${weight.toFixed(2)}`;
+-        const html = `<span class="r-top"><span>${verb}</span><span class="r-wt">${wtSign}</span></span>${relZoom >= 2.05 ? `<span class="r-note">${mechNote}</span>` : ""}`;
++        const html = `<span class="r-top"><span>${verb}</span></span>${relZoom >= 2.05 ? `<span class="r-note">${mechNote}</span>` : ""}`;
+         syncEdgePill(pill, html, "rel-pill mono", lx, ly, "0.72");
+       } else {
+         pill.el.style.display = "none";
+diff --git a/src/holistic/types.ts b/src/holistic/types.ts
+index cc4f11b..0a52fd7 100644
+--- a/src/holistic/types.ts
++++ b/src/holistic/types.ts
+@@ -4,7 +4,6 @@
+ 
+ export type LayoutId = "constellation" | "sunburst" | "grid" | "spectra";
+ export type ThemeId = "oblivion" | "elite" | "nasapunk";
+-export type NodeKind = "SYNTHESIS" | "TENSION" | "MECHANISM" | "CONSTRAINT" | "HYPOTHESIS" | "MITIGATION";
+ export type PointerSource = "mouse" | "gesture";
+ export type ZoomSource = PointerSource | "preset";
+ export type HandSide = "left" | "right";
+@@ -29,21 +28,26 @@ export interface DomainAnchor {
+   readonly y: number;
+ }
+ 
+-export type ConceptFactor = readonly [name: string, weight: number];
++export type ConceptFactor = readonly [name: string, weight: number, count: number];
+ 
+ export interface RawConceptNode {
+   readonly id: string;
+   readonly deck: number;
+   readonly short: string;
+   readonly title: string;
+-  readonly kind: NodeKind;
++  readonly kind: string;
++  readonly nature: string;
++  readonly also: readonly string[];
+   readonly tension: boolean;
+   readonly x: number;
+   readonly y: number;
+-  readonly v: readonly [number, number, number, number, number];
++  readonly v: readonly number[];
++  readonly counts: readonly number[];
++  readonly ties: number;
+   readonly claim: string;
+   readonly factors: readonly ConceptFactor[];
+-  readonly precedent: string;
++  readonly now: readonly string[];
++  readonly ways: readonly (readonly [says: string, url: string])[];
+ }
+ 
+ export interface ConceptNode extends RawConceptNode {
+@@ -82,7 +86,6 @@ export interface GraphData {
+   readonly outDeg: Map<string, number>;
+   readonly neighbors: Map<string, Set<string>>;
+   readonly adjList: Map<string, string[]>;
+-  readonly edgeCosines: readonly number[];
+ }
+ 
+ export interface LayoutTarget {
+diff --git a/src/main.ts b/src/main.ts
+index 2501895..e5b624d 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -12,7 +12,7 @@ import "./style.css";
+ import { HeliosAudioEngine } from "./holistic/audio.ts";
+ import { mountScene, syncBasisHighlights } from "./holistic/cards.ts";
+ import { initControls } from "./holistic/controls.ts";
+-import { LAYOUT_NAMES, createGraphData } from "./holistic/data.ts";
++import { CENTRE, LAYOUT_NAMES, createGraphData } from "./holistic/data.ts";
+ import { createGestureController } from "./holistic/gesture.ts";
+ import { createInteractionController } from "./holistic/interaction.ts";
+ import { computeLayoutTargets, getContentWorldBounds, isSpectra, smoothstep } from "./holistic/layouts.ts";
+@@ -259,8 +259,8 @@ function syncHudTelemetry(primaryNode: ConceptNode | null, relZoom: number, visi
+ 
+   const focusNode = (state.dragNode && state.dragMoved ? state.dragNode : null) || (primaryNode && primaryNode.att > 0.42 ? primaryNode : null);
+   const nextFocusHtml = focusNode
+-    ? `<span ${focusNode.tension ? 'style="color:var(--tension);font-weight:600"' : 'class="k"'}>${state.dragNode === focusNode && state.dragMoved ? "DRAG" : state.lockedNodeId === focusNode.id ? "PIN" : focusNode.kind} · ${focusNode.id}</span><span>${focusNode.title}</span><span style="color:var(--fg-muted)">${focusNode.basisEq}</span>`
+-    : `<span class="k">${LAYOUT_NAMES[state.layout]}</span><span style="color:var(--fg-muted)">${visibleCount} / ${graph.nodes.length} CONCEPTS IN VIEW</span>`;
++    ? `<span ${focusNode.tension ? 'style="color:var(--tension);font-weight:600"' : 'class="k"'}>${state.dragNode === focusNode && state.dragMoved ? "DRAG" : state.lockedNodeId === focusNode.id ? "PIN" : focusNode.kind}</span><span>${focusNode.title}</span><span style="color:var(--fg-muted)">${focusNode.basisEq}</span>`
++    : `<span class="k">${LAYOUT_NAMES[state.layout]}</span><span style="color:var(--fg-muted)">${visibleCount} / ${graph.nodes.length} THINGS IN VIEW</span>`;
+   if (lastFocusHtml !== nextFocusHtml) {
+     lastFocusHtml = nextFocusHtml;
+     dom.focusLine.innerHTML = nextFocusHtml;
+@@ -287,7 +287,7 @@ function createInitialState(edgeCount: number): AppState {
+   return {
+     layout: "constellation",
+     activeBasis: -1,
+-    sunburstCenterId: "HF-02",
++    sunburstCenterId: CENTRE,
+     lensRadius: 162,
+     attSpeed: 17,
+     tourEnabled: false,
+diff --git a/src/styles/cards.css b/src/styles/cards.css
+index 3c4bf1b..ba79664 100644
+--- a/src/styles/cards.css
++++ b/src/styles/cards.css
+@@ -699,7 +699,7 @@ body.is-cam-live .sem-node.is-fullscreen-panel {
+ 
+ .fb-row {
+   display: grid;
+-  grid-template-columns: 22px 1fr 56px 28px;
++  grid-template-columns: 40px 1fr 56px 28px;
+   align-items: center;
+   gap: 6px;
+   font-size: 10px;
+@@ -1112,7 +1112,7 @@ body.is-cam-live .sem-node.is-fullscreen-panel {
+     height: 80px;
+   }
+   .fb-row {
+-    grid-template-columns: 18px 1fr 38px 26px;
++    grid-template-columns: 38px 1fr 38px 26px;
+     gap: 4px;
+     font-size: 9.5px;
+   }
+@@ -1153,17 +1153,6 @@ body.is-cam-live .sem-node.is-fullscreen-panel {
+   }
+ }
+ 
+-@container concept (max-width: 699px) and (min-height: 420px) and (max-height: 550px) {
+-  .conduit-list .conduit-jump:nth-child(n + 3) {
+-    display: none;
+-  }
+-}
+-@container concept (max-width: 699px) and (min-height: 420px) and (max-height: 485px) {
+-  .conduit-list .conduit-jump:nth-child(n + 2) {
+-    display: none;
+-  }
+-}
+-
+ @container concept (min-width: 295px) and (min-height: 680px) {
+   .full-peers-section {
+     display: flex;
+@@ -1206,3 +1195,68 @@ body.is-cam-live .sem-node.is-fullscreen-panel {
+     height: 144px;
+   }
+ }
++
++/* The overview: the full card is as long as what there is to say, and is read by moving down it. */
++.c-full {
++  overflow-y: auto;
++  overscroll-behavior: contain;
++  touch-action: pan-y;
++}
++.c-full .full-body {
++  flex-shrink: 0;
++}
++.full-now p {
++  margin: 0 0 6px;
++  font-size: 12.5px;
++  line-height: 17px;
++}
++.c-foot > span:first-child {
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++}
++.c-foot .c-deg {
++  flex-shrink: 0;
++}
++.about {
++  margin: 0;
++  font-size: 11.5px;
++  line-height: 16px;
++  color: var(--fg-muted);
++}
++.about a {
++  color: var(--accent);
++}
++
++/* The smallest card is all name, on two lines if it needs them; its sign and its bars come with the first step nearer. */
++@container concept (max-width: 124px) and (min-height: 18px) {
++  .layer-tag {
++    padding: 0 5px;
++
++    & .kind-glyph,
++    & .micro-basis {
++      display: none;
++    }
++    & .tag-short {
++      font-size: 10px;
++      line-height: 10.5px;
++      display: -webkit-box;
++      -webkit-box-orient: vertical;
++      -webkit-line-clamp: 2;
++      white-space: normal;
++      overflow-wrap: anywhere;
++    }
++  }
++}
++.domain-anchor {
++  font-family: inherit;
++  font-size: 9.5px;
++  font-weight: 600;
++  letter-spacing: 0;
++  color: var(--fg-secondary);
++  opacity: 0.95;
++
++  & .dot {
++    display: none;
++  }
++}
+diff --git a/vite.config.ts b/vite.config.ts
+index c091c56..a516d85 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -40,13 +40,12 @@ function mediapipeWasmPlugin(): Plugin {
+ }
+ 
+ export default defineConfig({
+-  base: "/continuous-ui/",
++  base: "./",
+   plugins: [mediapipeWasmPlugin()],
+   build: {
+     rollupOptions: {
+       input: {
+         main: resolve(import.meta.dirname, "index.html"),
+-        soundboard: resolve(import.meta.dirname, "soundboard.html"),
+       },
+     },
+   },

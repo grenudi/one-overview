@@ -1,0 +1,12 @@
+This page is Continuous UI by Sun Chuanqi (https://github.com/chuanqisun/continuous-ui) with the overview's own rows in it.
+What is in it, and under which licence; the texts follow.
+
+  Continuous UI                        MIT, with changes: web/continuous-ui/ours.patch in grenudi/one-overview
+  Space Grotesk, IBM Plex Mono,
+  Material Symbols (fonts)             as each text below says
+  MediaPipe Tasks Vision               Apache-2.0, The MediaPipe Authors (the text of that licence stands under rxjs)
+  the hand model, hand_landmarker.task Apache-2.0, Google, unchanged (its model card says so)
+  lit-html                             BSD-3-Clause
+  rxjs                                 Apache-2.0
+  tslib                                0BSD
+

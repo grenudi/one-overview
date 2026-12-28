@@ -2,7 +2,7 @@
 ;; Every page there is, as the files it is written to. It puts pieces and pictures together, and reads and writes nothing.
 (require racket/contract/base racket/list racket/path racket/string
          "../model/web.rkt" "../model/flow.rkt" "../views/levels.rkt"
-         "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "pieces.rkt" "pictures.rkt" "judged.rkt"
+         "../renders/markdown.rkt" "../renders/interactive.rkt" "../renders/forward.rkt" "../renders/continuous.rkt" "pieces.rkt" "pictures.rkt" "judged.rkt"
          "../layout/side-by-side.rkt" "../judgements/judgement.rkt" "../judgements/all.rkt" "now.rkt")
 (provide (contract-out
           [pages (-> web? (listof flow?) roles? (listof finding?) #:of string? #:way-home string? (hash/c string? string?))]
@@ -23,6 +23,8 @@
    (append
     (list (cons "README.md" (front-page w (site-of w us) (home-of w us) way-home))
           (cons (string-append served-from "index.html") (interactive-page title levels #:findings (append-map finding->jsexpr findings) #:now (now-data (home-of w us))))
+          (cons (string-append served-from near "things.json")
+                (continuous-rows w #:page-of (lambda (id) (string-append (home-of w us) "/blob/HEAD/docs/web/" (thing-page id))) #:now (now-data (home-of w us))))
           (cons "judgements.md" (page-of-findings w r judgements findings #:picture findings-picture #:flatness (flatness levels) #:way-home way-home))
           (cons "web.html" (forward-page served-from))
           (cons (picture-file "groups") (picture-of-groups w))
@@ -68,6 +70,8 @@
         (cons (picture-file (string-append "thing-" id)) (picture-around-thing w id))))
 
 (define served-from "../")
+;; Another page of the same things, Continuous UI over our rows: built by web/continuous-ui, it reads the rows written here.
+(define near "near/")
 ;; The repository of the map itself on GitHub: the branch `now` with where each place stands is read from there.
 (define (home-of w id)
   (or (thing-home (web-thing w id)) (raise-arguments-error 'pages "this map does not say where it lives" "name" id)))
@@ -83,6 +87,8 @@
 **@md-link["Open it to zoom and click, and to choose how it is laid out" site]**
 
 @md-link["What each place is doing now, and what waits and on whom" (now-page home "README.md")], read every few hours; in the page to click it is the button Now.
+
+**@md-link["Come nearer to a thing, and it says more" (string-append site near)]**: the same things and links on Continuous UI, for a finger, a mouse or a hand.
 
 @md-image["Our groups, and how the things in them are tied" (picture-file "groups")]
 
