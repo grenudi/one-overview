@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (18 ready).
 
-Landed: 23 in the last day, 66 in the last week. The latest, on 2026-12-28: guard ssh-config, by which ssh refuses an agent's way round the door.
+Landed: 13 in the last day, 67 in the last week. The latest, on 2026-12-28: guard ssh-config, by which ssh refuses an agent's way round the door.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 22:59 UTC from linux-phone-oco/docs at 4b080bd; its commits. Older than a day, it is old.
+Read on 2026-12-29 at 07:40 UTC from linux-phone-oco/docs at 7aa5a27; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-host.md).

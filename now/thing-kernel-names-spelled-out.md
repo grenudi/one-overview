@@ -10,6 +10,6 @@ Nothing landed in the last week.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-28 at 22:59 UTC from grenudi/one-research at 33b0f9f; its commits. Older than a day, it is old.
+Read on 2026-12-29 at 07:40 UTC from grenudi/one-research at 33b0f9f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-kernel-names-spelled-out.md).
