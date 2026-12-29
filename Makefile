@@ -4,7 +4,7 @@
 TOOLS := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/one-overview/tools/$(shell cat bin/install-*.sh | sha256sum | cut -c1-16)
 export PATH := $(TOOLS):$(PATH)
 
-.PHONY: land-check frozen code data web web-pages gather missed pages now
+.PHONY: land-check frozen code rings data web web-pages gather missed pages now
 land-check: frozen code data web
 
 # docs/discarded-archived-fruitless-chuanqisun-tryout is archived and stays, to the byte, as it was then
@@ -17,6 +17,13 @@ code:
 	cargo fmt --check
 	cargo clippy --locked --all-targets -- -D warnings
 	cargo test --locked
+
+# the rings, a workspace of its own (rings/README.md): not part of land-check, so that its graphics libraries never hold a change of
+# the rows; .github/workflows/rings.yml runs it for each change in rings/
+rings:
+	cd rings && cargo fmt --check
+	cd rings && cargo clippy --locked --all-targets -- -D warnings
+	cd rings && cargo test --locked --release
 
 data: pages
 	tad check

@@ -1,0 +1,18 @@
+# The rings (rings/README.md): format, lints and tests, only when something in there changes. Apart from tad.yml, so that a
+# graphics library never holds a change of the rows.
+name: rings
+on:
+  push:
+    branches: [main]
+    paths: ["rings/**", ".github/workflows/rings.yml"]
+  pull_request:
+    paths: ["rings/**", ".github/workflows/rings.yml"]
+permissions:
+  contents: read
+jobs:
+  rings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: make rings

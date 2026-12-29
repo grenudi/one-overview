@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = ["engine", "window"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+
+[profile.release]
+debug = 1
+[profile.dev.package.rings-engine]
+opt-level = 2

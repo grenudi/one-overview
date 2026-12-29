@@ -1,6 +1,7 @@
 # The pages tad renders, one per table: made on demand, never committed. The composed pages in docs/composed/ are.
 /docs/*.md
 /target
+/rings/target
 compiled/
 # Where each place stands now: rows the scheduled job writes on the branch `now`, never committed here.
 /data/now_places.json
