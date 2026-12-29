@@ -2,10 +2,10 @@
 
 What it is doing is not known: no base of its own is read here.
 
-Landed: 6 in the last day, 54 in the last week. The latest, on 2026-12-27: restart2 reaches a root as lpoco-restart2, a .deb and an apk.
+Landed: 6 in the last day, 58 in the last week. The latest, on 2026-12-27: restart2 reaches a root as lpoco-restart2, a .deb and an apk.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 07:40 UTC from its commits. Older than a day, it is old.
+Read on 2026-12-29 at 17:32 UTC from its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-ffs-acm.md).
