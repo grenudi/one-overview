@@ -1,0 +1,13 @@
+[package]
+name = "rings-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "rings"
+
+[features]
+# only for measuring where the time goes
+clock = []
