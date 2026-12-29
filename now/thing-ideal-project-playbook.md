@@ -10,6 +10,6 @@ Landed: 0 in the last day, 14 in the last week. The latest, on 2026-12-28: tad 0
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 17:32 UTC from creation-guidelines/ideal-project-playbook at d9a47fa; grenudi/ideal-knowledge-base at 36b0802; its commits. Older than a day, it is old.
+Read on 2026-12-29 at 23:56 UTC from creation-guidelines/ideal-project-playbook at d9a47fa; grenudi/ideal-knowledge-base at 36b0802; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ideal-project-playbook.md).

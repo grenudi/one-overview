@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco-attended re-exports the lpoco-manifest (and osfact reader) it is built with, so a lab's steps crate pins lpoco-attended alone and never a second (1 ready).
 
-Landed: 5 in the last day, 61 in the last week. The latest, on 2026-12-29: lpoco-manifest 0.72.0 -\> 0.74.1.
+Landed: 4 in the last day, 62 in the last week. The latest, on 2026-12-29: lpoco-manifest 0.72.0 -\> 0.74.1.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 17:32 UTC from linux-phone-oco/docs at 5a219ea; its commits. Older than a day, it is old.
+Read on 2026-12-29 at 23:56 UTC from linux-phone-oco/docs at 658c49f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-attended.md).

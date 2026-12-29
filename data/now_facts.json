@@ -1,4 +1,4 @@
-{"thing":"arch-repository","what":"landed","count":1,"says":"take btrfs-dynamic-reclaim from grenudi/system-settings-arch","day":"2026-12-28"}
+{"thing":"arch-repository","what":"landed","count":1,"says":"take lpoco-lab-host from linux-phone-oco/lab-tools","day":"2026-12-29"}
 {"thing":"argenv","what":"doing","count":0,"says":null,"day":null}
 {"thing":"argenv","what":"unnamed","count":1,"says":"argenv's owner, through the Top","day":null}
 {"thing":"argenv","what":"next","count":2,"says":"argenv: each need a program declares says how it acts on its state - read or write, rate, how fresh, how long it may wait - so every actor on one state is seen ...","day":null}
@@ -15,16 +15,16 @@
 {"thing":"device-template","what":"landed","count":1,"says":"ideal-knowledge-base 0.54.0","day":"2026-12-28"}
 {"thing":"google-walleye-lab","what":"doing","count":8,"says":null,"day":null}
 {"thing":"google-walleye-lab","what":"unnamed","count":54,"says":null,"day":null}
-{"thing":"google-walleye-lab","what":"next","count":82,"says":"A restart with the modem live tears ipa down under it: GSI timeouts, 2 kernel WARNINGs, about 4 s, once minutes","day":null}
-{"thing":"google-walleye-lab","what":"landed","count":1,"says":null,"day":"2026-12-29"}
+{"thing":"google-walleye-lab","what":"next","count":83,"says":"A restart with the modem live tears ipa down under it: GSI timeouts, 2 kernel WARNINGs, about 4 s, once minutes","day":null}
+{"thing":"google-walleye-lab","what":"landed","count":1,"says":"lpoco-lab 0.68.0 -> 0.69.0","day":"2026-12-29"}
 {"thing":"idea-pins","what":"doing","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"waits","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"next","count":0,"says":null,"day":null}
-{"thing":"idea-pins","what":"landed","count":1,"says":"a broken watch is no failed check: the checks' own conclusions say","day":"2026-12-29"}
+{"thing":"idea-pins","what":"landed","count":1,"says":"a build used today stays when the disk is a little short (0.3.167)","day":"2026-12-29"}
 {"thing":"ideal-agent","what":"doing","count":1,"says":"One flow of messages the author and the agents share: numbered entries, names that include people, tags and names, a Rust core apart from any front end","day":null}
 {"thing":"ideal-agent","what":"unnamed","count":14,"says":"the author's word for a practice text","day":null}
 {"thing":"ideal-agent","what":"next","count":23,"says":null,"day":null}
-{"thing":"ideal-agent","what":"landed","count":1,"says":"a broken watch is no failed check: the checks' own conclusions say","day":"2026-12-29"}
+{"thing":"ideal-agent","what":"landed","count":1,"says":"a build used today stays when the disk is a little short (0.3.167)","day":"2026-12-29"}
 {"thing":"ideal-knowledge-base","what":"doing","count":1,"says":"a base may live in a folder: base = \"knowledge-base\" in the root idealkb.toml; tools find it from there","day":null}
 {"thing":"ideal-knowledge-base","what":"unnamed","count":2,"says":"the owner of grenudi/ideal-knowledge-base (a message from the Top; read-only here)","day":null}
 {"thing":"ideal-knowledge-base","what":"next","count":16,"says":"kinds get a seq like thing_questions, so one-research's overview types no order of the seven","day":null}
@@ -52,14 +52,14 @@
 {"thing":"land","what":"doing","count":0,"says":null,"day":null}
 {"thing":"land","what":"unnamed","count":2,"says":"argenv-opencommons/argenv backlog argenv-open-lists (status next; land --manual its fourth case, argenv#66)","day":null}
 {"thing":"land","what":"next","count":4,"says":"Look whether land's 8G cache limit and its cleaning cost the repositories time","day":null}
-{"thing":"land","what":"landed","count":1,"says":"a broken watch is no failed check: the checks' own conclusions say","day":"2026-12-29"}
+{"thing":"land","what":"landed","count":1,"says":"a build used today stays when the disk is a little short (0.3.167)","day":"2026-12-29"}
 {"thing":"linux-phone-docs","what":"doing","count":24,"says":"An attended image-install run outlives the session that called it","day":null}
 {"thing":"linux-phone-docs","what":"waits","count":1,"says":"until there are two or more labs (the author, 2026-11-24: turn-2026-11-24-image-cache-waits-two-labs)","day":"2026-11-23"}
 {"thing":"linux-phone-docs","what":"money","count":1,"says":null,"day":null}
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
 {"thing":"linux-phone-docs","what":"next","count":124,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"hold walleye lpoco-attended edge (walleye-word) while run 89 runs","day":"2026-12-29"}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"row a-declaration-is-read-by-the-installed-readers-before-it-lands","day":"2026-12-29"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
@@ -84,8 +84,8 @@
 {"thing":"lpoco-host","what":"doing","count":3,"says":"lpoco host prepare: its order set, and no rule file for a device whose gadgets ask none","day":null}
 {"thing":"lpoco-host","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-host","what":"elsewhere","count":2,"says":"folded into host-timers-replace-cron (its [pause] record); closes when that lands","day":null}
-{"thing":"lpoco-host","what":"next","count":23,"says":"devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read","day":null}
-{"thing":"lpoco-host","what":"landed","count":1,"says":"[releases] limit declares how long a release landing may take","day":"2026-12-29"}
+{"thing":"lpoco-host","what":"next","count":25,"says":"devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read","day":null}
+{"thing":"lpoco-host","what":"landed","count":1,"says":"after the line nothing is left to do, and the PKGBUILD fetches at the release's tag","day":"2026-12-29"}
 {"thing":"lpoco-lab","what":"doing","count":0,"says":null,"day":null}
 {"thing":"lpoco-lab","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-lab","what":"next","count":4,"says":"lpoco lab fastboot reboot: a cut answer is not a failure - judged by the serial gone (\"rebooting, the answer was cut\")","day":null}
@@ -124,8 +124,8 @@
 {"thing":"rhizoid","what":"waits","count":0,"says":null,"day":null}
 {"thing":"rhizoid","what":"elsewhere","count":1,"says":"rhizoid's lane (git-rhizoid/rhizoid, the rhizoid coordinator): assemble is rhizoid's, not a lab-tools builder's","day":null}
 {"thing":"rhizoid","what":"next","count":1,"says":"rhizoid status reads idealkb.toml own and why: declared own files are not moved by hand; docs declares its own","day":null}
-{"thing":"rhizoid","what":"landed","count":1,"says":"every test's folder is its own and goes when the test ends","day":"2026-12-24"}
-{"thing":"rhizoid-log","what":"landed","count":1,"says":"files edge-moves-table-fields for grig's tad pin","day":"2026-12-28"}
+{"thing":"rhizoid","what":"landed","count":1,"says":null,"day":"2026-12-29"}
+{"thing":"rhizoid-log","what":"landed","count":1,"says":"A tool bump now names the lock it took the old release out of, so land lets it land","day":"2026-12-29"}
 {"thing":"rust-analyzer","what":"doing","count":0,"says":null,"day":null}
 {"thing":"rust-analyzer","what":"unnamed","count":2,"says":"rust-ide-one's item bridge-misses-edits-outside-workspace (grenudi/rust-ide-one#54): the bridge for this crate does not see an edit on disk to a file outside ...","day":null}
 {"thing":"rust-analyzer","what":"next","count":0,"says":null,"day":null}
@@ -149,7 +149,7 @@
 {"thing":"surya-lab","what":"hands","count":3,"says":null,"day":null}
 {"thing":"surya-lab","what":"elsewhere","count":6,"says":"a builder makes the candidate the proven root","day":null}
 {"thing":"surya-lab","what":"next","count":33,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
-{"thing":"surya-lab","what":"landed","count":1,"says":"lpoco-lab 0.67.6 -> 0.67.9","day":"2026-12-29"}
+{"thing":"surya-lab","what":"landed","count":1,"says":"surya's link says at a glance that it is a phone","day":"2026-12-29"}
 {"thing":"tad","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad","what":"unnamed","count":1,"says":"ikb's owner asks tad-engine's lane (carried by ikb's docs-pages-rendered-in-ci); the Top routes","day":null}
 {"thing":"tad","what":"next","count":1,"says":"tad q prints compact rows when not at a terminal","day":null}

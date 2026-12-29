@@ -6,12 +6,12 @@ Nothing that names it waits on the author.
 
 2 wait on something else: folded into host-timers-replace-cron (its \[pause\] record); closes when that lands.
 
-Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (23 ready).
+Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (25 ready).
 
-Landed: 12 in the last day, 74 in the last week. The latest, on 2026-12-29: \[releases\] limit declares how long a release landing may take.
+Landed: 14 in the last day, 80 in the last week. The latest, on 2026-12-29: after the line nothing is left to do, and the PKGBUILD fetches at the release's tag.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 17:32 UTC from linux-phone-oco/docs at 5a219ea; its commits. Older than a day, it is old.
+Read on 2026-12-29 at 23:56 UTC from linux-phone-oco/docs at 658c49f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-host.md).

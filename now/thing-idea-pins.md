@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Nothing that names it is ready to be taken.
 
-Landed: 4 in the last day, 15 in the last week. The latest, on 2026-12-29: a broken watch is no failed check: the checks' own conclusions say.
+Landed: 2 in the last day, 16 in the last week. The latest, on 2026-12-29: a build used today stays when the disk is a little short (0.3.167).
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 17:32 UTC from grenudi/ideal-agent at 4f319a2; its commits. Older than a day, it is old.
+Read on 2026-12-29 at 23:56 UTC from grenudi/ideal-agent at f94b3b9; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-idea-pins.md).
