@@ -6,10 +6,10 @@ Whether it waits on the author is not known: not every base that speaks of it sa
 
 Next: 1 ready, not put in words here.
 
-Landed: 0 in the last day, 1 in the last week. The latest, on 2026-12-23: lab-integrity-schedule moved here from linux-phone-oco/docs, osctrl's records home.
+Nothing landed in the last week.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-30 at 07:17 UTC from grenudi/contributing-jmpsec-osctrl at 005284f; its commits. Older than a day, it is old.
+Read on 2026-12-30 at 17:18 UTC from grenudi/contributing-jmpsec-osctrl at 005284f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-contributing-jmpsec-osctrl.md).

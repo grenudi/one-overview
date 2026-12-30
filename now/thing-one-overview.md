@@ -10,10 +10,10 @@ Waits on the author: his word on direction for 2; the longest since 2026-12-24: 
 
 Next: A program says its sides when it is designed, and the rule is asked at every landing (10 ready).
 
-Landed: 2 in the last day, 39 in the last week. The latest, on 2026-12-29: the rings move in, a native program of its own in rings/.
+Landed: 0 in the last day, 35 in the last week. The latest, on 2026-12-29: the rings move in, a native program of its own in rings/.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-30 at 07:17 UTC from grenudi/one-overview at 00eedac; its commits. Older than a day, it is old.
+Read on 2026-12-30 at 17:18 UTC from grenudi/one-overview at 00eedac; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-one-overview.md).

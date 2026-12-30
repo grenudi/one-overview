@@ -5,7 +5,6 @@
 {"thing":"argenv","what":"landed","count":1,"says":"a repeated option not declared a list is refused, never dropped in silence","day":"2026-12-29"}
 {"thing":"contributing-jmpsec-osctrl","what":"doing","count":0,"says":null,"day":null}
 {"thing":"contributing-jmpsec-osctrl","what":"next","count":1,"says":null,"day":null}
-{"thing":"contributing-jmpsec-osctrl","what":"landed","count":1,"says":"lab-integrity-schedule moved here from linux-phone-oco/docs, osctrl's records home","day":"2026-12-23"}
 {"thing":"contributing-kunzisoft-keepassdx","what":"doing","count":0,"says":null,"day":null}
 {"thing":"contributing-kunzisoft-keepassdx","what":"unnamed","count":1,"says":"comment-watch's daily reports (07:00, read-only gh)","day":null}
 {"thing":"contributing-kunzisoft-keepassdx","what":"next","count":0,"says":null,"day":null}
@@ -42,7 +41,6 @@
 {"thing":"image-install","what":"waits","count":0,"says":null,"day":null}
 {"thing":"image-install","what":"next","count":4,"says":"image-install refuses to write under a battery floor the bootloader reads","day":null}
 {"thing":"image-install","what":"landed","count":1,"says":"--help and --version into a closed pipe end with status 0, not a panic","day":"2026-12-29"}
-{"thing":"image-set","what":"landed","count":1,"says":"osfact's device side moves to image-install; osfact makes images only","day":"2026-12-23"}
 {"thing":"kernel-names-spelled-out","what":"doing","count":0,"says":null,"day":null}
 {"thing":"kernel-names-spelled-out","what":"waits","count":0,"says":null,"day":null}
 {"thing":"kernel-names-spelled-out","what":"next","count":2,"says":"A reader measure where the names carry the meaning: questions on what the driver's own fields, parameters and locals hold, and a seeded defect to find, ten ...","day":null}
@@ -59,7 +57,7 @@
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
 {"thing":"linux-phone-docs","what":"next","count":124,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"lore daily 2026-12-30","day":"2026-12-30"}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"data from the scheduled feeds","day":"2026-12-30"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
