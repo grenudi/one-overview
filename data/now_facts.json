@@ -15,16 +15,16 @@
 {"thing":"device-template","what":"landed","count":1,"says":"ideal-knowledge-base 0.54.0","day":"2026-12-28"}
 {"thing":"google-walleye-lab","what":"doing","count":8,"says":null,"day":null}
 {"thing":"google-walleye-lab","what":"unnamed","count":54,"says":null,"day":null}
-{"thing":"google-walleye-lab","what":"next","count":83,"says":"A restart with the modem live tears ipa down under it: GSI timeouts, 2 kernel WARNINGs, about 4 s, once minutes","day":null}
-{"thing":"google-walleye-lab","what":"landed","count":1,"says":"lpoco-lab 0.68.0 -> 0.69.0","day":"2026-12-29"}
+{"thing":"google-walleye-lab","what":"next","count":86,"says":"A restart with the modem live tears ipa down under it: GSI timeouts, 2 kernel WARNINGs, about 4 s, once minutes","day":null}
+{"thing":"google-walleye-lab","what":"landed","count":1,"says":"three signs of the drift round 2026-12-30","day":"2026-12-30"}
 {"thing":"idea-pins","what":"doing","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"waits","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"next","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"landed","count":1,"says":"a build used today stays when the disk is a little short (0.3.167)","day":"2026-12-29"}
 {"thing":"ideal-agent","what":"doing","count":1,"says":"One flow of messages the author and the agents share: numbered entries, names that include people, tags and names, a Rust core apart from any front end","day":null}
 {"thing":"ideal-agent","what":"unnamed","count":14,"says":"the author's word for a practice text","day":null}
-{"thing":"ideal-agent","what":"next","count":23,"says":null,"day":null}
-{"thing":"ideal-agent","what":"landed","count":1,"says":"a build used today stays when the disk is a little short (0.3.167)","day":"2026-12-29"}
+{"thing":"ideal-agent","what":"next","count":24,"says":null,"day":null}
+{"thing":"ideal-agent","what":"landed","count":1,"says":"what the drift round of 2026-12-30 says of our ways","day":"2026-12-30"}
 {"thing":"ideal-knowledge-base","what":"doing","count":1,"says":"a base may live in a folder: base = \"knowledge-base\" in the root idealkb.toml; tools find it from there","day":null}
 {"thing":"ideal-knowledge-base","what":"unnamed","count":2,"says":"the owner of grenudi/ideal-knowledge-base (a message from the Top; read-only here)","day":null}
 {"thing":"ideal-knowledge-base","what":"next","count":16,"says":"kinds get a seq like thing_questions, so one-research's overview types no order of the seven","day":null}
@@ -59,7 +59,7 @@
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
 {"thing":"linux-phone-docs","what":"next","count":124,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"row a-declaration-is-read-by-the-installed-readers-before-it-lands","day":"2026-12-29"}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"lore daily 2026-12-30","day":"2026-12-30"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
@@ -148,8 +148,8 @@
 {"thing":"surya-lab","what":"waits","count":3,"says":"one moment of the author's hands, for three things together: the SIM in, a cable in the headphone jack, a hand over the top of the phone","day":"2026-11-04"}
 {"thing":"surya-lab","what":"hands","count":3,"says":null,"day":null}
 {"thing":"surya-lab","what":"elsewhere","count":6,"says":"a builder makes the candidate the proven root","day":null}
-{"thing":"surya-lab","what":"next","count":33,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
-{"thing":"surya-lab","what":"landed","count":1,"says":"surya's link says at a glance that it is a phone","day":"2026-12-29"}
+{"thing":"surya-lab","what":"next","count":34,"says":"The touch driver calls kfree on devm memory when a firmware upload is refused","day":null}
+{"thing":"surya-lab","what":"landed","count":1,"says":"one sign of the drift round 2026-12-30","day":"2026-12-30"}
 {"thing":"tad","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad","what":"unnamed","count":1,"says":"ikb's owner asks tad-engine's lane (carried by ikb's docs-pages-rendered-in-ci); the Top routes","day":null}
 {"thing":"tad","what":"next","count":1,"says":"tad q prints compact rows when not at a terminal","day":null}

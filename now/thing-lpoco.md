@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco chip check: a library step that tells a chip is present and bound on any board, from its chips row (identify) and the board's device.toml (2 ready).
 
-Landed: 7 in the last day, 66 in the last week. The latest, on 2026-12-28: a test module that makes the kernel's device shutdown hang, built per kernel.
+Landed: 6 in the last day, 60 in the last week. The latest, on 2026-12-28: a test module that makes the kernel's device shutdown hang, built per kernel.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 23:56 UTC from linux-phone-oco/docs at 658c49f; its commits. Older than a day, it is old.
+Read on 2026-12-30 at 07:17 UTC from linux-phone-oco/docs at 643f1a8; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco.md).

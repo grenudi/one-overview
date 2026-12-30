@@ -10,6 +10,6 @@ Landed: 2 in the last day, 16 in the last week. The latest, on 2026-12-29: a bui
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-29 at 23:56 UTC from grenudi/ideal-agent at f94b3b9; its commits. Older than a day, it is old.
+Read on 2026-12-30 at 07:17 UTC from grenudi/ideal-agent at cb0c9ca; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-idea-pins.md).
