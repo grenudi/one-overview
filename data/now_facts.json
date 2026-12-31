@@ -57,7 +57,7 @@
 {"thing":"linux-phone-docs","what":"unnamed","count":1,"says":"lab-tools' pack-folder release and attended-reexports-the-manifest","day":null}
 {"thing":"linux-phone-docs","what":"elsewhere","count":16,"says":"walleye's own profile taking the same [[file]]/[[enable]] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555)","day":null}
 {"thing":"linux-phone-docs","what":"next","count":126,"says":"The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine","day":null}
-{"thing":"linux-phone-docs","what":"landed","count":1,"says":"lore daily 2026-12-31","day":"2026-12-31"}
+{"thing":"linux-phone-docs","what":"landed","count":1,"says":"data from the scheduled feeds","day":"2026-12-31"}
 {"thing":"logik-one","what":"doing","count":0,"says":null,"day":null}
 {"thing":"logik-one","what":"next","count":3,"says":null,"day":null}
 {"thing":"lpoco","what":"doing","count":0,"says":null,"day":null}
@@ -155,4 +155,3 @@
 {"thing":"tad-dbgate","what":"doing","count":0,"says":null,"day":null}
 {"thing":"tad-dbgate","what":"next","count":1,"says":"tad-dbgate open PATH: export, start DbGate with the connection, open Firefox","day":null}
 {"thing":"tad-dbgate","what":"landed","count":1,"says":"tad 0.20.0","day":"2026-12-28"}
-{"thing":"text-tidy","what":"landed","count":1,"says":"map read by each value's kind, known serials masked anywhere, public serial only","day":"2026-12-24"}

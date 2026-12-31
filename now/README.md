@@ -1,6 +1,6 @@
 # What each place is doing now
 
-Read on 2026-12-31 at 07:21 UTC from what each base answers and from the commits. Older than a day, it is old.
+Read on 2026-12-31 at 17:31 UTC from what each base answers and from the commits. Older than a day, it is old.
 [See it in the picture](https://grenudi.github.io/one-overview/#now=1). [The map](https://github.com/grenudi/one-overview#readme).
 
 ## Waits on the author
@@ -22,11 +22,11 @@ Of 35 places it is not known whether they wait on the author.
 
 ## Moved in the last week, not in the last day
 
-[arch-repository](thing-arch-repository.md), [argenv](thing-argenv.md), [idea-pins](thing-idea-pins.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [ikb](thing-ikb.md), [image-install](thing-image-install.md), [land](thing-land.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-lease-petter](thing-lpoco-lease-petter.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-root-finder](thing-lpoco-root-finder.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [rhizoid](thing-rhizoid.md), [rhizoid-log](thing-rhizoid-log.md), [shell-reader](thing-shell-reader.md), [tad](thing-tad.md), [tad-dbgate](thing-tad-dbgate.md), [text-tidy](thing-text-tidy.md).
+[arch-repository](thing-arch-repository.md), [argenv](thing-argenv.md), [idea-pins](thing-idea-pins.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [ikb](thing-ikb.md), [image-install](thing-image-install.md), [land](thing-land.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-lease-petter](thing-lpoco-lease-petter.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-root-finder](thing-lpoco-root-finder.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [rhizoid](thing-rhizoid.md), [rhizoid-log](thing-rhizoid-log.md), [shell-reader](thing-shell-reader.md), [tad](thing-tad.md), [tad-dbgate](thing-tad-dbgate.md).
 
 ## Quiet for a week
 
-[agent-access-oco](thing-agent-access-oco.md), [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md), [conveyor](thing-conveyor.md), [essence-oco](thing-essence-oco.md), [image-set](thing-image-set.md), [kernel-names-spelled-out](thing-kernel-names-spelled-out.md), [lab-agent](thing-lab-agent.md), [lem-arch](thing-lem-arch.md), [logik-one](thing-logik-one.md), [low-latency-arch](thing-low-latency-arch.md), [mnemonic-vocabulary-oco](thing-mnemonic-vocabulary-oco.md), [rhizome](thing-rhizome.md), [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md), [schema-from-types](thing-schema-from-types.md), [snapall](thing-snapall.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md).
+[agent-access-oco](thing-agent-access-oco.md), [contributing-jmpsec-osctrl](thing-contributing-jmpsec-osctrl.md), [contributing-kunzisoft-keepassdx](thing-contributing-kunzisoft-keepassdx.md), [conveyor](thing-conveyor.md), [essence-oco](thing-essence-oco.md), [image-set](thing-image-set.md), [kernel-names-spelled-out](thing-kernel-names-spelled-out.md), [lab-agent](thing-lab-agent.md), [lem-arch](thing-lem-arch.md), [logik-one](thing-logik-one.md), [low-latency-arch](thing-low-latency-arch.md), [mnemonic-vocabulary-oco](thing-mnemonic-vocabulary-oco.md), [rhizome](thing-rhizome.md), [rust-lowering-chains-lensed](thing-rust-lowering-chains-lensed.md), [schema-from-types](thing-schema-from-types.md), [snapall](thing-snapall.md), [sxmo-deviceprofiles](thing-sxmo-deviceprofiles.md), [text-tidy](thing-text-tidy.md).
 
 ## Not known
 
