@@ -6,10 +6,10 @@ In progress: One flow of messages the author and the agents share: numbered entr
 
 Next: 24 ready, not put in words here.
 
-Landed: 1 in the last day, 62 in the last week. The latest, on 2026-12-30: what the drift round of 2026-12-30 says of our ways.
+Landed: 2 in the last day, 56 in the last week. The latest, on 2026-12-31: ideal-knowledge-base 0.55.0.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-31 at 00:02 UTC from grenudi/ideal-agent at cb0c9ca; grenudi/rust-ide-one at 9527df2; grenudi/one-research at 33b0f9f; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 07:21 UTC from grenudi/ideal-agent at c043276; grenudi/rust-ide-one at 1e40281; grenudi/one-research at d83c594; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ideal-agent.md).

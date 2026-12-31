@@ -8,12 +8,12 @@ Waits on the author: his money for 1; the longest since 2026-11-23: until there 
 
 16 more wait on something else: walleye's own profile taking the same \[\[file\]\]/\[\[enable\]\] entries, then its keeper's on-phone ssh-over-USB proof (host part landed, lab-tools #555).
 
-Next: The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine (124 ready).
+Next: The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine (126 ready).
 
-Landed: 3 in the last day, 147 in the last week. The latest, on 2026-12-30: data from the scheduled feeds.
+Landed: 5 in the last day, 119 in the last week. The latest, on 2026-12-31: lore daily 2026-12-31.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-31 at 00:02 UTC from linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 07:21 UTC from linux-phone-oco/docs at ed59635; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-linux-phone-docs.md).

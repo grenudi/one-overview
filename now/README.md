@@ -1,6 +1,6 @@
 # What each place is doing now
 
-Read on 2026-12-31 at 00:02 UTC from what each base answers and from the commits. Older than a day, it is old.
+Read on 2026-12-31 at 07:21 UTC from what each base answers and from the commits. Older than a day, it is old.
 [See it in the picture](https://grenudi.github.io/one-overview/#now=1). [The map](https://github.com/grenudi/one-overview#readme).
 
 ## Waits on the author
@@ -18,11 +18,11 @@ Of 35 places it is not known whether they wait on the author.
 
 ## Moved in the last day
 
-[linux-phone-docs](thing-linux-phone-docs.md), [google-walleye-lab](thing-google-walleye-lab.md), [ideal-agent](thing-ideal-agent.md), [surya-lab](thing-surya-lab.md).
+[google-walleye-lab](thing-google-walleye-lab.md), [linux-phone-docs](thing-linux-phone-docs.md), [ideal-agent](thing-ideal-agent.md), [ideal-knowledge-base](thing-ideal-knowledge-base.md), [device-template](thing-device-template.md), [one-overview](thing-one-overview.md), [one-research](thing-one-research.md), [rust-ide-one](thing-rust-ide-one.md), [software-engineering-canon](thing-software-engineering-canon.md), [surya-lab](thing-surya-lab.md).
 
 ## Moved in the last week, not in the last day
 
-[arch-repository](thing-arch-repository.md), [argenv](thing-argenv.md), [device-template](thing-device-template.md), [idea-pins](thing-idea-pins.md), [ideal-knowledge-base](thing-ideal-knowledge-base.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [ikb](thing-ikb.md), [image-install](thing-image-install.md), [land](thing-land.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-lease-petter](thing-lpoco-lease-petter.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-root-finder](thing-lpoco-root-finder.md), [lpoco-tone](thing-lpoco-tone.md), [one-overview](thing-one-overview.md), [one-research](thing-one-research.md), [osfact](thing-osfact.md), [rhizoid](thing-rhizoid.md), [rhizoid-log](thing-rhizoid-log.md), [rust-ide-one](thing-rust-ide-one.md), [shell-reader](thing-shell-reader.md), [software-engineering-canon](thing-software-engineering-canon.md), [tad](thing-tad.md), [tad-dbgate](thing-tad-dbgate.md), [text-tidy](thing-text-tidy.md).
+[arch-repository](thing-arch-repository.md), [argenv](thing-argenv.md), [idea-pins](thing-idea-pins.md), [ideal-project-playbook](thing-ideal-project-playbook.md), [ikb](thing-ikb.md), [image-install](thing-image-install.md), [land](thing-land.md), [lpoco](thing-lpoco.md), [lpoco-attended](thing-lpoco-attended.md), [lpoco-bringup](thing-lpoco-bringup.md), [lpoco-ffs-acm](thing-lpoco-ffs-acm.md), [lpoco-health](thing-lpoco-health.md), [lpoco-host](thing-lpoco-host.md), [lpoco-lab](thing-lpoco-lab.md), [lpoco-layer](thing-lpoco-layer.md), [lpoco-lease-petter](thing-lpoco-lease-petter.md), [lpoco-manifest](thing-lpoco-manifest.md), [lpoco-root-finder](thing-lpoco-root-finder.md), [lpoco-tone](thing-lpoco-tone.md), [osfact](thing-osfact.md), [rhizoid](thing-rhizoid.md), [rhizoid-log](thing-rhizoid-log.md), [shell-reader](thing-shell-reader.md), [tad](thing-tad.md), [tad-dbgate](thing-tad-dbgate.md), [text-tidy](thing-text-tidy.md).
 
 ## Quiet for a week
 
