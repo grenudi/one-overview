@@ -6,10 +6,10 @@ Nothing that names it is in progress.
 
 Next: Look whether land's 8G cache limit and its cleaning cost the repositories time (4 ready).
 
-Landed: 1 in the last day, 15 in the last week. The latest, on 2026-12-29: a build used today stays when the disk is a little short (0.3.167).
+Landed: 0 in the last day, 15 in the last week. The latest, on 2026-12-29: a build used today stays when the disk is a little short (0.3.167).
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-30 at 17:18 UTC from grenudi/ideal-agent at cb0c9ca; linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 00:02 UTC from grenudi/ideal-agent at cb0c9ca; linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-land.md).

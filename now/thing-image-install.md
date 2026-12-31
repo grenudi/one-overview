@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Next: image-install refuses to write under a battery floor the bootloader reads (4 ready).
 
-Landed: 0 in the last day, 56 in the last week. The latest, on 2026-12-29: --help and --version into a closed pipe end with status 0, not a panic.
+Landed: 0 in the last day, 55 in the last week. The latest, on 2026-12-29: --help and --version into a closed pipe end with status 0, not a panic.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-30 at 17:18 UTC from linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 00:02 UTC from linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-image-install.md).

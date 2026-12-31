@@ -10,10 +10,10 @@ Waits on the author: his money for 1; the longest since 2026-11-23: until there 
 
 Next: The programs that decide whether a phone comes back (lease petter, root finder) build to the same bytes in CI and on any machine (124 ready).
 
-Landed: 8 in the last day, 181 in the last week. The latest, on 2026-12-30: data from the scheduled feeds.
+Landed: 3 in the last day, 147 in the last week. The latest, on 2026-12-30: data from the scheduled feeds.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-30 at 17:18 UTC from linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 00:02 UTC from linux-phone-oco/docs at 028606f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-linux-phone-docs.md).
