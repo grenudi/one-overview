@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco lab fastboot reboot: a cut answer is not a failure - judged by the serial gone ("rebooting, the answer was cut") (4 ready).
 
-Landed: 0 in the last day, 67 in the last week. The latest, on 2026-12-29: lpoco-day.timer and part health/day sample a root every minute.
+Landed: 0 in the last day, 62 in the last week. The latest, on 2026-12-29: lpoco-day.timer and part health/day sample a root every minute.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-31 at 17:31 UTC from linux-phone-oco/docs at 27659c0; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 23:54 UTC from linux-phone-oco/docs at 27659c0; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-lab.md).

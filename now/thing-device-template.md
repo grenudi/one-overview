@@ -6,10 +6,10 @@ Waits on nothing from the author.
 
 Next: A new refusal of lpoco-lab's manifest check meets every follower's device.toml before its release: device-template, surya-lab, google-walleye-lab (2 ready).
 
-Landed: 1 in the last day, 10 in the last week. The latest, on 2026-12-31: ideal-knowledge-base 0.55.0.
+Landed: 1 in the last day, 7 in the last week. The latest, on 2026-12-31: ideal-knowledge-base 0.55.0.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-31 at 17:31 UTC from linux-phone-oco/device-template at e87adf8; linux-phone-oco/docs at 27659c0; its commits. Older than a day, it is old.
+Read on 2026-12-31 at 23:54 UTC from linux-phone-oco/device-template at e87adf8; linux-phone-oco/docs at 27659c0; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-device-template.md).
