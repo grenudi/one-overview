@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco bringup kernel assemble makes no new proven tag when the assembled tree equals the newest tag's (a known-good mark is not a new recipe) (2 ready).
 
-Landed: 0 in the last day, 36 in the last week. The latest, on 2026-12-28: a hung poweroff needs sysrq b after o, and the test says so.
+Landed: 0 in the last day, 33 in the last week. The latest, on 2026-12-28: a hung poweroff needs sysrq b after o, and the test says so.
 
 How close it is to its purpose is not known.
 
-Read on 2027-01-01 at 07:39 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
+Read on 2027-01-01 at 17:44 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-bringup.md).

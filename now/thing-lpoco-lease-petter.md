@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco-lease-petter restarts by the word when it is itself killed: a resident parent of the same binary (1 ready).
 
-Landed: 0 in the last day, 9 in the last week. The latest, on 2026-12-28: another program can leave a process of its own.
+Landed: 0 in the last day, 7 in the last week. The latest, on 2026-12-28: another program can leave a process of its own.
 
 How close it is to its purpose is not known.
 
-Read on 2027-01-01 at 07:39 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
+Read on 2027-01-01 at 17:44 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-lease-petter.md).

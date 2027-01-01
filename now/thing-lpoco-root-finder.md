@@ -6,10 +6,10 @@ Nothing that names it waits on the author.
 
 Next: lpoco-root-finder: the word coming over the port is its own exit status, so an init does not enter a root the lab said no to (1 ready).
 
-Landed: 0 in the last day, 2 in the last week. The latest, on 2026-12-25: a start image finds its root, enters it by itself, or gives the word.
+Nothing landed in the last week.
 
 How close it is to its purpose is not known.
 
-Read on 2027-01-01 at 07:39 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
+Read on 2027-01-01 at 17:44 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-root-finder.md).

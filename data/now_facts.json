@@ -19,13 +19,13 @@
 {"thing":"idea-pins","what":"doing","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"waits","count":0,"says":null,"day":null}
 {"thing":"idea-pins","what":"next","count":0,"says":null,"day":null}
-{"thing":"idea-pins","what":"landed","count":1,"says":"a build used today stays when the disk is a little short (0.3.167)","day":"2026-12-29"}
-{"thing":"ideal-agent","what":"doing","count":1,"says":"One flow of messages the author and the agents share: numbered entries, names that include people, tags and names, a Rust core apart from any front end","day":null}
+{"thing":"idea-pins","what":"landed","count":1,"says":"a report names the choices its brief left open (0.3.168)","day":"2027-01-01"}
+{"thing":"ideal-agent","what":"doing","count":2,"says":"A choice made in the lanes reaches a decision row with what was rejected, not only a commit's body","day":null}
 {"thing":"ideal-agent","what":"waits","count":1,"says":"the author's yes to the card's line","day":"2027-01-01"}
 {"thing":"ideal-agent","what":"direction","count":1,"says":null,"day":null}
 {"thing":"ideal-agent","what":"unnamed","count":14,"says":"the author's word for a practice text","day":null}
-{"thing":"ideal-agent","what":"next","count":24,"says":null,"day":null}
-{"thing":"ideal-agent","what":"landed","count":1,"says":"ideal-knowledge-base 0.56.0","day":"2027-01-01"}
+{"thing":"ideal-agent","what":"next","count":23,"says":null,"day":null}
+{"thing":"ideal-agent","what":"landed","count":1,"says":"a report names the choices its brief left open (0.3.168)","day":"2027-01-01"}
 {"thing":"ideal-knowledge-base","what":"doing","count":1,"says":"a base may live in a folder: base = \"knowledge-base\" in the root idealkb.toml; tools find it from there","day":null}
 {"thing":"ideal-knowledge-base","what":"unnamed","count":2,"says":"the owner of grenudi/ideal-knowledge-base (a message from the Top; read-only here)","day":null}
 {"thing":"ideal-knowledge-base","what":"next","count":15,"says":"kinds get a seq like thing_questions, so one-research's overview types no order of the seven","day":null}
@@ -102,7 +102,6 @@
 {"thing":"lpoco-root-finder","what":"doing","count":0,"says":null,"day":null}
 {"thing":"lpoco-root-finder","what":"waits","count":0,"says":null,"day":null}
 {"thing":"lpoco-root-finder","what":"next","count":1,"says":"lpoco-root-finder: the word coming over the port is its own exit status, so an init does not enter a root the lab said no to","day":null}
-{"thing":"lpoco-root-finder","what":"landed","count":1,"says":"a start image finds its root, enters it by itself, or gives the word","day":"2026-12-25"}
 {"thing":"one-overview","what":"doing","count":3,"says":"The web judges the design it shows, by the canon's principles","day":null}
 {"thing":"one-overview","what":"waits","count":2,"says":"the author, when he takes the talk up again","day":"2026-12-24"}
 {"thing":"one-overview","what":"direction","count":2,"says":null,"day":null}

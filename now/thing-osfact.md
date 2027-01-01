@@ -8,10 +8,10 @@ Waits on the author: his word on direction for 1; the longest since 2026-11-27: 
 
 Next: osfact makes the ext4 image with a pinned mke2fs and settings of its own, not the packing machine's (17 ready).
 
-Landed: 0 in the last day, 30 in the last week. The latest, on 2026-12-29: lpoco-day.timer and part health/day sample a root every minute.
+Landed: 0 in the last day, 24 in the last week. The latest, on 2026-12-29: lpoco-day.timer and part health/day sample a root every minute.
 
 How close it is to its purpose is not known.
 
-Read on 2027-01-01 at 07:39 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
+Read on 2027-01-01 at 17:44 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-osfact.md).
