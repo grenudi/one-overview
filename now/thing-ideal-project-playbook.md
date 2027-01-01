@@ -4,12 +4,12 @@ Nothing is in progress.
 
 Waits on nothing from the author.
 
-Next: Port the guard kit to Go (8 ready).
+Next: Port the guard kit to Go (9 ready).
 
-Landed: 0 in the last day, 4 in the last week. The latest, on 2026-12-28: tad 0.20.0: the pin moved, the data re-canonicalized.
+Landed: 3 in the last day, 6 in the last week. The latest, on 2027-01-01: the list of pages ikb wrote is kept, so one left behind is seen.
 
 How close it is to its purpose is not known.
 
-Read on 2026-12-31 at 23:54 UTC from creation-guidelines/ideal-project-playbook at d9a47fa; grenudi/ideal-knowledge-base at 7731a0a; its commits. Older than a day, it is old.
+Read on 2027-01-01 at 07:39 UTC from creation-guidelines/ideal-project-playbook at 10bf543; grenudi/ideal-knowledge-base at fd4f5fa; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-ideal-project-playbook.md).
