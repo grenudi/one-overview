@@ -10,6 +10,6 @@ Landed: 0 in the last day, 7 in the last week. The latest, on 2026-12-28: anothe
 
 How close it is to its purpose is not known.
 
-Read on 2027-01-02 at 00:11 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
+Read on 2027-01-02 at 07:08 UTC from linux-phone-oco/docs at 989598f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-lease-petter.md).

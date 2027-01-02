@@ -8,10 +8,10 @@ Nothing that names it waits on the author.
 
 Next: devlab's guard reads command lines with the shell-reader crate and refuses a line it cannot read (25 ready).
 
-Landed: 0 in the last day, 42 in the last week. The latest, on 2026-12-29: after the line nothing is left to do, and the PKGBUILD fetches at the release's tag.
+Landed: 0 in the last day, 41 in the last week. The latest, on 2026-12-29: after the line nothing is left to do, and the PKGBUILD fetches at the release's tag.
 
 How close it is to its purpose is not known.
 
-Read on 2027-01-02 at 00:11 UTC from linux-phone-oco/docs at de55835; its commits. Older than a day, it is old.
+Read on 2027-01-02 at 07:08 UTC from linux-phone-oco/docs at 989598f; its commits. Older than a day, it is old.
 
 [Every place](README.md). [What this is](https://github.com/grenudi/one-overview/blob/HEAD/docs/web/thing-lpoco-host.md).
